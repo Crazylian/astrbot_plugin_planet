@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.stat-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(143, 227, 200, 0.22); border-radius: 12px; padding: 12px; text-align: center; }
+.stat-val { font-size: 20px; font-weight: 800; color: #ffe4ad; }
+.stat-name { font-size: 12px; color: #cfe0d8; margin-top: 4px; }
+{% endblock %}
+
+{% block main %}
+{% if galaxyName %}
+<div class="glass-panel">
+  <div class="section-title">当前星系</div>
+  <div>{{ galaxyName }}</div>
+</div>
+{% endif %}
+{% if cardStats %}
+<div class="glass-panel">
+  <div class="section-title">星谷概况</div>
+  <div class="stat-grid">
+    {% for s in cardStats %}
+    <div class="stat-box"><div class="stat-val">{{ s.value }}</div><div class="stat-name">{{ s.name }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% if collectionSummary %}
+<div class="glass-panel">
+  <div class="section-title">{{ collectionSummary.title }} · {{ collectionSummary.rate }}</div>
+  <div>收藏值 {{ collectionSummary.score }} ｜ 已收集 {{ collectionSummary.collected }}</div>
+</div>
+{% endif %}
+{% if categoryStats %}
+<div class="glass-panel">
+  <div class="section-title">分类收集进度</div>
+  <div class="stat-grid">
+    {% for s in categoryStats %}
+    <div class="stat-box"><div class="stat-val">{{ s.value }}</div><div class="stat-name">{{ s.name }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% if notice %}<div class="notice-banner">{{ notice }}</div>{% endif %}
+{% endblock %}

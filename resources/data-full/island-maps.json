@@ -1,0 +1,67 @@
+{
+  "regions": [
+    {
+      "code": "H83",
+      "name": "禾夏H83区",
+      "season": "禾夏",
+      "resources": ["银杏树", "竹子", "大蒜"],
+      "unlockNote": "前 8 个岛屿全部探索后解锁 ⑨-⑫",
+      "islands": [
+        { "no": 1, "name": "转角湖心屿", "creature": "河鱼类", "specialty": "青色小丽花", "note": "苹果树" },
+        { "no": 2, "name": "金秧麦浪之屿", "creature": "昆虫类", "specialty": "银杏树、栀子花丛", "note": "银杏树种子" },
+        { "no": 3, "name": "灰矿之屿", "creature": "昆虫类", "specialty": "矿石、白风铃草", "note": "苹果树" },
+        { "no": 4, "name": "心海之屿", "creature": "海岸生物类", "specialty": "小丽花三色", "note": "李子树" },
+        { "no": 5, "name": "竹叶之屿", "creature": "河鱼昆虫类", "specialty": "竹子、杜鹃花丛", "note": "竹子种子" },
+        { "no": 6, "name": "识蒜之屿", "creature": "河鱼类", "specialty": "大蒜、三色风铃草", "note": "大蒜种子" },
+        { "no": 7, "name": "箦话之屿", "creature": "海鱼类", "specialty": "紫罗兰三色", "note": "苹果树" },
+        { "no": 8, "name": "海滨之屿", "creature": "昆虫类", "specialty": "无", "note": "李子树" },
+        { "no": 9, "name": "滩岸小憩之屿", "creature": "海岸生物类", "specialty": "紫罗兰三色", "note": "苹果树" },
+        { "no": 10, "name": "迷途小屋之屿", "creature": "昆虫类", "specialty": "紫罗兰三色", "note": "李子树、苹果、银杏树" },
+        { "no": 11, "name": "屏水小聚之屿", "creature": "河鱼海鱼类", "specialty": "风铃草三色", "note": "苹果树" },
+        { "no": 12, "name": "花园灌木之屿", "creature": "昆虫类", "specialty": "无", "note": "李子树" }
+      ]
+    },
+    {
+      "code": "H84",
+      "name": "沐雪季-禾夏H84区",
+      "season": "沐雪",
+      "resources": ["蓝莓种子", "迎客松", "竹子"],
+      "unlockNote": "前 8 个岛屿全部探索后解锁 ⑨-⑫",
+      "islands": [
+        { "no": 1, "name": "矿山之屿", "creature": "昆虫类", "specialty": "紫罗兰三色、南天竹、矿石", "note": "" },
+        { "no": 2, "name": "莓果之屿", "creature": "河鱼昆虫类", "specialty": "蓝莓", "note": "蓝莓种子、李子树" },
+        { "no": 3, "name": "游园之屿", "creature": "昆虫类", "specialty": "风铃草三色", "note": "李子树" },
+        { "no": 4, "name": "镜泊之屿", "creature": "河鱼昆虫类", "specialty": "风铃花三色、迎客松", "note": "迎客松种子" },
+        { "no": 5, "name": "风车小港之屿", "creature": "海鱼类", "specialty": "冰凌花三色", "note": "苹果树" },
+        { "no": 6, "name": "流水湖心之屿", "creature": "河鱼类", "specialty": "小丽花三色", "note": "苹果树" },
+        { "no": 7, "name": "竹音流水之屿", "creature": "河鱼类", "specialty": "冰凌花三色、竹子", "note": "竹子种子" },
+        { "no": 8, "name": "夜栀之屿", "creature": "海岸生物类", "specialty": "冰凌花三色", "note": "苹果树" },
+        { "no": 9, "name": "桥栈迷踪屿", "creature": "昆虫类", "specialty": "黄色小丽花", "note": "苹果树" },
+        { "no": 10, "name": "峡湾之屿", "creature": "海岸生物类", "specialty": "紫罗兰三色", "note": "苹果树" },
+        { "no": 11, "name": "夜影艇风之屿", "creature": "昆虫类", "specialty": "冰凌花三色", "note": "苹果树" },
+        { "no": 12, "name": "夜泊之屿", "creature": "河鱼类", "specialty": "冰凌花三色", "note": "李子树" }
+      ]
+    },
+    {
+      "code": "T31",
+      "name": "塔法T31区",
+      "season": "塔法",
+      "resources": ["龙血树", "火龙果", "仙人掌"],
+      "unlockNote": "前 8 个岛屿全部探索后解锁 ⑨-⑫",
+      "islands": [
+        { "no": 1, "name": "望洋之屿", "creature": "河鱼昆虫类", "specialty": "龙血木、马齿苋三色", "note": "龙血树种子" },
+        { "no": 2, "name": "火龙果乡之屿", "creature": "河鱼昆虫类", "specialty": "火龙果、龙舌兰", "note": "火龙果种子" },
+        { "no": 3, "name": "港岸之屿", "creature": "海鱼类", "specialty": "百子莲三色", "note": "牛油果树" },
+        { "no": 4, "name": "流瀑之屿", "creature": "河鱼类", "specialty": "美人蕉三色", "note": "芒果树" },
+        { "no": 5, "name": "陶罐之屿", "creature": "河鱼海鱼类", "specialty": "马齿苋三色", "note": "牛油果树、龙血树" },
+        { "no": 6, "name": "栅栏小圈露屿", "creature": "河鱼类", "specialty": "鹤望兰丛", "note": "芒果树、牛油果树" },
+        { "no": 7, "name": "仙人忘星之屿", "creature": "河鱼昆虫类", "specialty": "仙人掌、美人蕉三色", "note": "仙人掌树种子" },
+        { "no": 8, "name": "矿谷之屿", "creature": "昆虫类", "specialty": "矿石、马齿苋三色", "note": "芒果树" },
+        { "no": 9, "name": "夜市之屿", "creature": "海岸生物类", "specialty": "美人蕉三色", "note": "牛油果树" },
+        { "no": 10, "name": "步梯向阳之屿", "creature": "昆虫类", "specialty": "百子莲三色", "note": "牛油果树、芒果树" },
+        { "no": 11, "name": "灰崖蓝洞之屿", "creature": "海岸生物类", "specialty": "百子莲三色", "note": "牛油果树" },
+        { "no": 12, "name": "陶罐花池露屿", "creature": "河鱼类", "specialty": "美人蕉三色、百子莲三色、马齿苋三色", "note": "牛油果树" }
+      ]
+    }
+  ]
+}

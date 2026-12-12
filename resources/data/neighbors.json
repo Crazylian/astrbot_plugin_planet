@@ -1,0 +1,142 @@
+[
+  {
+    "id": "neighbor-001",
+    "name": "云果",
+    "aliases": ["果果", "小云果"],
+    "category": "友邻",
+    "job": "萌芽照料员 / 农耕向导",
+    "unlock": "主线初期登岛入住（禾夏星海核心友邻）",
+    "buff": "作物生长时间缩短 15%",
+    "giftLikes": ["番茄", "小麦", "田园鲜榨果蔬汁", "手编花环"],
+    "giftDislikes": ["恶杂草", "生鱼片（未喜好）"],
+    "birthday": "04-18",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "好感度达到 2 心解锁专属种植委托，每日限 1 次"
+    },
+    "source": "官方公开设定与萌娘百科/三测记录",
+    "verified": "official",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-002",
+    "name": "缇卡",
+    "aliases": ["蒂卡", "小羊"],
+    "category": "友邻",
+    "job": "草原园艺爱好者",
+    "unlock": "跟随星球探索逐步邀请入住",
+    "buff": "官方未公开（公测实机核对）",
+    "giftLikes": ["牛油果", "恶杂草"],
+    "giftDislikes": ["辛辣料理"],
+    "birthday": "07-09",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "好感度 2 心解锁专属园艺采集委托，每日限 1 次"
+    },
+    "source": "公开攻略 NPC 喜好数据",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-003",
+    "name": "热贝尔",
+    "aliases": ["贝儿", "宝石控"],
+    "category": "友邻",
+    "job": "矿石与宝石鉴赏家",
+    "unlock": "解锁矿脉星屿后邀请登岛",
+    "buff": "官方未公开（公测实机核对）",
+    "giftLikes": ["宝石矿石", "矿石工艺摆件"],
+    "giftDislikes": ["普通杂草"],
+    "birthday": "11-22",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "好感度 2 心解锁矿石收集专属委托，每日限 1 次"
+    },
+    "source": "公开攻略 NPC 喜好数据",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-004",
+    "name": "墨白",
+    "aliases": ["莫白", "Mobai"],
+    "category": "友邻",
+    "job": "络米公司驻星代表",
+    "unlock": "开局引导常驻",
+    "buff": "负责星球规划与露卡树成长引导",
+    "giftLikes": ["竹香脆笋烤饼", "官方未公开"],
+    "giftDislikes": ["官方未公开"],
+    "birthday": "12-04",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "星球建设里程碑委托发布人"
+    },
+    "source": "官方公开资料",
+    "verified": "official",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-005",
+    "name": "格连",
+    "aliases": ["格连老板", "Glenn"],
+    "category": "友邻",
+    "job": "格连商店店主",
+    "unlock": "开局商业区解锁后常驻",
+    "buff": "提供日常家具/服饰/菜谱补给与商店轮换",
+    "giftLikes": ["官方未公开"],
+    "giftDislikes": ["官方未公开"],
+    "birthday": "官方未公开",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "商铺采购与货架补货委托"
+    },
+    "source": "官方公开资料",
+    "verified": "official",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-006",
+    "name": "莎莎妮",
+    "aliases": ["莎莎", "Elsasani"],
+    "category": "友邻",
+    "job": "星海生活顾问",
+    "unlock": "开局引导登岛",
+    "buff": "官方未公开",
+    "giftLikes": ["百花主题摆件", "蜜露百花冷萃"],
+    "giftDislikes": ["官方未公开"],
+    "birthday": "03-14",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "好感 2 心解锁星海风物委托，每日限 1 次"
+    },
+    "source": "官方公开资料",
+    "verified": "official",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "neighbor-007",
+    "name": "莫尔斯",
+    "aliases": ["摩尔斯", "Mors"],
+    "category": "友邻",
+    "job": "星海渔猎观察员",
+    "unlock": "星海旅行中结识并邀请",
+    "buff": "官方未公开",
+    "giftLikes": ["香煎樱鳟", "螯龙虾"],
+    "giftDislikes": ["官方未公开"],
+    "birthday": "08-27",
+    "commission": {
+      "unlockHeart": 2,
+      "dailyLimit": 1,
+      "desc": "好感 2 心解锁垂钓生态委托，每日限 1 次"
+    },
+    "source": "HoYoLAB & 公开资料整理",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  }
+]

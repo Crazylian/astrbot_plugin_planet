@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.help-section { margin-bottom: 14px; }
+.sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.sec-icon { font-size: 18px; }
+.sec-title { font-size: 17px; font-weight: 800; color: #ffe6a8; }
+.sec-count { font-size: 12px; color: #b4f7df; background: rgba(93, 206, 169, 0.22); padding: 2px 8px; border-radius: 999px; }
+.cmd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.cmd-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(143, 227, 200, 0.2);
+  border-radius: 12px; padding: 10px 12px;
+}
+.cmd-name { display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 800; color: #fff8e6; }
+.cmd-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.cmd-tag {
+  font-size: 12px; font-weight: 700; color: #bdf6e2;
+  background: rgba(18, 56, 62, 0.8); border: 1px solid rgba(143, 227, 200, 0.35);
+  border-radius: 7px; padding: 2px 7px;
+}
+.cmd-desc { font-size: 12px; color: #cfe0d8; margin-top: 6px; line-height: 1.5; }
+{% endblock %}
+
+{% block main %}
+{% for mod in helpData %}
+<div class="help-section">
+  <div class="sec-head">
+    <span class="sec-icon">{{ mod.icon }}</span>
+    <span class="sec-title">{{ mod.title }}</span>
+    <span class="sec-count">{{ mod['items'] | length }} 项</span>
+  </div>
+  <div class="cmd-grid">
+    {% for item in mod['items'] %}
+    <div class="cmd-card">
+      <div class="cmd-name">
+        <span>{{ item.title }}</span>
+        {% if item.need_bind %}<span class="badge gold">需绑定</span>{% endif %}
+        {% if item.admin_only %}<span class="badge warn">管理</span>{% endif %}
+      </div>
+      <div class="cmd-tags">
+        {% for cmd in item.commands %}
+        <span class="cmd-tag">p{{ cmd }}</span>
+        {% endfor %}
+      </div>
+      <div class="cmd-desc">{{ item.desc }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

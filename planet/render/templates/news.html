@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.news-list { display: flex; flex-direction: column; gap: 12px; }
+.news-card { display: flex; gap: 14px; align-items: flex-start; }
+.news-cover { width: 148px; height: 96px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: rgba(0, 0, 0, 0.25); }
+.news-body { flex: 1; min-width: 0; }
+.news-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+.news-author, .news-time { font-size: 12px; color: #bcd2ca; }
+.news-title { font-size: 16px; font-weight: 800; color: #fff8e6; line-height: 1.4; }
+.news-summary { font-size: 13px; color: #dceae4; margin-top: 6px; line-height: 1.6; }
+.news-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.5px; color: #9ec0b5; }
+.news-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
+{% endblock %}
+
+{% block main %}
+<div class="news-list">
+  {% for item in items %}
+  <div class="glass-panel news-card">
+    {% if item.cover %}<img class="news-cover" src="{{ item.cover }}" alt="{{ item.title }}" />{% endif %}
+    <div class="news-body">
+      <div class="news-head">
+        {% if item.isTop %}<span class="badge warn">置顶</span>{% endif %}
+        <span class="badge {{ item.badgeType or 'mint' }}">{{ item.badge }}</span>
+        {% if item.author %}<span class="news-author">{{ item.author }}</span>{% endif %}
+        <span class="news-time">{{ item.publishedText }}</span>
+      </div>
+      <div class="news-title">{{ item.title }}</div>
+      <div class="news-summary">{{ item.summary }}</div>
+      <div class="news-footer">
+        <span>{{ item.origin }}{% if item.statsText %} · {{ item.statsText }}{% endif %}</span>
+        <span class="news-url">{{ item.url }}</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% if notice %}<div class="notice-banner">{{ notice }}</div>{% endif %}
+{% endblock %}

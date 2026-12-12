@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.rank-table { display: flex; flex-direction: column; gap: 6px; }
+.rank-head, .rank-row {
+  display: grid; grid-template-columns: 64px 1.6fr 96px 104px 84px 1.2fr;
+  align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px;
+}
+.rank-head { background: rgba(185, 140, 255, 0.24); font-size: 13px; font-weight: 800; color: #fff2ff; }
+.rank-row { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(143, 227, 200, 0.16); font-size: 13.5px; }
+.pos { font-weight: 800; color: #cfe0d8; }
+.pos.top { color: #ffd24a; }
+.sp { display: flex; align-items: center; gap: 6px; font-weight: 700; color: #fff8e6; }
+.sp img { width: 26px; height: 26px; border-radius: 6px; object-fit: contain; }
+.sz { font-weight: 800; color: #9fe8d0; }
+{% endblock %}
+
+{% block main %}
+<div class="rank-table">
+  <div class="rank-head">
+    <span>名次</span><span>物种</span><span>类别</span><span>尺寸</span><span>捕获次数</span><span>记录保持者</span>
+  </div>
+  {% for row in entries %}
+  <div class="rank-row">
+    <span class="pos{% if loop.index <= 3 %} top{% endif %}">#{{ loop.index }}</span>
+    <span class="sp">{% if row.img %}<img src="{{ row.img }}" alt="{{ row.species }}" />{% endif %}{{ row.species }}</span>
+    <span>{{ row.category }}</span>
+    <span class="sz">{{ row.sizeCm }} cm</span>
+    <span>{{ row.catchCount or 1 }} 次</span>
+    <span>{{ row.playerName }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

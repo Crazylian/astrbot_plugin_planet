@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.dt-wrap { display: flex; flex-direction: column; gap: 12px; }
+.dt-hero {
+  display: flex; gap: 18px; align-items: center;
+  background: linear-gradient(135deg, rgba(255, 210, 127, 0.1), rgba(143, 227, 200, 0.08));
+  border: 1px solid rgba(255, 210, 127, 0.25); border-radius: 16px; padding: 14px 18px;
+}
+.dt-hero img { width: 112px; height: 112px; border-radius: 14px; object-fit: contain; background: rgba(0, 0, 0, 0.22); }
+.dt-hero .ph {
+  width: 112px; height: 112px; border-radius: 14px;
+  background: rgba(143, 227, 200, 0.12); display: flex; align-items: center; justify-content: center; font-size: 40px;
+}
+.dt-hero .h-name { font-size: 26px; font-weight: 800; color: #fff7e6; }
+.dt-hero .h-sub { font-size: 15px; color: #cfe0d8; margin-top: 6px; font-weight: 600; }
+.dt-kv { display: flex; flex-wrap: wrap; gap: 9px; }
+.dt-kv .kv {
+  font-size: 14px; font-weight: 600; color: #f4faf6;
+  background: rgba(255, 255, 255, 0.08); border-radius: 9px; padding: 7px 11px;
+}
+.dt-kv .kv b { color: #ffd27f; font-weight: 800; margin-right: 7px; }
+.dt-kv .kv.grade-S { background: rgba(255, 210, 74, 0.22); border: 1px solid rgba(255, 210, 74, 0.5); color: #ffd24a; }
+.dt-kv .kv.grade-A { background: rgba(185, 140, 255, 0.22); border: 1px solid rgba(185, 140, 255, 0.5); color: #c8a6ff; }
+.dt-desc { font-size: 14.5px; color: #eaf3ee; line-height: 1.7; white-space: pre-wrap; }
+.dt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.dt-item {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(143, 227, 200, 0.18);
+  border-radius: 10px; padding: 8px; text-align: center;
+}
+.dt-thumb { width: 46px; height: 46px; object-fit: contain; border-radius: 8px; background: rgba(0, 0, 0, 0.18); margin: 0 auto 4px; display: block; }
+.dt-item .n { font-size: 13.5px; color: #fff7e6; font-weight: 700; }
+.dt-item .m { font-size: 11.5px; color: #cfe0d8; margin-top: 3px; word-break: break-word; }
+{% endblock %}
+
+{% block main %}
+<div class="dt-wrap">
+  <div class="dt-hero">
+    {% if img %}<img src="{{ img }}" alt="{{ title }}" />{% else %}<div class="ph">🌿</div>{% endif %}
+    <div>
+      <div class="h-name"{% if titleColor %} style="color:{{ titleColor }}"{% endif %}>{{ title }}</div>
+      <div class="h-sub">{{ subtitle }}</div>
+    </div>
+  </div>
+  {% if rows %}
+  <div class="glass-panel">
+    <div class="section-title">属性</div>
+    <div class="dt-kv">
+      {% for r in rows %}
+      <span class="kv{% if r.grade %} grade-{{ r.grade }}{% endif %}"><b>{{ r.label }}</b>{{ r.value }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if desc %}
+  <div class="glass-panel">
+    <div class="section-title">介绍</div>
+    <div class="dt-desc">{{ desc }}</div>
+  </div>
+  {% endif %}
+  {% for g in groups or [] %}
+  <div class="glass-panel">
+    <div class="section-title">{{ g.label }}{% if g.count %} · {{ g.count }}{% endif %}</div>
+    <div class="dt-grid">
+      {% for it in g['items'] %}
+      <div class="dt-item">
+        {% if it.img %}<img class="dt-thumb" src="{{ it.img }}" alt="{{ it.name }}" />{% endif %}
+        <div class="n"{% if it.color %} style="color:{{ it.color }}"{% endif %}>{{ it.name }}</div>
+        {% if it.meta %}<div class="m">{{ it.meta }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

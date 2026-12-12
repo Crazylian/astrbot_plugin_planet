@@ -1,0 +1,4506 @@
+{
+  "kindCount": 17,
+  "varietyCount": 85,
+  "crops": [
+    {
+      "kind": "卷心菜",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小卷心菜",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bc38f9df352beae80d75de7a4d6f5346ea89b6d0fbe8bdbe7fe8219d2748584e.png",
+          "description": "从菜丛里采摘下来的卷心菜，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120074
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的卷心菜，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "卷心菜",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/87c772221e646c4ca1a6a501c5201e7bbb84cc90eaf70c4188f934f837c114f5.png",
+          "description": "从菜从中采摘下来的卷心菜，\n很常见，榨汁或烹煮都合适。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120075
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从菜丛中收获的卷心菜，普通但很适合榨汁或烹饪。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异卷心菜",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0d8b0d52a34acbc8065ab7dc4ee3ffcf81f4406bbb2dcf98cc9eaa7bf8a37ef7.png",
+          "description": "从菜从中采摘下来的卷心菜，\n形色奇异，叶片仿佛在画心。",
+          "growing": {
+            "rule": "strange",
+            "seed": "卷心菜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120076
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的卷心菜，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕卷心菜",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d37ca6d85f1c0524a66976dec10438e1f1a5406c4e78887c1586476ab7cd66a1.png",
+          "description": "从菜从中采摘下来的卷心菜，\n大得像一盆绽开的盆景。",
+          "growing": {
+            "rule": "giant",
+            "seed": "卷心菜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120077
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的卷心菜，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王卷心菜",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/eaabd4304f1062c5521c32a6b707d4b9eff94232f4a78e8eccde6bca92d15567.png",
+          "description": "人人梦寐以求的果王！\n卷心菜卧在其中。",
+          "growing": {
+            "rule": "king",
+            "seed": "卷心菜种子",
+            "relatedIds": [
+              120069,
+              120070
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120078
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极卷心菜，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "土豆",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小土豆",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1f88ef7b25ab71f58c4f748abdb298eb2e84bb64003111d1b8864330143cd724.png",
+          "description": "从根茎处采摘下来的土豆，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120046
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的土豆，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "土豆",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/89388f7e0b0a7754634c4e809359e4961d6a06b15e334c2336da25e2b1752ea8.png",
+          "description": "从根茎处采摘下来的土豆，\n很常见，烤或煮都很合适。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120047
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从地下茎挖出的土豆，普通但很适合烘烤或水煮。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异土豆",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0d4746f476d481395045741115cebf7e3d5035dd503b313c093c4802ff87da35.png",
+          "description": "从根茎处采摘下来的土豆，\n形色奇异，聚在一起好像很开心。",
+          "growing": {
+            "rule": "strange",
+            "seed": "土豆种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120048
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的土豆，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕土豆",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8df40e2ed60e070fcd20936c94bae615ce2a6d2fc8df445b7afe2cbf971b8d42.png",
+          "description": "从根茎处采摘下来的丰硕土豆，\n大得像等不及要从土里冒出来。",
+          "growing": {
+            "rule": "giant",
+            "seed": "土豆种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120049
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的土豆，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王土豆",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fe419f43ce9f6856cf1a7b6bde45d18e5d6c884b0f46020dbc50b3c9ce47486f.png",
+          "description": "人人梦寐以求的果王！\n看起来像在做鬼脸。",
+          "growing": {
+            "rule": "king",
+            "seed": "土豆种子",
+            "relatedIds": [
+              120041,
+              120042
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120050
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极土豆，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "大蒜",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小大蒜",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/950ba057ed2d1c00f8b4857682853599be17b05f01ab9c10973017944d1bf3ca.png",
+          "description": "从地里拔起的大蒜，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120172
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的大蒜，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "禾夏H83区「大蒜小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "大蒜",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7fcdb34a1f17cb7c5ce347069d64a336cc18a5fed1d3fd80d9f04b9ccd4c6ac2.png",
+          "description": "从地里拔起的大蒜，\n蒜瓣饱满，辛香浓郁。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120173
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从土里挖出的大蒜，气味浓郁，是厨房里常见的调味作物。"
+            ],
+            "seeds_way": [
+              "禾夏H83区「大蒜小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获"
+            ]
+          }
+        },
+        {
+          "name": "奇异大蒜",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/98bc52315ee2a1ee413edf1b3b299b91435628fd7ecc80cec5e94c7d451ff7bd.png",
+          "description": "从地里拔起的大蒜，\n形色奇异，紫色似乎更有风味。",
+          "growing": {
+            "rule": "strange",
+            "seed": "大蒜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120174
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的大蒜，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "禾夏H83区「大蒜小屿」获取种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕大蒜",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0d5631133d82cfd4d3b632e7a9dd8471b173ce75b5828e6d2d9e0623486a026b.png",
+          "description": "从地里拔起的大蒜，\n个头很大，看起来能做很多道菜。",
+          "growing": {
+            "rule": "giant",
+            "seed": "大蒜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120175
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的大蒜，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "禾夏H83区「大蒜小屿」获取种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王大蒜",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/79f26bbc72686f14365c7bd5637aee4509a66d4c44e73b7c863713fb2bbf5146.png",
+          "description": "人人梦寐以求的果王！\n盈盈紫光，赐予一场辛辣绮梦。",
+          "growing": {
+            "rule": "king",
+            "seed": "大蒜种子",
+            "relatedIds": [
+              120167,
+              120168
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120176
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "在梦中加冕的终极大蒜，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "禾夏H83区「大蒜小屿」获取种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "小麦",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小小麦",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d6be6fc02cfe8c53937db331c8d8ef6e46d774a649248c0c3504ad12df8d65d2.png",
+          "description": "从小麦株上采摘下来的小麦，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 50156
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的小麦，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "小麦",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/172decadb38d6810489b5650b7b60e7260d647a5ad5962b54645a0f4fb406553.png",
+          "description": "从小麦株上采摘下来的小麦，\n很常见，烹饪时常作为主食。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 50157
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的小麦，普通却是厨房里的主食。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获"
+            ]
+          }
+        },
+        {
+          "name": "奇异小麦",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/537174b4978341cb1d5a48e3605277129ec38e892e849cba75dc7a51c3613d10.png",
+          "description": "从小麦株采摘下来的小麦，\n形色奇异，涂上了丰收的“腮红”。",
+          "growing": {
+            "rule": "strange",
+            "seed": "小麦种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 50158
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的小麦，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕小麦",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/663891d068288c741a77ae68a26889e6ca98735493bb851b8a3537637169aaab.png",
+          "description": "从小麦株采摘下来的小麦，\n非常丰硕，粒粒皆……能煮一碗粥！",
+          "growing": {
+            "rule": "giant",
+            "seed": "小麦种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 50159
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的小麦，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王小麦",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2fdcf1f7a5d3c0ea95faa0c1145263c5c4140c93813a767a809ff68617cf0363.png",
+          "description": "人人梦寐以求的果王！\n谁，在丰收的梦里，探出了头？",
+          "growing": {
+            "rule": "king",
+            "seed": "小麦种子",
+            "relatedIds": [
+              30216,
+              30217
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 50160
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "在梦中加冕的终极小麦，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "水稻",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小水稻",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a5fb7a701929ea461a9a7e02cfb39b551e93ec84e3f9fb6853cdc7dd27e02879.png",
+          "description": "从水稻株上采摘下来的水稻，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120033
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的水稻，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "水稻",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/af33b484eeec52fd8aa9fd8026913508708c89e21a50a700e5a6275ff51fd7ca.png",
+          "description": "从水稻株上采摘下来的水稻，\n很常见，是禾夏人钟爱的主食。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120034
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的水稻，是禾夏人喜爱的常见主食。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获"
+            ]
+          }
+        },
+        {
+          "name": "奇异水稻",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/45fd6c715e811d75419d199f9426dffcc0e56429c3af2cbb10644c26729d027f.png",
+          "description": "从水稻株采摘下来的水稻，\n形色奇异，是吸饱了阳光的缘故吗？",
+          "growing": {
+            "rule": "strange",
+            "seed": "水稻种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120035
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的水稻，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕水稻",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bb8f11577fc5408022d728d4dc776bcb450c7d843e9e6fad10ec43a4681d691f.png",
+          "description": "从水稻株采摘下来的水稻，\n非常丰硕，与一位老人共享禾下乘凉的梦。",
+          "growing": {
+            "rule": "giant",
+            "seed": "水稻种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120036
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的水稻，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王水稻",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5a28d31cf9af406f549e6a5d61e628db156ac6ea7788740f39f7c9b6a613eb72.png",
+          "description": "人人梦寐以求的果王！\n稻穗抬起头，唤醒了丰收的梦。",
+          "growing": {
+            "rule": "king",
+            "seed": "水稻种子",
+            "relatedIds": [
+              120028,
+              120029
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120037
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "在梦中加冕的终极水稻，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "火龙果",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小火龙果",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/95dada64c91c7ece5c098725c1b5937ec04120d3ecc7ded974b93102c27c5bfd.png",
+          "description": "从火龙果株上采摘下来的火龙果，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120186
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的火龙果，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "塔法T31区「火龙果村小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "火龙果",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a1264b53198136c9282144d4a8a52eb3b6485fe2915e761c1162001b4f364a87.png",
+          "description": "从火龙果株上采摘下来的火龙果，\n剥开火红的外皮，果肉清甜爽口。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120187
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上摘下的火龙果，剥开红色外皮，就是清甜爽口的果肉。"
+            ],
+            "seeds_way": [
+              "塔法T31区「火龙果村小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获"
+            ]
+          }
+        },
+        {
+          "name": "奇异火龙果",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b3e3bb4002be002f41b5d9d1723dc5c36fadae209c349446d489a160fc062e8a.png",
+          "description": "从火龙果株采摘下来的火龙果，\n金灿灿的，像被阳光镀过一层。",
+          "growing": {
+            "rule": "strange",
+            "seed": "火龙果种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120188
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的火龙果，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "塔法T31区「火龙果村小屿」获取种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕火龙果",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1a4431b9a811061b0abab604013053a13c167e9252d2a2d6a45daf1eec96ea6f.png",
+          "description": "从火龙果株上采摘下来的火龙果，\n苞片如鳞层层撑开，暗示着饱满的果肉。",
+          "growing": {
+            "rule": "giant",
+            "seed": "火龙果种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120189
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的火龙果，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "塔法T31区「火龙果村小屿」获取种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王火龙果",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/725ed3bdf1fec54040129353bfac7f94a4c96abd20e4f0ac448b65ebaddbea8e.png",
+          "description": "人人梦寐以求的果王！\n像大地燃起的一团金色火焰。",
+          "growing": {
+            "rule": "king",
+            "seed": "火龙果种子",
+            "relatedIds": [
+              120181,
+              120182
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120190
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "在梦中加冕的终极火龙果，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "塔法T31区「火龙果村小屿」获取种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "玉米",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小玉米",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a03cbf16231070f435296466d5fb22874525636aff20b60fee8718bb84beb09a.png",
+          "description": "从玉米株上采摘下来的玉米，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120102
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的玉米，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "玉米",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/abae4296d91e01ba5357a3f34945f919964808d32648430c9cf7316f0b7b47bf.png",
+          "description": "从玉米株上采摘下来的玉米，\n很常见，是主食，是配菜，是一切可能。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120103
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上掰下的玉米，普通却既能当主食也能当配菜。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异玉米",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/147a11288970c6ecc730debbc2d71b9d447f39fb01be7ba23b9a5e0b67a4ac62.png",
+          "description": "从玉米株上采摘下来的玉米，\n它看起来很热，但这应该是错觉。",
+          "growing": {
+            "rule": "strange",
+            "seed": "玉米种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120104
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的玉米，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕玉米",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c36eae34212f6deb8ecc6a94617e2b6a51338012c678081d6e0d3ca42759df0f.png",
+          "description": "从玉米株上采摘下来的丰硕玉米，\n玉米粒饱满到快要蹦出来。",
+          "growing": {
+            "rule": "giant",
+            "seed": "玉米种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120105
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的玉米，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王玉米",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5a4cc2aba76c2522666dbfd13a956518b970a0cb90ecd1366c6de201988e88ae.png",
+          "description": "人人梦寐以求的果王！\n有股帝王般的气势，\n不能低头，王冠会掉。",
+          "growing": {
+            "rule": "king",
+            "seed": "玉米种子",
+            "relatedIds": [
+              120097,
+              120098
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120106
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极玉米，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "甜瓜",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小甜瓜",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9dc1a8e8f7ad6936dfef856de5fe23d4618e107768ee51813d2842d9269804f5.png",
+          "description": "从藤蔓处采摘下来的甜瓜，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120014
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的甜瓜，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "甜瓜",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6223693b9b5ffacc4c88c4e74876f7a73d815c7640944bb5f7809e6f664e6661.png",
+          "description": "从藤蔓处采摘下来的甜瓜，\n很常见，适合做果饮或配菜。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120015
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从藤蔓上收获的甜瓜，普通但很适合榨汁或做配菜。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异甜瓜",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/69b38382f04d97d50b48552bee89f728957b3415b3342dc6e0884ba31c49c7cc.png",
+          "description": "从藤蔓处采摘下来的甜瓜，\n形色奇异，吃前，最好摘下它的“小帽子”。",
+          "growing": {
+            "rule": "strange",
+            "seed": "甜瓜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120016
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的甜瓜，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕甜瓜",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/249b7ef02a0f88ba84e4de02484ea5f9fd12b236127c4a6ad4b51344c5edc765.png",
+          "description": "从藤蔓处采摘下来的丰硕甜瓜，\n非常丰硕，一只手抱不住……不过、一根藤可以！",
+          "growing": {
+            "rule": "giant",
+            "seed": "甜瓜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120017
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的甜瓜，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王甜瓜",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c22f2a29ac7b62e1e03eded9a9478900508bb69946c029c1a67b9d78dc73edc8.png",
+          "description": "人人梦寐以求的果王！\n被自己甜甜的成长惊艳了。",
+          "growing": {
+            "rule": "king",
+            "seed": "甜瓜种子",
+            "relatedIds": [
+              120009,
+              120010
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120018
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极甜瓜，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "番茄",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小番茄",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0683383041336c2349bda6773c233d666ab9b5baed44a876b9bbb98433f7d1a0.png",
+          "description": "从番茄株上采摘下来的果实，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 50164
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的番茄，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "番茄",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f0074328dae0409f925c194d282b16643277742c0b55453d2230663af49d136e.png",
+          "description": "从番茄株上采摘下来的果实，\n很常见，看起来，生了“一堆”气。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 50165
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的番茄，普通却带着一股“火气”。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异番茄",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2adcb9ceeba93193a22e726e25f927db2650e1fe90428b35c256b0e8fbaf76e5.png",
+          "description": "从番茄株上采摘下来的果实，\n形色奇异，“鼻子”圆圆。",
+          "growing": {
+            "rule": "strange",
+            "seed": "番茄种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 50166
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的番茄，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕番茄",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/35fcbe1fc32db9454734235d9e11847fc28ef89cf6a4c004357073b01566c1ff.png",
+          "description": "从番茄株上采摘下来的果实，\n非常丰硕，在发自己的“光”。",
+          "growing": {
+            "rule": "giant",
+            "seed": "番茄种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 50167
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的番茄，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王番茄",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2bed4f3b10d659e74aaf591aef1f5f53c1527dca2fb3563c45a9b49621847eae.png",
+          "description": "人人梦寐以求的果王！\n被自然，雕刻出“生气勃勃”的模样。",
+          "growing": {
+            "rule": "king",
+            "seed": "番茄种子",
+            "relatedIds": [
+              30221,
+              30222
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 50168
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极番茄，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "百香果",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小百香果",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/b51fd6f8d8674d6bd27ebb4d222047c303c97c40e050cab5cc0aff59dab76c8d.png",
+          "description": "从百香果株上采摘下来的百香果，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 50324
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的百香果，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "友邻赠予获得"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "百香果",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a0a7116d8094c9dc10d099dcf20578002ad3314ff3326f3dd4f8a87e9a65fbd0.png",
+          "description": "从百香果株上采摘下来的百香果，\n很常见，自带百般香气。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 50325
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的百香果，普通却香气浓郁。"
+            ],
+            "seeds_way": [
+              "友邻赠予获得"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异百香果",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6ee31cf391a5657e75006ce25351be1bec196c41c2039e154315e74c8b3ff152.png",
+          "description": "从百香果株上采摘下来的百香果，\n形色奇异，鼻子……是闻到了香味吗？",
+          "growing": {
+            "rule": "strange",
+            "seed": "百香果种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 50326
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的百香果，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "友邻赠予获得"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕百香果",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/833117e16805af7e93d71f5daf3918b0e46e2a4ebc4f759c98a55d25478a9299.png",
+          "description": "从百香果株上采摘下来的百香果，\n非常丰硕，这颗“星球”里，也住着香气扑鼻的居民吗？",
+          "growing": {
+            "rule": "giant",
+            "seed": "百香果种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 50327
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的百香果，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "友邻赠予获得"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王百香果",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/07c5255fe4dca999dd9653d74d024661fa00c5ec6b01fd4e1d512d71edbf0a7e.png",
+          "description": "人人梦寐以求的果王！\n金灿灿的果实，比黄金更香甜！",
+          "growing": {
+            "rule": "king",
+            "seed": "百香果种子",
+            "relatedIds": [
+              30262,
+              30263
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 50328
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极百香果，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "友邻赠予获得"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "胡萝卜",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小胡萝卜",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/18cf1367ebb349cf60f60e4bd077946c61407f7b9c983b7474a3a3199e79ef8a.png",
+          "description": "从地里拔起的胡萝卜，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120144
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的胡萝卜，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "胡萝卜",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d7d68c186eaaa18446ba3a1f659e709d842c4c94be12ab7ccb02125690816db9.png",
+          "description": "从地里拔起的胡萝卜，\n很健康，长势很健康，食用起来也是。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120145
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从土里拔出的胡萝卜，长势健康，吃起来也很健康。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异胡萝卜",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e03ae7378f45e8a2bf365bae9368908071ae670bc1b11c12a7ea0508530d8622.png",
+          "description": "从地里拔起的胡萝卜，\n好像被大地憋红了脸。",
+          "growing": {
+            "rule": "strange",
+            "seed": "胡萝卜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120146
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的胡萝卜，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕胡萝卜",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/41a534e08a0abd5fc1631ba3ba6f8a4ca814ae7caa20d3831f72f1535f30c43f.png",
+          "description": "从地里拔起的胡萝卜，\n很丰硕，在星空街市应该很受欢迎。",
+          "growing": {
+            "rule": "giant",
+            "seed": "胡萝卜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120147
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的胡萝卜，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王胡萝卜",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d0aa49618d86f3032d4e1e60809afff56b3fcca252829ecce83234ddc2960882.png",
+          "description": "人人梦寐以求的果王！\n巨大而梦幻，像一座动画中走出来的小房子。",
+          "growing": {
+            "rule": "king",
+            "seed": "胡萝卜种子",
+            "relatedIds": [
+              120139,
+              120140
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120148
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极胡萝卜，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "茄子",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小茄子",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1f834b6c84ab03f9c9fb741adf2a628efbf8d94c4dbb78891734e94b7054ada8.png",
+          "description": "从茄子株上采摘下来的茄子，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120158
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的茄子，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "茄子",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a3d834f3fe8edab0bcdcae712c4e27aa92b448bab49c5df4ca650c7b30f97d3f.png",
+          "description": "从茄子株上采摘下来的茄子，\n盈盈紫紫，挂满枝。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120159
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的茄子，紫油油地挂满枝头。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异茄子",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/23f77b492449f527a6f0558fcd122e1afecd73c41399e15b06f96a0b509c7739.png",
+          "description": "从茄子株采摘下来的茄子，\n形色奇异，仿佛坐在雪里。",
+          "growing": {
+            "rule": "strange",
+            "seed": "茄子种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120160
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的茄子，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕茄子",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f36fea4c2a817e98dd1e21a2f6733447b58f3bc934fc7d177db88f88e14b1a45.png",
+          "description": "从茄子株上采摘下来的茄子，\n很丰硕，几乎直坠大地。",
+          "growing": {
+            "rule": "giant",
+            "seed": "茄子种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120161
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的茄子，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王茄子",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/53c7430ce4531509b41c6fdf2d5af50270b0b2611712f64f1779bc766d628bdd.png",
+          "description": "人人梦寐以求的果王！\n有着梦幻如油画般的色彩。",
+          "growing": {
+            "rule": "king",
+            "seed": "茄子种子",
+            "relatedIds": [
+              120153,
+              120154
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120162
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极茄子，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "草莓",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小草莓",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a7b09af7e615161862078ae6a464ad6fcc12848fe3f9d18d34af07f9b59282e7.png",
+          "description": "从草莓株上采摘下来的草莓，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120116
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的草莓，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "草莓",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5e76721cb7abd79d1782ba50d7806e4b4d7bb9cdfae3e4fb54853743d9641f08.png",
+          "description": "从草莓株上采摘下来的草莓，\n甜甜的，很适合用来烹饪甜蜜的食物。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120117
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上摘下的草莓，香甜可口，很适合用来做甜点。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异草莓",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8c48d68483295b02556c2a9748954e1b26aabe0b0000069a1e25c15b32ac7b24.png",
+          "description": "从草莓株采摘下来的草莓，\n形色奇异，拥有白巧克力一般的色彩。",
+          "growing": {
+            "rule": "strange",
+            "seed": "草莓种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120118
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的草莓，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕草莓",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0b31a1a5f8d90b72b592d75f1b945006563c60af672cb0d3a507a9386cb3bf22.png",
+          "description": "从草莓株上采摘下来的丰硕草莓，\n饱满多汁，仿佛一触即破。",
+          "growing": {
+            "rule": "giant",
+            "seed": "草莓种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120119
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的草莓，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王草莓",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9d113319495cf3355ebd2f8ad57de413366f420cce7a15674c4f4888c0b2894a.png",
+          "description": "人人梦寐以求的果王！\n白宝石一般珠圆玉润，画出甜甜爱心。",
+          "growing": {
+            "rule": "king",
+            "seed": "草莓种子",
+            "relatedIds": [
+              120111,
+              120112
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120120
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极草莓，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "菠萝",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小菠萝",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bec8fe02d944abcfea9e337028febc0a4793ae4f9674660000975cb4e90e9fe3.png",
+          "description": "从菠萝株上采摘下来的菠萝，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120060
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的菠萝，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "菠萝",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/db379bffbeb756d3517ed4398c76a376d2d5c9501a6b4d3c9055df8aae3ebe84.png",
+          "description": "从菠萝株上采摘下来的菠萝，\n很常见，烹煮烤榨都好吃。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120061
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上摘下的菠萝，无论煮、烤还是榨汁都很美味。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异菠萝",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4e69f46eac152693885f3b8dbd2bb46145d8b3f1b4771c7a9f6a7d78bd20b5f7.png",
+          "description": "从菠萝株上采摘下来的菠萝，\n鲜艳的果实可能有毒，菠萝除外。",
+          "growing": {
+            "rule": "strange",
+            "seed": "菠萝种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120062
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的菠萝，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕菠萝",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4a47ac2ef95385650f0dca8e0b14f59745173a81aea3aa823a20ef35e929dc45.png",
+          "description": "从菠萝株上采摘下来的丰硕菠萝，\n请小心，被菠萝砸晕的概率不为零。",
+          "growing": {
+            "rule": "giant",
+            "seed": "菠萝种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120063
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的菠萝，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王菠萝",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/04b6005a259ee6e95e179493efe7fa4ee431a46d5e39b42d02fd55a0f1bebba9.png",
+          "description": "人人梦寐以求的果王！\n看起来很和蔼……\n嗯？和蔼？",
+          "growing": {
+            "rule": "king",
+            "seed": "菠萝种子",
+            "relatedIds": [
+              120055,
+              120056
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120064
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极菠萝，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "蓝莓",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小蓝莓",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/aa6f9961f148904d185204a12d72a6068ccc5f445f563b66d8ac26ad6316536b.png",
+          "description": "从蓝莓株上采摘下来的蓝莓，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120214
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的蓝莓，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "沐雪季·禾夏H84区「莓果小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "蓝莓",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7ec64192b90254cde166f830c100bb6ca73ddbf4f8834a4af4f26dc00e2c374f.png",
+          "description": "从蓝莓株上采摘下来的蓝莓，\n很常见，酸甜可口。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120215
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上摘下的蓝莓，非常常见，酸甜可口。"
+            ],
+            "seeds_way": [
+              "沐雪季·禾夏H84区「莓果小屿」获取种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异蓝莓",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5f70cd371ec38b9ec18607b2f026b4c9a031e634ff7f3ebcdcfe4bd596e73d16.png",
+          "description": "从蓝莓株采摘下来的蓝莓，\n形色奇异，粉嫩清甜，如一缕清新的春风。",
+          "growing": {
+            "rule": "strange",
+            "seed": "蓝莓种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120216
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的蓝莓，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "沐雪季·禾夏H84区「莓果小屿」获取种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕蓝莓",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/0789da428701223761977daa1693b09a2b36539c97d856493583b9942955f2dc.png",
+          "description": "从蓝莓株上采摘下来的蓝莓，\n鼓鼓囊囊，马上要从枝头滚落。",
+          "growing": {
+            "rule": "giant",
+            "seed": "蓝莓种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120217
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的蓝莓，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "沐雪季·禾夏H84区「莓果小屿」获取种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王蓝莓",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c1c56dd29522d7c6fb8ec4c5b2869cfbbcfeafc9aa9c2c31c39ed4ba93e41037.png",
+          "description": "人人梦寐以求的果王！\n酸酸甜甜，把整个春天，都抱进了怀里。",
+          "growing": {
+            "rule": "king",
+            "seed": "蓝莓种子",
+            "relatedIds": [
+              120209,
+              120210
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120218
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极蓝莓，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "沐雪季·禾夏H84区「莓果小屿」获取种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "辣椒",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小辣椒",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/84d7a88036008180980e5e9283a660a04b707dea8963889f474c5cfc1973494b.png",
+          "description": "从辣椒株上采摘下来的辣椒，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120088
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的辣椒，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "辣椒",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/435e051d5e004764c4aa9a153bedb86b1f204cf713671771698b21d7cef4460b.png",
+          "description": "从辣椒株上采摘下来的辣椒，\n很常见，烹饪时带来特殊滋味。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120089
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上摘下的辣椒，普通却能为料理增添特别的风味。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获"
+            ]
+          }
+        },
+        {
+          "name": "奇异辣椒",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e77b70014dccb9c67f7b1ff9a0ca6b9413c706ade21379b30be78e0c36228a6d.png",
+          "description": "从辣椒株上采摘下来的辣椒，\n形色奇异，像点亮田地的小灯笼。",
+          "growing": {
+            "rule": "strange",
+            "seed": "辣椒种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120090
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的辣椒，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕辣椒",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fb8bd9386e1fb2fa79079577215e87fff537857d04150031d2085e10ffdab090.png",
+          "description": "从辣椒株上采摘下来的丰硕辣椒，\n远看像一大团火在燃烧。",
+          "growing": {
+            "rule": "giant",
+            "seed": "辣椒种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120091
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "从植株上收获的辣椒，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王辣椒",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2f24544b3f5c51cd63e101322542965701c3d3bf5a45e301cc231e5fbcb5c68b.png",
+          "description": "人人梦寐以求的果王！\n像戴着个小帽子。",
+          "growing": {
+            "rule": "king",
+            "seed": "辣椒种子",
+            "relatedIds": [
+              120083,
+              120084
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120092
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "1天（1次收获）",
+            "desc": [
+              "在梦中加冕的终极辣椒，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "kind": "黄瓜",
+      "variantCount": 5,
+      "varieties": [
+        {
+          "name": "瘦小黄瓜",
+          "variant": "瘦小",
+          "quality": "白色",
+          "quality_level": 0,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/03505d531a5a34e441a836d194bbe0838fbe99be0e9169ded737749476083917.png",
+          "description": "从黄瓜藤采摘下来的黄瓜，\n有些瘦小，不影响食用。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 84,
+            "variantValue": 0,
+            "fruitEntityId": 120130
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的黄瓜，个头偏小、发育不良，但依然可以食用。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "未按时浇水或生长环境不佳时，成熟后有概率变成瘦小"
+            ]
+          }
+        },
+        {
+          "name": "黄瓜",
+          "variant": "普通",
+          "quality": "蓝色",
+          "quality_level": 1,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1529418f3b710b135f6f624c99c253a81d40ce5e00f6c08c0e8de2b26bf0bf5a.png",
+          "description": "从黄瓜藤上采摘下来的黄瓜，\n清新爽口，烹饪后别有一番滋味。",
+          "growing": {
+            "ruleDetails": null
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 1,
+            "fruitEntityId": 120131
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从藤蔓上摘下的黄瓜，清脆爽口，煮熟后别有风味。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "播种对应种子",
+              "每日浇水，成熟后收获",
+              "成熟后可继续收获，共3次"
+            ]
+          }
+        },
+        {
+          "name": "奇异黄瓜",
+          "variant": "奇异",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/747ae0983d91cd0a439b963bd61e300cec939bc1e7509a70fe7c8b0e8746ef88.png",
+          "description": "从黄瓜藤上采摘下来的黄瓜，\n形色奇异，亮亮的，感觉像在发光。",
+          "growing": {
+            "rule": "strange",
+            "seed": "黄瓜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物混种，更容易收获奇异作物。",
+                "种植时，在周围种下其他品类的作物，就是“混种”。",
+                "“混种”的田地，每天浇水，作物成熟后，可能生长出颜色或形状不一的奇异作物果实。"
+              ],
+              "title": "奇异作物 · 混种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 56,
+            "qualityValue": 80,
+            "variantValue": 2,
+            "fruitEntityId": 120132
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的黄瓜，形状和颜色都与普通品种不同。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将不同种类的作物混种",
+              "每日按时浇水，成熟时有概率获得奇异"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ],
+                [
+                  "作物B",
+                  "奇异",
+                  "作物B"
+                ],
+                [
+                  "作物A",
+                  "作物B",
+                  "作物A"
+                ]
+              ],
+              "note": [
+                "不同作物相邻混种，成熟后概率收获奇异作物。",
+                "混种的作物品类越多，出现奇异的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "丰硕黄瓜",
+          "variant": "丰硕",
+          "quality": "紫色",
+          "quality_level": 2,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d4b63773719f6e166cbcf41d0e76be9ea394ee52fa19196ea5375cf66f8fa10c.png",
+          "description": "从黄瓜藤上采摘下来的丰硕黄瓜，\n从很远就能闻到清新的气息。",
+          "growing": {
+            "rule": "giant",
+            "seed": "黄瓜种子",
+            "relatedIds": [],
+            "ruleDetails": {
+              "steps": [
+                "通过作物同种，更容易收获丰硕作物。",
+                "种植时，在周围种下相同品类的作物，就是“同种”。",
+                "“同种”的田地，每天浇水，作物成熟后，可能生长出较为巨大的丰硕作物果实。"
+              ],
+              "title": "丰硕作物 · 同种"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 2,
+            "fruitEntityId": 120133
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "从植株上收获的黄瓜，体型巨大、饱满丰硕。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "将同种作物集中密植",
+              "每日按时浇水，成熟时有概率获得丰硕"
+            ],
+            "plot": {
+              "size": "3×3",
+              "cols": 3,
+              "grid": [
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "丰硕",
+                  "普通"
+                ],
+                [
+                  "普通",
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "同种作物相邻种植，成熟后概率收获丰硕作物。",
+                "相邻的同种作物越多，出现丰硕的概率越高。"
+              ]
+            }
+          }
+        },
+        {
+          "name": "梦幻果王黄瓜",
+          "variant": "梦幻果王",
+          "quality": "金色",
+          "quality_level": 3,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/dc3ccf0fae5a000f7b59f818553c3dea939e1312ba5d3813572d07ef9efb989e.png",
+          "description": "人人梦寐以求的果王！\n在田地里，点亮一盏黄色的光。",
+          "growing": {
+            "rule": "king",
+            "seed": "黄瓜种子",
+            "relatedIds": [
+              120125,
+              120126
+            ],
+            "ruleDetails": {
+              "steps": [
+                "梦幻果王更容易在丰硕作物和奇异作物附近出现。",
+                "当四块田地内同时存在已成熟的同类丰硕作物和同类奇异作物时，附近的作物成熟后，可能生长出最高级的作物——梦幻果王。",
+                "梦幻果王将吸收附近四块田地的营养。"
+              ],
+              "title": "梦幻果王 · 培育"
+            }
+          },
+          "cropInfo": {
+            "growthValue": 60,
+            "qualityValue": 84,
+            "variantValue": 3,
+            "fruitEntityId": 120134
+          },
+          "provenance": "星谷助手+gitee",
+          "giteeDetail": {
+            "time": "2天（3次收获）",
+            "desc": [
+              "在梦中加冕的终极黄瓜，是备受追捧的稀有作物。"
+            ],
+            "seeds_way": [
+              "格连商店购买对应种子"
+            ],
+            "crops_way": [
+              "种植等级达到6级",
+              "在2×2地块中放入同种作物的丰硕与奇异各1株，周围种普通同类",
+              "普通作物成熟时有概率吸收养分，长成梦幻果王"
+            ],
+            "plot": {
+              "size": "2×2",
+              "cols": 2,
+              "grid": [
+                [
+                  "奇异",
+                  "丰硕"
+                ],
+                [
+                  "普通",
+                  "普通"
+                ]
+              ],
+              "note": [
+                "梦幻果王将占用4块地，本质是1奇异+1丰硕+2普通作物合成。",
+                "普通作物成熟时将概率形成果王，并不是一定会形成果王。",
+                "推荐布局：CCCC / ABAB / CCCC（C=普通，A=奇异，B=丰硕），成熟时最多有6个位置可能形成果王。"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

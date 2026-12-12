@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.fc-wrap { display: flex; flex-direction: column; gap: 16px; }
+.fc-hero {
+  display: flex; gap: 16px; align-items: center;
+  background: linear-gradient(135deg, rgba(255, 210, 127, 0.12), rgba(143, 227, 200, 0.08));
+  border: 1px solid rgba(255, 210, 127, 0.28); border-radius: 16px; padding: 14px 18px;
+}
+.fc-hero img { width: 100px; height: 100px; border-radius: 14px; object-fit: contain; background: rgba(0, 0, 0, 0.22); }
+.fc-hero .ph { width: 100px; height: 100px; border-radius: 14px; background: rgba(143, 227, 200, 0.1); display: flex; align-items: center; justify-content: center; font-size: 38px; }
+.fc-hero .h-name { font-size: 26px; font-weight: 800; color: #fff7e6; }
+.fc-hero .h-sub { font-size: 14px; color: #cfe0d8; margin-top: 5px; }
+.fc-hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.fc-hero .chip { font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 5px 10px; }
+.fc-hero .chip b { color: #ffd27f; margin-right: 5px; }
+.fc-chart {
+  position: relative; overflow: hidden; border-radius: 16px;
+  background: radial-gradient(120% 120% at 15% 8%, rgba(20, 48, 58, 0.65), rgba(8, 18, 28, 0.72));
+  border: 1px solid rgba(143, 227, 200, 0.25);
+}
+.fc-fam { position: absolute; left: 16px; top: 10px; z-index: 6; font-size: 18px; font-weight: 800; color: #ffe4ad; }
+.fc-svg { position: absolute; left: 0; top: 0; z-index: 2; }
+.fc-svg path { fill: none; stroke: #ffd27f; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.fc-node { position: absolute; width: 88px; display: flex; flex-direction: column; align-items: center; z-index: 4; }
+.fc-ico {
+  width: 82px; height: 82px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09); border: 3px solid #9aa7b5;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.fc-ico img { width: 68px; height: 68px; object-fit: contain; }
+.fc-node.g-C .fc-ico { border-color: #ffffff; }
+.fc-node.g-B .fc-ico { border-color: #5ea0ff; }
+.fc-node.g-A .fc-ico { border-color: #b98cff; }
+.fc-node.g-S .fc-ico { border-color: #ffd24a; }
+.fc-node .nm {
+  margin-top: 4px; font-size: 12px; font-weight: 800; color: #fff7e6;
+  background: rgba(9, 20, 30, 0.78); border: 1px solid rgba(143, 227, 200, 0.22);
+  border-radius: 7px; padding: 2px 6px; white-space: nowrap;
+}
+.fc-node.hl .fc-ico { border-color: #ffd24a; box-shadow: 0 0 0 4px rgba(255, 210, 74, 0.35); }
+.fc-node.hl .nm { color: #2a1c00; background: #ffd24a; border-color: #ffe08a; }
+{% endblock %}
+
+{% block main %}
+<div class="fc-wrap">
+  {% if hero %}
+  <div class="fc-hero">
+    {% if hero.img %}<img src="{{ hero.img }}" alt="{{ hero.name }}" />{% else %}<div class="ph">🌸</div>{% endif %}
+    <div>
+      <div class="h-name">{{ hero.name }}</div>
+      {% if hero.sub %}<div class="h-sub">{{ hero.sub }}</div>{% endif %}
+      {% if hero.attrs %}
+      <div class="chips">
+        {% for a in hero.attrs %}<span class="chip"><b>{{ a.label }}</b>{{ a.value }}</span>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% for ch in charts %}
+  <div class="fc-chart" style="width:{{ ch.width }}px;height:{{ ch.height }}px">
+    <div class="fc-fam">{{ ch.family }}</div>
+    <svg class="fc-svg" width="{{ ch.width }}" height="{{ ch.height }}" viewBox="0 0 {{ ch.width }} {{ ch.height }}">
+      {% for e in ch.edges %}<path d="{{ e.d }}"></path>{% endfor %}
+    </svg>
+    {% for nd in ch.nodes %}
+    <div class="fc-node {% if nd.hl %}hl {% endif %}g-{{ nd.grade or 'C' }}" style="left:{{ nd.x }}px;top:{{ nd.y }}px;margin-left:-44px;margin-top:-41px">
+      <div class="fc-ico">
+        {% if nd.img %}<img src="{{ nd.img }}" alt="{{ nd.name }}" />{% else %}<span>🌼</span>{% endif %}
+      </div>
+      <span class="nm">{{ nd.name }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

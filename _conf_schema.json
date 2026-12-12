@@ -1,0 +1,168 @@
+{
+  "enabled_groups": {
+    "description": "允许启用本插件的群号白名单（留空表示所有群均可用；填写后非白名单群将静默跳过且不推送提醒）",
+    "type": "list",
+    "default": []
+  },
+  "allow_private": {
+    "description": "是否允许私聊触发插件指令",
+    "type": "bool",
+    "default": true
+  },
+  "command_prefixes": {
+    "description": "命令前缀列表（大小写不敏感，带严格单词边界防误触发）",
+    "type": "list",
+    "default": ["p", "pp", "planet", "#星布谷地", "#星布", "#杏鲍菇"]
+  },
+  "query_others": {
+    "description": "是否允许查询他人绑定信息（@某人）",
+    "type": "bool",
+    "default": true
+  },
+  "render_enabled": {
+    "description": "是否启用 HTML 图片渲染（失败或关闭时自动回退为结构化纯文本）",
+    "type": "bool",
+    "default": true
+  },
+  "render_quality": {
+    "description": "HTML 渲染图片质量（40-100）",
+    "type": "int",
+    "default": 80
+  },
+  "render_inline_images": {
+    "description": "渲染卡片时内联本地无水印缩略图（受总大小上限控制，适配远程 t2i 端点）",
+    "type": "bool",
+    "default": true
+  },
+  "render_backend": {
+    "description": "HTML 卡片渲染后端：auto（优先本地 Playwright 无头 Chromium，失败自动降级 AstrBot html_render，再失败回退纯文本）、local_playwright（仅本地 Playwright，失败直接回退纯文本）、astrbot（仅 AstrBot html_render）",
+    "type": "string",
+    "options": ["auto", "local_playwright", "astrbot"],
+    "default": "auto"
+  },
+  "render_timeout_sec": {
+    "description": "单次 HTML 卡片渲染超时时间（秒，3-60），同时约束本地 Playwright 与 AstrBot html_render 回调",
+    "type": "int",
+    "default": 10
+  },
+  "render_cache_ttl_sec": {
+    "description": "本地 Playwright 渲染 JPEG 内容哈希磁盘缓存有效期（秒，0-86400；0 表示每次渲染独立文件但仍做目录容量清理）",
+    "type": "int",
+    "default": 600
+  },
+  "xbgd_base_url": {
+    "description": "星光小站 API 基地址",
+    "type": "string",
+    "default": "https://xbgd.sanha2333.cn/api"
+  },
+  "xbgd_token": {
+    "description": "星光小站可选写入 Token（留空仍可使用公开接口与本地 UGC 兜底）",
+    "type": "string",
+    "default": ""
+  },
+  "xbgd_priority": {
+    "description": "星光小站数据源优先级（0-100，越大越优先）",
+    "type": "int",
+    "default": 85
+  },
+  "xbgd_cache_ttl": {
+    "description": "星光小站响应缓存 TTL（秒）",
+    "type": "int",
+    "default": 300
+  },
+  "holyfox_url": {
+    "description": "Holyfox 兑换码 API 地址",
+    "type": "string",
+    "default": "https://petiti-planet.holyfox.net/api/codes"
+  },
+  "holyfox_priority": {
+    "description": "Holyfox 兑换码数据源优先级（0-100）",
+    "type": "int",
+    "default": 82
+  },
+  "holyfox_cache_ttl": {
+    "description": "Holyfox 缓存 TTL（秒）",
+    "type": "int",
+    "default": 300
+  },
+  "bugubook_priority": {
+    "description": "杏鲍菇手册菜谱数据源优先级（0-100）",
+    "type": "int",
+    "default": 80
+  },
+  "miyoushe_base_url": {
+    "description": "米游社公开 BBS API 基地址（gids=10，免 Cookie 公开资讯）",
+    "type": "string",
+    "default": "https://bbs-api.miyoushe.com"
+  },
+  "miyoushe_priority": {
+    "description": "米游社公开 BBS 数据源优先级（0-100）",
+    "type": "int",
+    "default": 75
+  },
+  "miyoushe_cache_ttl": {
+    "description": "米游社公开 BBS 缓存/节流 TTL（秒）",
+    "type": "int",
+    "default": 1800
+  },
+  "local_priority": {
+    "description": "本地静态库与 UGC 兜底优先级（0-100）",
+    "type": "int",
+    "default": 70
+  },
+  "buyan_priority": {
+    "description": "Buyan 英文菜谱补集数据源优先级（0-100）",
+    "type": "int",
+    "default": 60
+  },
+  "mock_enabled": {
+    "description": "是否启用低优先级离线 Mock 模拟兜底源（默认关闭；开启后外部站点不可达时返回显式标记 Mock 的示例数据）",
+    "type": "bool",
+    "default": false
+  },
+  "mock_priority": {
+    "description": "离线 Mock 兜底源优先级（0-100）",
+    "type": "int",
+    "default": 20
+  },
+  "http_timeout_seconds": {
+    "description": "外部 HTTP 请求默认超时（秒）",
+    "type": "int",
+    "default": 8
+  },
+  "ugc_cooldown_seconds": {
+    "description": "社区发布/提交 UGC 最小冷却时间（秒）",
+    "type": "int",
+    "default": 15
+  },
+  "reminder_enabled": {
+    "description": "启用后台定时提醒调度器（各群仍默认关闭，需在群内手动开启）",
+    "type": "bool",
+    "default": true
+  },
+  "veg_reminder_enabled": {
+    "description": "允许菜价刷新提醒（每日 11:00 / 19:00，对已开启该提醒的群推送）",
+    "type": "bool",
+    "default": true
+  },
+  "activity_reminder_enabled": {
+    "description": "允许社区活动与截止提醒（每 10 分钟检查，对已开启该提醒的群推送）",
+    "type": "bool",
+    "default": true
+  },
+  "news_push_enabled": {
+    "description": "允许米游社公开资讯订阅推送（每 30 分钟检查，对已订阅群推送）",
+    "type": "bool",
+    "default": true
+  },
+  "enable_account_binding": {
+    "description": "是否启用本地游戏账号绑定及依赖绑定的社区发布/提交/加入/分享写入指令（绑定/更新/切换/我的/解绑，以及菜价/商店/寄售/求购/组队/排行/邀请码写入）。默认关闭，开启前不会在帮助中展示。",
+    "type": "bool",
+    "default": false
+  },
+  "enable_mys_account_commands": {
+    "description": "【安全门禁】是否向用户开放米游社个人账号相关指令（绑定ck/解绑ck/资料/签到/签到奖励/兑换码使用/一键兑换）。默认严格关闭，开启前不会暴露或响应任何个人账号指令。",
+    "type": "bool",
+    "default": false
+  }
+}

@@ -1,0 +1,260 @@
+[
+  {
+    "id": "recipe-001",
+    "name": "清炖草鱼汤",
+    "enName": "Simmered Grass Carp Soup",
+    "aliases": ["草鱼汤", "鱼汤"],
+    "category": "简单菜",
+    "level": 1,
+    "cooker": "煮锅",
+    "stamina": 25,
+    "slots": [
+      { "type": "鱼类", "quality": "普通", "anyOf": ["草鱼", "青鱼", "任意河鱼"] },
+      { "type": "蔬菜", "quality": "普通", "anyOf": ["番茄", "卷心菜"] }
+    ],
+    "effects": [
+      { "name": "钓鱼之力", "tier": "一阶", "desc": "放宽钓鱼上钩判定 25 秒" }
+    ],
+    "unlock": "初始解锁",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-002",
+    "name": "鲜笋蘑菇煲",
+    "enName": "Bamboo Shoot Mushroom Pot",
+    "aliases": ["竹笋煲", "笋菇煲"],
+    "category": "招牌菜",
+    "level": 3,
+    "cooker": "煮锅",
+    "stamina": 40,
+    "slots": [
+      { "type": "山珍", "quality": "普通", "anyOf": ["竹笋"] },
+      { "type": "菌菇", "quality": "普通", "anyOf": ["香菇", "杏鲍菇"] },
+      { "type": "调料", "quality": "普通", "anyOf": ["任意蔬菜", "香草"] }
+    ],
+    "effects": [
+      { "name": "大力敲伐", "tier": "二阶", "desc": "砍伐树木与敲矿额外掉落率提升" }
+    ],
+    "unlock": "竹屿探索后解锁",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-003",
+    "name": "香煎樱鳟",
+    "enName": "Pan-Seared Cherry Trout",
+    "aliases": ["煎樱鳟", "烤樱鳟"],
+    "category": "招牌菜",
+    "level": 4,
+    "cooker": "烤箱",
+    "stamina": 45,
+    "slots": [
+      { "type": "鱼类", "quality": "紫", "anyOf": ["樱鳟", "三色锦鲤"] },
+      { "type": "谷物/蔬果", "quality": "普通", "anyOf": ["番茄", "小麦"] }
+    ],
+    "effects": [
+      { "name": "钓鱼之力", "tier": "二阶", "desc": "放宽钓鱼上钩判定并提升大鱼咬钩几率" }
+    ],
+    "unlock": "友邻莫尔斯好感 2 心委托奖励",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-004",
+    "name": "番茄小麦意面",
+    "enName": "Tomato Wheat Pasta",
+    "aliases": ["番茄面", "番茄意面"],
+    "category": "简单菜",
+    "level": 2,
+    "cooker": "煮锅",
+    "stamina": 30,
+    "slots": [
+      { "type": "谷物", "quality": "普通", "anyOf": ["小麦"] },
+      { "type": "蔬菜", "quality": "普通", "anyOf": ["番茄"] }
+    ],
+    "effects": [
+      { "name": "快速翻土", "tier": "一阶", "desc": "耕地与收割动作耗时缩短" }
+    ],
+    "unlock": "云果初遇任务解锁",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-005",
+    "name": "田园鲜榨果蔬汁",
+    "enName": "Garden Veggie Juice",
+    "aliases": ["果蔬汁", "番茄汁"],
+    "category": "简单菜",
+    "level": 1,
+    "cooker": "榨汁机",
+    "stamina": 22,
+    "slots": [
+      { "type": "蔬果", "quality": "普通", "anyOf": ["番茄", "卷心菜", "牛油果"] },
+      { "type": "蔬果", "quality": "普通", "anyOf": ["任意水果", "任意蔬菜"] }
+    ],
+    "effects": [
+      { "name": "大力播洒", "tier": "一阶", "desc": "播种与浇水范围扩大" }
+    ],
+    "unlock": "露卡树 Lv.2 制作台解锁",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-006",
+    "name": "牛油果能量奶昔",
+    "enName": "Avocado Energy Shake",
+    "aliases": ["牛油果奶昔", "能量奶昔"],
+    "category": "招牌菜",
+    "level": 4,
+    "cooker": "榨汁机",
+    "stamina": 48,
+    "slots": [
+      { "type": "水果", "quality": "紫", "anyOf": ["牛油果"] },
+      { "type": "谷物/奶制品", "quality": "普通", "anyOf": ["小麦", "鲜奶"] }
+    ],
+    "effects": [
+      { "name": "快速翻土", "tier": "二阶", "desc": "耕地蓄力范围与速度显著提升" }
+    ],
+    "unlock": "缇卡好感 2 心解锁",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-007",
+    "name": "蒜香焗眼斑龙虾",
+    "enName": "Roasted Spotted Lobster",
+    "aliases": ["烤龙虾", "焗龙虾"],
+    "category": "宴客菜",
+    "level": 6,
+    "cooker": "烤箱",
+    "stamina": 70,
+    "slots": [
+      { "type": "海岸生物", "quality": "金", "anyOf": ["眼斑龙虾", "锦绣龙虾"] },
+      { "type": "蔬菜", "quality": "紫", "anyOf": ["番茄", "辣椒"] },
+      { "type": "谷物", "quality": "普通", "anyOf": ["小麦"] }
+    ],
+    "effects": [
+      { "name": "钓鱼之力", "tier": "三阶", "desc": "大幅延长拉钩容错并提升稀有鱼类出现概率" }
+    ],
+    "unlock": "厨艺熟练度 Lv.6 自动习得",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-008",
+    "name": "竹香脆笋烤饼",
+    "enName": "Crispy Bamboo Flatbread",
+    "aliases": ["竹笋烤饼", "脆笋饼"],
+    "category": "招牌菜",
+    "level": 3,
+    "cooker": "烤箱",
+    "stamina": 38,
+    "slots": [
+      { "type": "谷物", "quality": "普通", "anyOf": ["小麦"] },
+      { "type": "山珍", "quality": "普通", "anyOf": ["竹笋"] }
+    ],
+    "effects": [
+      { "name": "轻盈潜行", "tier": "一阶", "desc": "捕虫接近时不易惊动昆虫" }
+    ],
+    "unlock": "格连商店购入食谱",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-009",
+    "name": "蜜露百花冷萃",
+    "enName": "Blossom Nectar Cold Brew",
+    "aliases": ["百花冷萃", "花蜜茶"],
+    "category": "秘制菜",
+    "level": 7,
+    "cooker": "榨汁机",
+    "stamina": 65,
+    "slots": [
+      { "type": "花卉", "quality": "紫", "anyOf": ["月相玫瑰", "大丽花"] },
+      { "type": "水果", "quality": "紫", "anyOf": ["牛油果", "任意水果"] },
+      { "type": "山珍", "quality": "普通", "anyOf": ["竹笋", "蜂蜜"] }
+    ],
+    "effects": [
+      { "name": "轻盈潜行", "tier": "三阶", "desc": "大幅缩小昆虫警戒范围，适合捕捉传说级昆虫" }
+    ],
+    "unlock": "露卡树 Lv.10 秘制配方任务",
+    "source": "杏鲍菇手册 + Buyan 交叉校对（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-010",
+    "name": "星海奇迹海鲜盛宴",
+    "enName": "Starsea Miracle Seafood Feast",
+    "aliases": ["奇迹海鲜宴", "海鲜盛宴"],
+    "category": "奇迹盛宴",
+    "level": 9,
+    "cooker": "煮锅",
+    "stamina": 100,
+    "slots": [
+      { "type": "鱼类", "quality": "金", "anyOf": ["三色锦鲤", "青竹鱼"] },
+      { "type": "海岸生物", "quality": "金", "anyOf": ["海神后海鳌虾", "锦绣龙虾"] },
+      { "type": "蔬菜", "quality": "金", "anyOf": ["番茄", "辣椒"] },
+      { "type": "山珍", "quality": "紫", "anyOf": ["竹笋"] }
+    ],
+    "effects": [
+      { "name": "钓鱼之力", "tier": "三阶", "desc": "满阶钓鱼增益并大幅恢复体力" },
+      { "name": "大力播洒", "tier": "二阶", "desc": "同步提升农田照料效率" }
+    ],
+    "unlock": "厨艺熟练度 Lv.9 奇迹菜单解锁",
+    "source": "Buyan Cookbook 补集（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-011",
+    "name": "香辣茄子煲",
+    "enName": "Spicy Eggplant Pot",
+    "aliases": ["茄子煲", "辣茄子"],
+    "category": "简单菜",
+    "level": 2,
+    "cooker": "煮锅",
+    "stamina": 32,
+    "slots": [
+      { "type": "蔬菜", "quality": "普通", "anyOf": ["茄子"] },
+      { "type": "蔬菜", "quality": "普通", "anyOf": ["辣椒"] }
+    ],
+    "effects": [
+      { "name": "大力敲伐", "tier": "一阶", "desc": "提升采矿与伐木单次威力" }
+    ],
+    "unlock": "初始菜谱",
+    "source": "杏鲍菇手册（三测）",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "recipe-012",
+    "name": "云朵卷心菜派",
+    "enName": "Cloud Cabbage Pie",
+    "aliases": ["卷心菜派"],
+    "category": "宴客菜",
+    "level": 5,
+    "cooker": "烤箱",
+    "stamina": 58,
+    "slots": [
+      { "type": "蔬菜", "quality": "紫", "anyOf": ["卷心菜"] },
+      { "type": "谷物", "quality": "普通", "anyOf": ["小麦"] }
+    ],
+    "effects": [
+      { "name": "效果未记录", "tier": "未知", "desc": "三测数据未记录具体增益数值，待公测核对" }
+    ],
+    "unlock": "Buyan Cookbook 差异条目待公测核对",
+    "source": "Buyan Cookbook（待公测核对）",
+    "verified": "unverified",
+    "updatedAt": "2026-11-29"
+  }
+]

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block extra_css %}
+.sign-status { font-size: 16px; font-weight: 800; color: #b4f7df; margin-bottom: 10px; }
+.award-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.award { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(143, 227, 200, 0.2); border-radius: 10px; padding: 8px 4px; text-align: center; }
+.award.signed { background: rgba(93, 206, 169, 0.18); border-color: rgba(143, 227, 200, 0.55); }
+.award.today { border-color: #ffd24a; box-shadow: 0 0 0 2px rgba(255, 210, 74, 0.35); }
+.award img { width: 38px; height: 38px; object-fit: contain; }
+.award .d { font-size: 11px; color: #ffd27f; font-weight: 700; }
+.award .nm { font-size: 11px; color: #fff8e6; margin-top: 2px; }
+{% endblock %}
+
+{% block main %}
+<div class="glass-panel">
+  <div class="sign-status">{{ statusText }}</div>
+  {% if todayAward %}
+  <div>今日奖励：{{ todayAward.name }} ×{{ todayAward.cnt }}</div>
+  {% endif %}
+</div>
+{% if awards %}
+<div class="glass-panel">
+  <div class="section-title">本月签到奖励日历</div>
+  <div class="award-grid">
+    {% for a in awards %}
+    <div class="award{% if a.signed %} signed{% endif %}{% if a.isToday %} today{% endif %}">
+      <div class="d">Day {{ a.day }}</div>
+      {% if a.icon %}<img src="{{ a.icon }}" alt="{{ a.name }}" />{% endif %}
+      <div class="nm">{{ a.name }} ×{{ a.cnt }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "guide-day-1",
+    "name": "公测第 1 天开荒清单",
+    "aliases": ["第1天", "第一天", "Day1"],
+    "category": "开荒指引",
+    "day": 1,
+    "tasks": [
+      { "title": "选定初始星系（禾夏/塔法）并完成登岛主线", "priority": "高", "doneCondition": "解锁主岛基础工具台与农田", "source": "布谷工具箱开荒助手参照", "verified": "beta" },
+      { "title": "优先结识云果并开始积攒基础农作物", "priority": "高", "doneCondition": "种下首批番茄与小麦", "source": "布谷工具箱开荒助手参照", "verified": "beta" },
+      { "title": "清理主岛杂草与石块，保留全部木材、树胶、矿石", "priority": "高", "doneCondition": "背包留存基础建材不误卖", "source": "三测避坑共识", "verified": "beta" },
+      { "title": "记录首日菜价行情板，熟悉早晚轮次刷新", "priority": "中", "doneCondition": "查看今日菜价并对比买入价", "source": "星光小站菜价机制", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "切勿在前期把木材、树胶、矿石当作垃圾卖商店！",
+      "不要盲目消耗体力砍无效装饰树，优先保证农田与主线任务消耗。"
+    ],
+    "dailyMustDo": [
+      { "title": "每日查看早/晚两轮菜价行情（08:00 / 20:00）", "priority": "高", "doneCondition": "确认高溢价作物再出手", "source": "星光小站", "verified": "beta" },
+      { "title": "给已解锁友邻送出当日好感礼物并完成 1 次专属委托", "priority": "高", "doneCondition": "推进友邻心级解锁增益", "source": "公开攻略", "verified": "beta" },
+      { "title": "巡检格连商店与络米电视购物当日轮换商品", "priority": "中", "doneCondition": "避免错过限定家具与食谱", "source": "星光小站", "verified": "beta" },
+      { "title": "利用每日体力钓鱼/赶海/捕虫，登录新图鉴", "priority": "中", "doneCondition": "提升图鉴完成度", "source": "布谷工具箱", "verified": "beta" }
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-2",
+    "name": "公测第 2 天开荒清单",
+    "aliases": ["第2天", "第二天", "Day2"],
+    "category": "开荒指引",
+    "day": 2,
+    "tasks": [
+      { "title": "升级露卡树并解锁榨汁机/煮锅基础料理", "priority": "高", "doneCondition": "能制作清炖草鱼汤恢复体力", "source": "布谷工具箱参照", "verified": "beta" },
+      { "title": "首次搭乘星海航行前往近距离星屿（如银杏屿/竹屿）", "priority": "高", "doneCondition": "采集首批竹笋与星屿木材", "source": "三测攻略", "verified": "beta" },
+      { "title": "互填公测邀请码并加入 1 个活跃互助群/好友房", "priority": "中", "doneCondition": "领取星礼阶段奖励", "source": "星光小站", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "星海航行前注意清空背包，留足特产格子。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-3",
+    "name": "公测第 3 天开荒清单",
+    "aliases": ["第3天", "第三天", "Day3"],
+    "category": "开荒指引",
+    "day": 3,
+    "tasks": [
+      { "title": "推进露卡树向 7 级迈进，准备扩建农田规模", "priority": "高", "doneCondition": "不卡农田开垦上限", "source": "三测攻略", "verified": "beta" },
+      { "title": "将云果好感冲至 2 心，解锁作物生长时间缩短与专属委托", "priority": "高", "doneCondition": "触发云果被动增益", "source": "公开友邻资料", "verified": "beta" },
+      { "title": "尝试制作大力敲伐类料理再去星屿采矿", "priority": "中", "doneCondition": "单趟星屿收益翻倍", "source": "料理增益实测", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "恶杂草留给缇卡当礼物，不要随手丢弃。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-4",
+    "name": "公测第 4 天开荒清单",
+    "aliases": ["第4天", "第四天", "Day4"],
+    "category": "开荒指引",
+    "day": 4,
+    "tasks": [
+      { "title": "布局九宫格或连片花圃，启动百子莲/大丽花初阶杂交", "priority": "中", "doneCondition": "花圃形成杂交阵型并每日浇水", "source": "花卉杂交汇总", "verified": "beta" },
+      { "title": "补全河流与潮间带常见鱼类/海洋生物图鉴", "priority": "中", "doneCondition": "完成早期图鉴里程碑", "source": "星光小站 codex", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "花卉杂交需要预留空位，铺满格子不会长出杂交新株。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-5",
+    "name": "公测第 5 天开荒清单",
+    "aliases": ["第5天", "第五天", "Day5"],
+    "category": "开荒指引",
+    "day": 5,
+    "tasks": [
+      { "title": "攒足电池探索塔法星海中等距离矿脉星屿", "priority": "高", "doneCondition": "获取龙血木/宝石矿石储备", "source": "星屿资源表", "verified": "beta" },
+      { "title": "利用跨星球或好友房间行情差价批量出售囤积蔬菜", "priority": "高", "doneCondition": "完成第一桶碎星币积累", "source": "蔬菜股市攻略", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "跨星卖菜务必核对本轮截止时间，避免跨轮暴跌。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-6",
+    "name": "公测第 6 天开荒清单",
+    "aliases": ["第6天", "第六天", "Day6"],
+    "category": "开荒指引",
+    "day": 6,
+    "tasks": [
+      { "title": "冲击露卡树 Lv.7 关键节点，全面解锁中阶农田与肥料", "priority": "高", "doneCondition": "露卡树到达 7 级", "source": "三测开荒节点", "verified": "beta" },
+      { "title": "布置家园家具评分，查漏补缺格连商店与电视购物部件", "priority": "中", "doneCondition": "提升家园繁荣度", "source": "社区攻略", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "商店部件卡池出单件而非图纸，合理规划预算不盲抽。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  },
+  {
+    "id": "guide-day-7",
+    "name": "公测第 7 天开荒清单",
+    "aliases": ["第7天", "第七天", "Day7"],
+    "category": "开荒指引",
+    "day": 7,
+    "tasks": [
+      { "title": "周常委托总清点，检查友邻生日日历与下周备货", "priority": "高", "doneCondition": "无遗漏周常奖励", "source": "布谷工具箱", "verified": "beta" },
+      { "title": "规划高阶料理（宴客菜/秘制菜）与巨物钓鱼冲榜", "priority": "中", "doneCondition": "做出二阶以上钓鱼/潜行料理", "source": "社区攻略", "verified": "beta" }
+    ],
+    "pitfalls": [
+      "开荒首周结束后进入长线收集，可开始用 p收集 打卡追踪遗漏。"
+    ],
+    "source": "布谷工具箱模式 + 三测公开开荒攻略",
+    "verified": "beta",
+    "updatedAt": "2026-11-29"
+  }
+]

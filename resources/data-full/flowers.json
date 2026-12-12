@@ -1,0 +1,1898 @@
+{
+  "flowerCount": 87,
+  "crossbreedCount": 48,
+  "flowers": [
+    {
+      "id": 81,
+      "name": "白冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/42770dac3d12c8b2c58da32c987c87ce0c2edf241982c880730fb6466ffb96ad.png"
+    },
+    {
+      "id": 82,
+      "name": "红冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "红色"
+      ],
+      "grade": "C",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/11700b37f8fdbcb272f4d33a47ae66d030222e5ceda2fe0b113086349d564e35.png"
+    },
+    {
+      "id": 83,
+      "name": "橙冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "C",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e20785844a548f1467a2fcb3404087c7c30d8210550a4986dcfa800df47d613d.png"
+    },
+    {
+      "id": 84,
+      "name": "奶桃冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fc79892f12399d22d693f4e120d80edbb8711a38b46378d3994146e66a33d6dd.png"
+    },
+    {
+      "id": 85,
+      "name": "奶黄冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ffe54bfe0fe3e26c75af226db9073eed747236014e0199c1dd3d25c30d751824.png"
+    },
+    {
+      "id": 86,
+      "name": "浅蓝冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "蓝色"
+      ],
+      "grade": "A",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/3433997cd3ea22350e977b8373f73dd4856ef4b861898c0ad6287ecea9508a87.png"
+    },
+    {
+      "id": 87,
+      "name": "寒霜冰凌花",
+      "family": "冰凌花",
+      "colors": [
+        "白色",
+        "蓝色"
+      ],
+      "grade": "S",
+      "area": "星海花种·沐雪季·禾夏H84区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/9d77910d7eee5b969ac0ad38ad065c6fc470c4cc7e75393ce4afb238ce655f79.png"
+    },
+    {
+      "id": 26,
+      "name": "黄向日葵",
+      "family": "向日葵",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ea7e11cdb5c6213f50d7879b257119df35ec2cdace35927b82e6ff1bb29938e8.png"
+    },
+    {
+      "id": 27,
+      "name": "红向日葵",
+      "family": "向日葵",
+      "colors": [
+        "红色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/101cc19004b2ad69893c49c26bfef19fb8b36f922292ba53d59da25a849de3db.png"
+    },
+    {
+      "id": 28,
+      "name": "绿向日葵",
+      "family": "向日葵",
+      "colors": [
+        "绿色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4601cf08eaaff5e8f90bf3eca9907976c449547307c54201155ace9eeb7ecc9d.png"
+    },
+    {
+      "id": 29,
+      "name": "炽橙向日葵",
+      "family": "向日葵",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c7493dab7b2f02af536146f3e68d81357c43f7b5f44651a32574742323052a1f.png"
+    },
+    {
+      "id": 30,
+      "name": "奶黄向日葵",
+      "family": "向日葵",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a9ffcc1757d6cb7893fe30b652dbe57c2301eb726fdf74f379e31993758692c4.png"
+    },
+    {
+      "id": 31,
+      "name": "淡粉向日葵",
+      "family": "向日葵",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "A",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e95ab1667b271543d4dfbb2ac1cacb083fe04702aeafc133d24016545173eb42.png"
+    },
+    {
+      "id": 66,
+      "name": "白大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/3606a5df9cd16bcb873d3a1725aed06390cfae569d4eccf3237d63e316c90488.png"
+    },
+    {
+      "id": 67,
+      "name": "紫大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a1fae9c79e66532593f669d02e462b38430fa318f2e728fabc2f137635710f39.png"
+    },
+    {
+      "id": 68,
+      "name": "黄大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/82212b6a4f862e7367ad40a7ee684e66f6bf8fbb8db7d9919c756dfa45f56299.png"
+    },
+    {
+      "id": 69,
+      "name": "嫣红大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "红色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/706e88c0d828ea0ee48201d9ca2330df16cb1713644c8550cd827784c15e4e40.png"
+    },
+    {
+      "id": 70,
+      "name": "炽橙大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5aef44178912c846714b03e0e0debe88bad7ba01a91d5867a7800b2c3b6213fe.png"
+    },
+    {
+      "id": 71,
+      "name": "奶桃大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "A",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c48516d96b6207b30ee07f4db7d18473eb46a0a521de5233a1eabe02048f09de.png"
+    },
+    {
+      "id": 72,
+      "name": "炽霞大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "红色",
+        "黄色"
+      ],
+      "grade": "S",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/028ecbf1e8220cacfb73f7d878a209142e275996c78ae3808675d79bff0944b7.png"
+    },
+    {
+      "id": 73,
+      "name": "霞粉大花马齿苋",
+      "family": "大花马齿苋",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "S",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/faebdeee966b8fe1f0ae5acc55668fabedf258a27ce934b155c255445e416e46.png"
+    },
+    {
+      "id": 44,
+      "name": "黄小丽花",
+      "family": "小丽花",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/560c72c731c3dfb3fadfc54ab44d9d744beb510d5e8c51c27e0f7be6d44f484d.png"
+    },
+    {
+      "id": 45,
+      "name": "青小丽花",
+      "family": "小丽花",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/eacfcd7120df919263b81af03cb886fe5888e0f7585eb5a879fc730f778544b1.png"
+    },
+    {
+      "id": 46,
+      "name": "橙小丽花",
+      "family": "小丽花",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/117317aadad20739d351bb7f0925fd6f1478dce8ecfa096683e46332e8e34223.png"
+    },
+    {
+      "id": 47,
+      "name": "奶黄小丽花",
+      "family": "小丽花",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/33d25bd4725c9047aa4945241a01d68ee187380c0bab5c4c30a9c03654af8dcd.png"
+    },
+    {
+      "id": 48,
+      "name": "淡粉小丽花",
+      "family": "小丽花",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/676eb8b8ed5db38641e016b131370d4c6c9a0ee84ed2485476dac4b588729122.png"
+    },
+    {
+      "id": 49,
+      "name": "奶桃小丽花",
+      "family": "小丽花",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "A",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d087e444132ab9e3f1ebd289e8ba5c947b1949ffbfdd117a2feda487a45e03ca.png"
+    },
+    {
+      "id": 50,
+      "name": "嫣紫小丽花",
+      "family": "小丽花",
+      "colors": [
+        "红色",
+        "紫色"
+      ],
+      "grade": "A",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f58fafac5c8f92551d651b581383a44c58b24da257c4a68cb0193631e64ef29a.png"
+    },
+    {
+      "id": 7,
+      "name": "白帝王花",
+      "family": "帝王花",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f56b240b4079bf17567b6cb3d813d68e8f57b7bcc7914bbb0c53b4b7b7050f20.png"
+    },
+    {
+      "id": 8,
+      "name": "紫帝王花",
+      "family": "帝王花",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e136f33714839dc2f1a5f89ffb69e331f3c4b6b2cafee4dad6e4208b3c4920f9.png"
+    },
+    {
+      "id": 9,
+      "name": "红帝王花",
+      "family": "帝王花",
+      "colors": [
+        "红色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7992693bf0521dd2aabde5f6bf7a4aed1f26042e27986ed002271309f8fa79bc.png"
+    },
+    {
+      "id": 10,
+      "name": "奶桃帝王花",
+      "family": "帝王花",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/62b5bd5924ba296c8207d1630e75e50295097eac7e4f3317971c3e6746db8f25.png"
+    },
+    {
+      "id": 11,
+      "name": "瑰茶帝王花",
+      "family": "帝王花",
+      "colors": [
+        "红色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/76bda6a4ec26319fadce324daa414192407984bd1acc36e694bb8cb38adf61db.png"
+    },
+    {
+      "id": 12,
+      "name": "炽霞帝王花",
+      "family": "帝王花",
+      "colors": [
+        "红色",
+        "黄色"
+      ],
+      "grade": "A",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6f4ef613824e10648e2f99c28c06dce81e211f1109529d5264b1c98aa4f645d8.png"
+    },
+    {
+      "id": 38,
+      "name": "蓝月季",
+      "family": "月季",
+      "colors": [
+        "蓝色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/cad48f6a509459bdb9f4eb9d5e81f984b30c0f7ce2729499f63773533cae3e3c.png"
+    },
+    {
+      "id": 39,
+      "name": "粉月季",
+      "family": "月季",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/81d0bbe57543b9b50719f9d0c4dbe4348be0a9f01019ff31726fa225634585ea.png"
+    },
+    {
+      "id": 40,
+      "name": "青月季",
+      "family": "月季",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/94f2145cb8a919f31fede97a5398e924e2abc8fc7b2b421431d9f7edbfeac165.png"
+    },
+    {
+      "id": 41,
+      "name": "紫霞月季",
+      "family": "月季",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/39bff6785f29c7ca40d7da90f2bbbd062589e96a5329cab509a2615b2b1ef127.png"
+    },
+    {
+      "id": 42,
+      "name": "奶黄月季",
+      "family": "月季",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2f5dd28cde7bf14efafb2720fc53c75b48bf1c0a2ae51ab901c938e7b789789a.png"
+    },
+    {
+      "id": 43,
+      "name": "黑绒月季",
+      "family": "月季",
+      "colors": [
+        "黑色",
+        "红色"
+      ],
+      "grade": "A",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/12790192b0e614ab584b3c83e94e15537433ea82746279fd07223862da036377.png"
+    },
+    {
+      "id": 20,
+      "name": "白朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6406bfce893017bf54ae974d7c71f39a9d3425fdf3dd844a3e940dbae7823e69.png"
+    },
+    {
+      "id": 21,
+      "name": "红朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "红色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/87648d68f012b5aa86eff2a7106f46bc2b4c5d9dc45b198abf09f758d2e2b736.png"
+    },
+    {
+      "id": 22,
+      "name": "橘朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "C",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8260db6c21ac0e06585023c5e0ffc642ebfa0dd9c5dae0ce4b911279cf6a454e.png"
+    },
+    {
+      "id": 23,
+      "name": "奶桃朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1589f400199168992fd122b74af8d2d4dc4d991b26d0cb1a257dc164626562fa.png"
+    },
+    {
+      "id": 24,
+      "name": "雀黄朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/fcadb0f8e737b1e895565e9e870d8b4bc8faea1bb4edb797af62aa8a8b41ea5b.png"
+    },
+    {
+      "id": 25,
+      "name": "青夏朱顶红",
+      "family": "朱顶红",
+      "colors": [
+        "白色",
+        "绿色"
+      ],
+      "grade": "A",
+      "area": "塔法",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/c919ced1150c496fa6a1c42a5ca2773e2a31bec5a5b794f23fea379a783104a2.png"
+    },
+    {
+      "id": 1,
+      "name": "黄百合",
+      "family": "百合",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/3d96dc8ec4cdfe8916a255cf3ecfb6233902b52bd4ea30710a029ce43efaaeab.png"
+    },
+    {
+      "id": 2,
+      "name": "白百合",
+      "family": "百合",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/04e28acd7e4968d64b065813cf033becc98ada6c74a618097900bbc05342a11d.png"
+    },
+    {
+      "id": 3,
+      "name": "青百合",
+      "family": "百合",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/63e7fd3e6514f49c7fa8b61cd30684484e7d7f4a8b6513805a3a7822b9bee882.png"
+    },
+    {
+      "id": 4,
+      "name": "灿黄百合",
+      "family": "百合",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/883a7bbffd370f930539dead14a78369e19a5bd8a1e8336cd9fc120c68f6efc3.png"
+    },
+    {
+      "id": 5,
+      "name": "紫霞百合",
+      "family": "百合",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/26c5de7a57b894e3d170d8706cd03ba9352a800641346cc1addd9c6ffaba1e0d.png"
+    },
+    {
+      "id": 6,
+      "name": "黑绒百合",
+      "family": "百合",
+      "colors": [
+        "黑色",
+        "红色"
+      ],
+      "grade": "A",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/28bb4a79521261c52414c425986a623747f78cf4316d4521a5f068ca9e70cabc.png"
+    },
+    {
+      "id": 74,
+      "name": "白百子莲",
+      "family": "百子莲",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ac31e317356e57e8df1e153d3322dadd285357cd4598f5ceb1f691a06a012b1e.png"
+    },
+    {
+      "id": 75,
+      "name": "紫百子莲",
+      "family": "百子莲",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/17d79aab83aaa3923ef4da550501d14ac0c1b0f82d7539b2582b9a923fc9f0fe.png"
+    },
+    {
+      "id": 76,
+      "name": "蓝百子莲",
+      "family": "百子莲",
+      "colors": [
+        "蓝色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ee550a294d967d7e7de090167e20dd868e62cd76149d1bfef58fe750c931f14a.png"
+    },
+    {
+      "id": 77,
+      "name": "奶桃百子莲",
+      "family": "百子莲",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a75035b2375bf67aec245c9d128041772c222e04ff6858e4cee4d9768c63a805.png"
+    },
+    {
+      "id": 78,
+      "name": "蓝白百子莲",
+      "family": "百子莲",
+      "colors": [
+        "蓝色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/767edb0556270fa9224a846804243c5f40c042ecc1c358ea8d5ae92a8df81a5f.png"
+    },
+    {
+      "id": 79,
+      "name": "摇蓝百子莲",
+      "family": "百子莲",
+      "colors": [
+        "白色",
+        "蓝色"
+      ],
+      "grade": "A",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/18e8a5c161aae57a6e46f3691bb40bdaa7e8fa821f3971b80183e6a0f8d88da9.png"
+    },
+    {
+      "id": 80,
+      "name": "黑绒百子莲",
+      "family": "百子莲",
+      "colors": [
+        "黑色",
+        "紫色"
+      ],
+      "grade": "A",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/76bfc4466c56f98bc8312dfe79e163a34a0dada844d1abe5dbe9245fa3d7c7bc.png"
+    },
+    {
+      "id": 51,
+      "name": "紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "紫色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e23124d4c85d3ee97aa8897d8439defdb979065a33dd30948661a2ed69653001.png"
+    },
+    {
+      "id": 52,
+      "name": "粉紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6618d9f5e43d4775b83bd576b9d96be08e07256d57ef6657af16371501512b24.png"
+    },
+    {
+      "id": 53,
+      "name": "青紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/482c781b488775841ff305d1948816b5e080d81efd6e7c8f29d5f7cf3fa2b624.png"
+    },
+    {
+      "id": 54,
+      "name": "嫣红紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "红色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/337f8f952b7bbd7204380f18a67789ca7b08e363f788496f540a7dcc2a7ceb04.png"
+    },
+    {
+      "id": 55,
+      "name": "鹅黄紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/ee16b3c129eb97516cc4353fd44f3ddd429fc70d55ab6e69477bdd24cf90f0c2.png"
+    },
+    {
+      "id": 56,
+      "name": "嫣夜紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "蓝色",
+        "紫色"
+      ],
+      "grade": "A",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bafa6a0a2b8835fe1a093093c8df54e336cb665abdd2bb21822b18727a2cee4d.png"
+    },
+    {
+      "id": 57,
+      "name": "黑绒紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "白色",
+        "黑色"
+      ],
+      "grade": "S",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/76c1945f192d8cac54804595aeca1c44a540f1acffbe34e33016ebc0a166554f.png"
+    },
+    {
+      "id": 58,
+      "name": "星什紫罗兰",
+      "family": "紫罗兰",
+      "colors": [
+        "白色",
+        "紫色"
+      ],
+      "grade": "S",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5c17d636511fd5b0fdf08b684dc8810be8df1ea0028aa6f4a2f6ebce46ba49f6.png"
+    },
+    {
+      "id": 59,
+      "name": "红美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "红色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/194b9682852851f446f9d3e5256bcfca03d563b8bff6a224308c39616f47b5a6.png"
+    },
+    {
+      "id": 60,
+      "name": "橙美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "橙色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/784c61541fe36ca60dbe823501cea4646b573759f64f9b96855bb5a82fdaef92.png"
+    },
+    {
+      "id": 61,
+      "name": "黄美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/cbf450f65d154086f01ea7cb32341b70ffa1f0e7c4d798bd278444c4a62524cd.png"
+    },
+    {
+      "id": 62,
+      "name": "奶桃美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8045343274572bf648ba8b832eacf47805521502a886229ec4cc2eafddd3a9e1.png"
+    },
+    {
+      "id": 63,
+      "name": "炽金美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/daef2cf45682508e1b30dd658ee682532950290226622e89868a3ed5f4af801f.png"
+    },
+    {
+      "id": 64,
+      "name": "玉金美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "白色",
+        "黄色"
+      ],
+      "grade": "A",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/bc680809d087163be02193eab389c3518165b009c6c0d409e66a452b7984381a.png"
+    },
+    {
+      "id": 65,
+      "name": "香槟美人蕉",
+      "family": "美人蕉",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "S",
+      "area": "星海花种·塔防T31区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6f5742400258882ff2bb8d8449347797620da5c08aa6efb0ba63e37d49df81cc.png"
+    },
+    {
+      "id": 32,
+      "name": "白雏菊",
+      "family": "雏菊",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/2ba703715776aa052be4bf5245a346b96e341ffea754eb450704593e9bacb453.png"
+    },
+    {
+      "id": 33,
+      "name": "黄雏菊",
+      "family": "雏菊",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a5958e6e7b9eb9ca6c793d44ab9377284ba50a0afa6349659f9b8ca357592c39.png"
+    },
+    {
+      "id": 34,
+      "name": "青雏菊",
+      "family": "雏菊",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/eabb40e7c451db2414c4cdd1189a41b4ae907302df1d0163ab52c9409bd78eab.png"
+    },
+    {
+      "id": 35,
+      "name": "香槟雏菊",
+      "family": "雏菊",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/af9cc7c109572af1b4b1ba0cc81f445e800531dca582d71272d9d554d0205cdd.png"
+    },
+    {
+      "id": 36,
+      "name": "青夏雏菊",
+      "family": "雏菊",
+      "colors": [
+        "绿色"
+      ],
+      "grade": "B",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/f8eabf2121d9b345a5aec84b10687efa97f334a710342820a9b92a66112cad71.png"
+    },
+    {
+      "id": 37,
+      "name": "堇紫雏菊",
+      "family": "雏菊",
+      "colors": [
+        "蓝色",
+        "紫色"
+      ],
+      "grade": "A",
+      "area": "禾夏",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/1317b02415f672a36c7235b55dffea09e1c58c24d81c5ab38ed722245ce428fe.png"
+    },
+    {
+      "id": 13,
+      "name": "白风铃草",
+      "family": "风铃草",
+      "colors": [
+        "白色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/d7af93e5ffc03e59f68ca0c4824424af8121ba4c38ae058b7f204eeb03f1546f.png"
+    },
+    {
+      "id": 14,
+      "name": "青风铃草",
+      "family": "风铃草",
+      "colors": [
+        "青色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e2c31da393b3ed7bd7fa898b2e812bc13abceb819e10312b8f74f57cd5233128.png"
+    },
+    {
+      "id": 15,
+      "name": "黄风铃草",
+      "family": "风铃草",
+      "colors": [
+        "黄色"
+      ],
+      "grade": "C",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a908f0b47a7ff9b3eba80134e6245038fa91ea6ce4d63d2128225292a30ef61c.png"
+    },
+    {
+      "id": 16,
+      "name": "浅粉风铃草",
+      "family": "风铃草",
+      "colors": [
+        "粉色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/48242c170b39a1dc28f24474c09db8603901994799f56ae6f62ae7174c62ea6f.png"
+    },
+    {
+      "id": 17,
+      "name": "淡蓝风铃草",
+      "family": "风铃草",
+      "colors": [
+        "蓝色"
+      ],
+      "grade": "B",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6b4f148cbc2795a3420a0f5db59b265843614c9e797c36170dc79566e985bcb7.png"
+    },
+    {
+      "id": 18,
+      "name": "绯粉风铃草",
+      "family": "风铃草",
+      "colors": [
+        "白色",
+        "粉色"
+      ],
+      "grade": "A",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/6baa58ac642870e9924bb9002aa0b591c61054096f6fcbd030245b351d16e206.png"
+    },
+    {
+      "id": 19,
+      "name": "星漫风铃草",
+      "family": "风铃草",
+      "colors": [
+        "白色",
+        "紫色"
+      ],
+      "grade": "S",
+      "area": "星海花种·禾夏H83区",
+      "icon": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4882522a696848d5809dc7428dc33c002a0c3851fe44295f9900895a94db77fd.png"
+    }
+  ],
+  "crossbreed": [
+    {
+      "result": "奶桃冰凌花",
+      "family": "冰凌花",
+      "parents": [
+        "白冰凌花",
+        "红冰凌花"
+      ],
+      "colorFormula": "白|红",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白冰凌花",
+          "红冰凌花"
+        ]
+      }
+    },
+    {
+      "result": "奶黄冰凌花",
+      "family": "冰凌花",
+      "parents": [
+        "白冰凌花",
+        "橙冰凌花"
+      ],
+      "colorFormula": "白|橙",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白冰凌花",
+          "橙冰凌花"
+        ]
+      }
+    },
+    {
+      "result": "浅蓝冰凌花",
+      "family": "冰凌花",
+      "parents": [
+        "白冰凌花",
+        "奶黄冰凌花"
+      ],
+      "colorFormula": "白|奶黄",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "奶黄冰凌花",
+          "白冰凌花"
+        ]
+      }
+    },
+    {
+      "result": "寒霜冰凌花",
+      "family": "冰凌花",
+      "parents": [
+        "白冰凌花",
+        "浅蓝冰凌花"
+      ],
+      "colorFormula": "白|浅蓝",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "浅蓝冰凌花",
+          "白冰凌花"
+        ]
+      }
+    },
+    {
+      "result": "炽橙向日葵",
+      "family": "向日葵",
+      "parents": [
+        "黄向日葵",
+        "红向日葵"
+      ],
+      "colorFormula": "黄|红",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄向日葵",
+          "红向日葵"
+        ]
+      }
+    },
+    {
+      "result": "奶黄向日葵",
+      "family": "向日葵",
+      "parents": [
+        "绿向日葵",
+        "绿向日葵"
+      ],
+      "colorFormula": "绿|绿",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "绿向日葵",
+          null
+        ]
+      }
+    },
+    {
+      "result": "淡粉向日葵",
+      "family": "向日葵",
+      "parents": [
+        "炽橙向日葵",
+        "奶黄向日葵"
+      ],
+      "colorFormula": "炽橙|奶黄",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "炽橙向日葵",
+          "奶黄向日葵"
+        ]
+      }
+    },
+    {
+      "result": "嫣红大花马齿苋",
+      "family": "大花马齿苋",
+      "parents": [
+        "白大花马齿苋",
+        "紫大花马齿苋"
+      ],
+      "colorFormula": "白|紫",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白大花马齿苋",
+          "紫大花马齿苋"
+        ]
+      }
+    },
+    {
+      "result": "炽橙大花马齿苋",
+      "family": "大花马齿苋",
+      "parents": [
+        "黄大花马齿苋",
+        "紫大花马齿苋"
+      ],
+      "colorFormula": "黄|紫",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄大花马齿苋",
+          "紫大花马齿苋"
+        ]
+      }
+    },
+    {
+      "result": "奶桃大花马齿苋",
+      "family": "大花马齿苋",
+      "parents": [
+        "白大花马齿苋",
+        "嫣红大花马齿苋"
+      ],
+      "colorFormula": "白|嫣红",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "嫣红大花马齿苋",
+          "白大花马齿苋"
+        ]
+      }
+    },
+    {
+      "result": "炽霞大花马齿苋",
+      "family": "大花马齿苋",
+      "parents": [
+        "黄大花马齿苋",
+        "奶桃大花马齿苋"
+      ],
+      "colorFormula": "黄|奶桃",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "奶桃大花马齿苋",
+          "黄大花马齿苋"
+        ]
+      }
+    },
+    {
+      "result": "霞粉大花马齿苋",
+      "family": "大花马齿苋",
+      "parents": [
+        "奶桃大花马齿苋",
+        "奶桃大花马齿苋"
+      ],
+      "colorFormula": "奶桃|奶桃",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "奶桃大花马齿苋",
+          null
+        ]
+      }
+    },
+    {
+      "result": "淡粉小丽花",
+      "family": "小丽花",
+      "parents": [
+        "黄小丽花",
+        "橙小丽花"
+      ],
+      "colorFormula": "黄|橙",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄小丽花",
+          "橙小丽花"
+        ]
+      }
+    },
+    {
+      "result": "奶黄小丽花",
+      "family": "小丽花",
+      "parents": [
+        "黄小丽花",
+        "青小丽花"
+      ],
+      "colorFormula": "黄|青",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄小丽花",
+          "青小丽花"
+        ]
+      }
+    },
+    {
+      "result": "嫣紫小丽花",
+      "family": "小丽花",
+      "parents": [
+        "淡粉小丽花",
+        "淡粉小丽花"
+      ],
+      "colorFormula": "淡粉|淡粉",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "淡粉小丽花",
+          null
+        ]
+      }
+    },
+    {
+      "result": "奶桃小丽花",
+      "family": "小丽花",
+      "parents": [
+        "奶黄小丽花",
+        "淡粉小丽花"
+      ],
+      "colorFormula": "奶黄|淡粉",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "奶黄小丽花",
+          "淡粉小丽花"
+        ]
+      }
+    },
+    {
+      "result": "奶桃帝王花",
+      "family": "帝王花",
+      "parents": [
+        "白帝王花",
+        "紫帝王花"
+      ],
+      "colorFormula": "白|紫",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白帝王花",
+          "紫帝王花"
+        ]
+      }
+    },
+    {
+      "result": "瑰茶帝王花",
+      "family": "帝王花",
+      "parents": [
+        "红帝王花",
+        "红帝王花"
+      ],
+      "colorFormula": "红|红",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "红帝王花",
+          null
+        ]
+      }
+    },
+    {
+      "result": "炽霞帝王花",
+      "family": "帝王花",
+      "parents": [
+        "瑰茶帝王花",
+        "瑰茶帝王花"
+      ],
+      "colorFormula": "瑰茶|瑰茶",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "瑰茶帝王花",
+          null
+        ]
+      }
+    },
+    {
+      "result": "紫霞月季",
+      "family": "月季",
+      "parents": [
+        "蓝月季",
+        "粉月季"
+      ],
+      "colorFormula": "蓝|粉",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "蓝月季",
+          "粉月季"
+        ]
+      }
+    },
+    {
+      "result": "奶黄月季",
+      "family": "月季",
+      "parents": [
+        "青月季",
+        "青月季"
+      ],
+      "colorFormula": "青|青",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "青月季",
+          null
+        ]
+      }
+    },
+    {
+      "result": "黑绒月季",
+      "family": "月季",
+      "parents": [
+        "紫霞月季",
+        "紫霞月季"
+      ],
+      "colorFormula": "紫霞|紫霞",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "紫霞月季",
+          null
+        ]
+      }
+    },
+    {
+      "result": "奶桃朱顶红",
+      "family": "朱顶红",
+      "parents": [
+        "白朱顶红",
+        "红朱顶红"
+      ],
+      "colorFormula": "白|红",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白朱顶红",
+          "红朱顶红"
+        ]
+      }
+    },
+    {
+      "result": "雀黄朱顶红",
+      "family": "朱顶红",
+      "parents": [
+        "橘朱顶红",
+        "橘朱顶红"
+      ],
+      "colorFormula": "橘|橘",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "橘朱顶红",
+          null
+        ]
+      }
+    },
+    {
+      "result": "青夏朱顶红",
+      "family": "朱顶红",
+      "parents": [
+        "雀黄朱顶红",
+        "雀黄朱顶红"
+      ],
+      "colorFormula": "雀黄|雀黄",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "雀黄朱顶红",
+          null
+        ]
+      }
+    },
+    {
+      "result": "灿黄百合",
+      "family": "百合",
+      "parents": [
+        "黄百合",
+        "白百合"
+      ],
+      "colorFormula": "黄|白",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄百合",
+          "白百合"
+        ]
+      }
+    },
+    {
+      "result": "紫霞百合",
+      "family": "百合",
+      "parents": [
+        "青百合",
+        "青百合"
+      ],
+      "colorFormula": "青|青",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "青百合",
+          null
+        ]
+      }
+    },
+    {
+      "result": "黑绒百合",
+      "family": "百合",
+      "parents": [
+        "紫霞百合",
+        "紫霞百合"
+      ],
+      "colorFormula": "紫霞|紫霞",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "紫霞百合",
+          null
+        ]
+      }
+    },
+    {
+      "result": "奶桃百子莲",
+      "family": "百子莲",
+      "parents": [
+        "白百子莲",
+        "紫百子莲"
+      ],
+      "colorFormula": "白|紫",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白百子莲",
+          "紫百子莲"
+        ]
+      }
+    },
+    {
+      "result": "蓝白百子莲",
+      "family": "百子莲",
+      "parents": [
+        "白百子莲",
+        "蓝百子莲"
+      ],
+      "colorFormula": "白|蓝",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白百子莲",
+          "蓝百子莲"
+        ]
+      }
+    },
+    {
+      "result": "摇蓝百子莲",
+      "family": "百子莲",
+      "parents": [
+        "白百子莲",
+        "蓝白百子莲"
+      ],
+      "colorFormula": "白|蓝白",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "蓝白百子莲",
+          "白百子莲"
+        ]
+      }
+    },
+    {
+      "result": "黑绒百子莲",
+      "family": "百子莲",
+      "parents": [
+        "紫百子莲",
+        "奶桃百子莲"
+      ],
+      "colorFormula": "紫|奶桃",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "奶桃百子莲",
+          "紫百子莲"
+        ]
+      }
+    },
+    {
+      "result": "嫣红紫罗兰",
+      "family": "紫罗兰",
+      "parents": [
+        "紫罗兰",
+        "粉紫罗兰"
+      ],
+      "colorFormula": "紫|粉",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "紫罗兰",
+          "粉紫罗兰"
+        ]
+      }
+    },
+    {
+      "result": "鹅黄紫罗兰",
+      "family": "紫罗兰",
+      "parents": [
+        "粉紫罗兰",
+        "青紫罗兰"
+      ],
+      "colorFormula": "粉|青",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "粉紫罗兰",
+          "青紫罗兰"
+        ]
+      }
+    },
+    {
+      "result": "嫣夜紫罗兰",
+      "family": "紫罗兰",
+      "parents": [
+        "紫罗兰",
+        "嫣红紫罗兰"
+      ],
+      "colorFormula": "紫|嫣红",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "嫣红紫罗兰",
+          "紫罗兰"
+        ]
+      }
+    },
+    {
+      "result": "黑绒紫罗兰",
+      "family": "紫罗兰",
+      "parents": [
+        "嫣夜紫罗兰",
+        "嫣夜紫罗兰"
+      ],
+      "colorFormula": "嫣夜|嫣夜",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "嫣夜紫罗兰",
+          null
+        ]
+      }
+    },
+    {
+      "result": "星什紫罗兰",
+      "family": "紫罗兰",
+      "parents": [
+        "嫣夜紫罗兰",
+        "鹅黄紫罗兰"
+      ],
+      "colorFormula": "嫣夜|鹅黄",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "嫣夜紫罗兰",
+          "鹅黄紫罗兰"
+        ]
+      }
+    },
+    {
+      "result": "奶桃美人蕉",
+      "family": "美人蕉",
+      "parents": [
+        "红美人蕉",
+        "橙美人蕉"
+      ],
+      "colorFormula": "橙|红",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "红美人蕉",
+          "橙美人蕉"
+        ]
+      }
+    },
+    {
+      "result": "炽金美人蕉",
+      "family": "美人蕉",
+      "parents": [
+        "黄美人蕉",
+        "黄美人蕉"
+      ],
+      "colorFormula": "黄|黄",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄美人蕉",
+          null
+        ]
+      }
+    },
+    {
+      "result": "玉金美人蕉",
+      "family": "美人蕉",
+      "parents": [
+        "炽金美人蕉",
+        "炽金美人蕉"
+      ],
+      "colorFormula": "炽金|炽金",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "炽金美人蕉",
+          null
+        ]
+      }
+    },
+    {
+      "result": "香槟美人蕉",
+      "family": "美人蕉",
+      "parents": [
+        "玉金美人蕉",
+        "奶桃美人蕉"
+      ],
+      "colorFormula": "奶桃|玉金",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "玉金美人蕉",
+          "奶桃美人蕉"
+        ]
+      }
+    },
+    {
+      "result": "香槟雏菊",
+      "family": "雏菊",
+      "parents": [
+        "白雏菊",
+        "黄雏菊"
+      ],
+      "colorFormula": "白|黄",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白雏菊",
+          "黄雏菊"
+        ]
+      }
+    },
+    {
+      "result": "青夏雏菊",
+      "family": "雏菊",
+      "parents": [
+        "青雏菊",
+        "青雏菊"
+      ],
+      "colorFormula": "青|青",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "青雏菊",
+          null
+        ]
+      }
+    },
+    {
+      "result": "堇紫雏菊",
+      "family": "雏菊",
+      "parents": [
+        "香槟雏菊",
+        "青夏雏菊"
+      ],
+      "colorFormula": "香槟|青夏",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "香槟雏菊",
+          "青夏雏菊"
+        ]
+      }
+    },
+    {
+      "result": "浅粉风铃草",
+      "family": "风铃草",
+      "parents": [
+        "白风铃草",
+        "白风铃草"
+      ],
+      "colorFormula": "白|白",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "白风铃草",
+          null
+        ]
+      }
+    },
+    {
+      "result": "淡蓝风铃草",
+      "family": "风铃草",
+      "parents": [
+        "青风铃草",
+        "黄风铃草"
+      ],
+      "colorFormula": "青|黄",
+      "quality": "蓝",
+      "grade": "B",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "青风铃草",
+          "黄风铃草"
+        ]
+      }
+    },
+    {
+      "result": "绯粉风铃草",
+      "family": "风铃草",
+      "parents": [
+        "黄风铃草",
+        "浅粉风铃草"
+      ],
+      "colorFormula": "黄|浅粉",
+      "quality": "紫",
+      "grade": "A",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "黄风铃草",
+          "浅粉风铃草"
+        ]
+      }
+    },
+    {
+      "result": "星漫风铃草",
+      "family": "风铃草",
+      "parents": [
+        "淡蓝风铃草",
+        "绯粉风铃草"
+      ],
+      "colorFormula": "淡蓝|绯粉",
+      "quality": "金",
+      "grade": "S",
+      "provenance": {
+        "parents": "星谷助手",
+        "colorFormula": "飞书",
+        "crosscheck_gitee": [
+          "淡蓝风铃草",
+          "绯粉风铃草"
+        ]
+      }
+    }
+  ]
+}

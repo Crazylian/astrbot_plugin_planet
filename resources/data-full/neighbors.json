@@ -1,0 +1,479 @@
+{
+  "count": 12,
+  "items": [
+    {
+      "name": "云果",
+      "origin": "禾夏",
+      "birthday": "9月19日",
+      "job": "种植家",
+      "intro_title": "粒粒皆辛苦，蔬果配五谷",
+      "intro_text": "云果趴在田地里，认真检查蔬果作物们，喝饱水了嘛、吃肥料了嘛、被虫咬了嘛？要好好长大结果，让大家吃得丰富多彩。\n吓、吓一跳……胆小腼腆的云果又被突然出现的人，吓得双手举高高，害羞到冒烟。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/e36a7d6ab3384da94cca4c92cb8509ee03270c187e1f0941b47b9e25fb41b284.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E4%BA%91%E6%9E%9C.png",
+      "likes": [
+        {
+          "name": "外婆菜饭",
+          "detail": "外婆菜饭就是把各种蔬菜，\n和香糯的大米，加些些酱油、猪油，\n一起炒炒焖焖，能量满满的好吃。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E5%A4%96%E5%A9%86%E8%8F%9C%E9%A5%AD.png"
+        },
+        {
+          "name": "竹香苹果冰",
+          "detail": "竹香苹果冰是我会做的东西里，\n绝对不会做砸的一个~！\n苹果的甜，竹叶的香，最佳配比。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%AB%B9%E9%A6%99%E8%8B%B9%E6%9E%9C%E5%86%B0.png"
+        },
+        {
+          "name": "苹果",
+          "detail": "苹果的甜味，刚刚好~！\n每次去星海，我都要装满满一背包，\n有苹果，万事足。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E8%8B%B9%E6%9E%9C.png"
+        },
+        {
+          "name": "竹子",
+          "detail": "我家周围是一片竹林，所以嘛，\n大家都喜欢用竹子做各种东西，\n而且风吹竹林的声音，好好听~！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%AB%B9%E5%AD%90.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "帮浇水+种植园",
+        "喜爱": "外婆菜饭、竹香苹果冰、苹果、竹子",
+        "好感": "农牧装饰、绿色、红色、肥料袋、竹制",
+        "反感": "黑色、塑料"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "伊佐奇",
+      "origin": "禾夏",
+      "birthday": "7月22日",
+      "job": "斗虫训练师",
+      "intro_title": "勇气、永不言败——",
+      "intro_text": "咻——甲虫飞过，伊佐奇一头扎入草丛中。\n扑通！可惜又一次因为摔倒而和心仪的甲虫失之交臂。\n\n笑着拍走头上沾着的小草，伊佐奇马上又再奔跑起来——失败没关系，他有不断挑战的勇气。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/896a3397cf3a383cabad09ea2ebb07ee7a0f55d9163165caae090502ccdd852b.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E4%BC%8A%E4%BD%90%E5%A5%87.png",
+      "likes": [
+        {
+          "name": "独角仙",
+          "detail": "每一只大兜丸（独角仙）——\n长得都有自己的特色，\n我、一眼就能认出来~！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%8B%AC%E8%A7%92%E4%BB%99.png"
+        },
+        {
+          "name": "野趣犬屋",
+          "detail": null,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E9%87%8E%E8%B6%A3%E7%8A%AC%E5%B1%8B.png"
+        },
+        {
+          "name": "黄金大兜丸雕像",
+          "detail": null,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E9%BB%84%E9%87%91%E5%A4%A7%E5%85%9C%E4%B8%B8%E9%9B%95%E5%83%8F.png"
+        },
+        {
+          "name": "独角仙米面包",
+          "detail": null,
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%8B%AC%E8%A7%92%E4%BB%99%E7%B1%B3%E9%9D%A2%E5%8C%85.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "斗虫",
+        "喜爱": "独角仙、野趣犬屋、黄金大兜丸雕像、独角仙米面包",
+        "好感": "甲虫、黄色、街道装饰、运动、木制",
+        "反感": "鱼、古典"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "多杰朗",
+      "origin": "禾夏",
+      "birthday": "5月2日",
+      "job": "制帽师",
+      "intro_title": "将好运做成帽子",
+      "intro_text": "帽子摊位上，魁梧的多杰朗如山稳坐，沉下心编织帽子。\n\n一顶帽子完成，抬头时无边无际的红霞卷着黄昏而来，今天也是震撼的一天。\n\n愿这顶帽子，能为那位客人带去好运，吉祥如意。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/75185b69ac3270b5b526606fda0e5887d77f0d8ef6977155cf7e3e5ee65b4639.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E5%A4%9A%E6%9D%B0%E6%9C%97.png",
+      "likes": [
+        {
+          "name": "冬虫夏草煲",
+          "detail": "冬虫夏草煲是老牧民的秘方菜，\n吃一锅，壮如牛。\n不止美味能形容的震撼。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E5%86%AC%E8%99%AB%E5%A4%8F%E8%8D%89%E7%85%B2.png"
+        },
+        {
+          "name": "牧流云制帽箱",
+          "detail": "牧流云制帽箱是我设计的，\n最耐用的制帽箱，\n不管受到多大冲撞，都不坏！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%89%A7%E6%B5%81%E4%BA%91%E5%88%B6%E5%B8%BD%E7%AE%B1.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "帽子盲盒",
+        "喜爱": "冬虫夏草煲、牧流云制帽箱",
+        "好感": "红色、橙色、浪漫、藤草、含海鲜、烧烤、头戴物",
+        "反感": "甲虫、金属"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "蛮蛮",
+      "origin": "禾夏",
+      "birthday": "2月22日",
+      "job": "武打演员",
+      "intro_title": "咏春，蛮蛮。",
+      "intro_text": "演员试镜会，被例行问到“为什么想要成为一个演员”时，蛮蛮摆出了一个漂亮的“问手”姿势。\n\n嚯——哈！一招一式，窥见江湖、侠气、义海、豪情……\n“不想让最喜欢的东西就此落幕”，她的理由“就係咁简单”。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/a6f93c12be0b0ac07313c002d86553caa6757ece061806e955fe818322f42013.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/cd5969c4d569e71e243b27744e814c046745e0c70d1e27441d32663c54e6c175.png",
+      "likes": [
+        {
+          "name": "桃林侠风木人桩",
+          "detail": "武打电影的时代标志，\n自然是桃林侠风木人桩。\n\n当然，它对我来说，\n不只是一个时代的标志，\n还是我喜欢的“朋友”兼“对手”。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%A1%83%E6%9E%97%E4%BE%A0%E9%A3%8E%E6%9C%A8%E4%BA%BA%E6%A1%A9.png"
+        },
+        {
+          "name": "桃林侠风梅花桩",
+          "detail": "桃林侠风梅花桩……\n现在的我，需要三步才能跳上去。\n而最厉害的武打演员，只需要一步。\n\n不过，我相信，\n抱着对桃林侠风梅花桩的热爱，\n终有一日，我会练就“一步登天”之功。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%A1%83%E6%9E%97%E4%BE%A0%E9%A3%8E%E6%A2%85%E8%8A%B1%E6%A1%A9.png"
+        },
+        {
+          "name": "专业放映机",
+          "detail": "小时候，最期待就是周末去看露天电影。\n每次散场后，我都会站在专业放映机前面，\n盯着看很久很久。\n\n现在长大了，看见专业放映机，\n还是喜欢到“舍不得走”。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E4%B8%93%E4%B8%9A%E6%94%BE%E6%98%A0%E6%9C%BA.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "切磋",
+        "喜爱": "桃林侠风木人桩、桃林侠风梅花桩、专业放映机",
+        "好感": "白色、黑色、含水果、拖鞋",
+        "反感": "辣椒、浅黄循环回收箱"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "萨飞里",
+      "origin": "塔法",
+      "birthday": "8月8日",
+      "job": "探险向导",
+      "intro_title": "我和我的耳朵随时都在。",
+      "intro_text": "总是有计划，永远有办法，旅途中的任何困难都能以最奇妙又不可思议的方式解决。\n\n要是真碰上什么大难题，那就——转转耳朵，再来一条美味的烤鱼吧！\n\n放轻松，好点子会像风滚草一样，自己冒出来。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/8ec7a443f459aaf988e28b98a3cda65b70aa4ebcbe8de173c8cbbd7db81bcd90.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E8%90%A8%E9%A3%9E%E9%87%8C.png",
+      "likes": [
+        {
+          "name": "拾穗麦草垛",
+          "detail": "拾穗麦草垛既能作为隐蔽的掩体，\n又可以站在上面观察四周，非常实用。\n\n如果垒得再高一点。\n肯定能看得更远——下次一定要试试！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%8B%BE%E7%A9%97%E9%BA%A6%E8%8D%89%E5%9E%9B.png"
+        },
+        {
+          "name": "黄花仙人球盆栽",
+          "detail": "显然，球形是仙人掌科的植物里\n最完美的形态。\n\n由此可见，\n黄花仙人球盆栽也就是最完美的盆栽！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E9%BB%84%E8%8A%B1%E4%BB%99%E4%BA%BA%E7%90%83%E7%9B%86%E6%A0%BD.png"
+        },
+        {
+          "name": "手作虎斑猫玩偶",
+          "detail": "看到这个手作虎斑猫玩偶的时候，\n就像看到了我的一个朋友——\n他小时候就长这样，圆滚滚的，很有趣。\n\n但他跑起来特别快，比我快多了，\n总是第一个追上猎物的那个。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%89%8B%E4%BD%9C%E8%99%8E%E6%96%91%E7%8C%AB%E7%8E%A9%E5%81%B6.png"
+        },
+        {
+          "name": "骄阳橙运动鞋",
+          "detail": "经常在野外行走的人都知道，\n一双好鞋有多么重要——\n毕竟，不是哪里都有平坦的大路的。\n\n说起来，要是按一起走过的路来论的话，\n骄阳橙运动鞋应该是我的生死之交。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E9%AA%84%E9%98%B3%E6%A9%99%E8%BF%90%E5%8A%A8%E9%9E%8B.png"
+        },
+        {
+          "name": "落日原风滚草",
+          "detail": "每次向风许愿的时候，\n都会期待下一秒睁开眼就能看到——\n风滚草。\n\n只要有落日原风滚草出现，\n就代表愿望一定会成真。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E8%90%BD%E6%97%A5%E5%8E%9F%E9%A3%8E%E6%BB%9A%E8%8D%89.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "探险",
+        "喜爱": "拾穗麦草垛、黄花仙人球盆栽、手作虎斑猫玩偶、骄阳橙运动鞋、落日原风滚草",
+        "好感": "烧烤、棕色、藤草",
+        "反感": "果蔬沙拉、浴缸、饮品"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "哈佩诺",
+      "origin": "塔法",
+      "birthday": "12月7日",
+      "job": "星海巡查员",
+      "intro_title": "交规千万条，安全最重要。",
+      "intro_text": "她的目光是划定交通秩序的量尺，是星海航路的绝对法则。\n\n但危险之中，也会毫不犹豫地为求助者撕开航路。\n\n因为秩序，也是为了守护。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4121b1f74035ac6f2aca33436a206b463c24102d597596b619fc22b20cbf392e.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E5%93%88%E4%BD%A9%E8%AF%BA.png",
+      "likes": [
+        {
+          "name": "泊光启航氛围灯",
+          "detail": "泊光启航氛围灯能在黑暗中提供一缕光，\n与其说它能提供一种氛围感的情绪价值，\n倒不如说——\n\n它更像是一盏生活的信号灯，\n看见红灯，提醒自己休息一下；\n看见绿灯，那么，放飞一阵未尝不可。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%B3%8A%E5%85%89%E5%90%AF%E8%88%AA%E6%B0%9B%E5%9B%B4%E7%81%AF.png"
+        },
+        {
+          "name": "卡拉红汁炖肉",
+          "detail": "卡拉红汁炖肉的秘诀在于红酒酱汁的用量控制，\n千万别手抖放多了，\n查酒驾的时候我可不会手软。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E5%8D%A1%E6%8B%89%E7%BA%A2%E6%B1%81%E7%82%96%E8%82%89.png"
+        },
+        {
+          "name": "泊光充能书柜",
+          "detail": "泊光充能书柜，字面意义上的“充能”，\n你明白吗——\n给大脑和精神的充能。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%B3%8A%E5%85%89%E5%85%85%E8%83%BD%E4%B9%A6%E6%9F%9C.png"
+        },
+        {
+          "name": "有电充电桩",
+          "detail": "有电充电桩不会像某些八个出口的路口一样。\n插上，等着，搞定——\n逻辑清晰，值得表扬。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%9C%89%E7%94%B5%E5%85%85%E7%94%B5%E6%A1%A9.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "答题",
+        "喜爱": "泊光启航氛围灯、卡拉红汁炖肉、泊光充能书柜、有电充电桩",
+        "好感": "彩色、炖菜、木制、眼镜",
+        "反感": "笔记本电脑、玻璃"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "缇卡",
+      "origin": "塔法",
+      "birthday": "8月16日",
+      "job": "农学生",
+      "intro_title": "今天、更成熟一点点！",
+      "intro_text": "耶一！一起来种八达达吧~！\n\n不管是会飞的八达达、还是会发光的八达达，大的小的长的扁的缇卡统统都要培育看看！\n\n说不定哪天，超厉害的八达达就真的成熟结果了嗯嗯！",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/182203b4ec863cde4d95d3ca6da908bc43f7dadd61c77cfe396ec1dd7935c6d9.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E7%BC%87%E5%8D%A1.png",
+      "likes": [
+        {
+          "name": "牛油果",
+          "detail": "在我还是小孩子的时候，\n每天接触牛油果，所以我很喜欢。\n可以说它代表了我的童年，嗯嗯。\n\n每次看到牛油果，我就想起果园里的场景，\n哎，不知不觉，离家这么远。\n成为大人，就是要承受这些吧，嗯嗯。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%89%9B%E6%B2%B9%E6%9E%9C.png"
+        },
+        {
+          "name": "时尚黑猫眼墨镜",
+          "detail": "哼哼，时尚黑猫眼墨镜是我的秘密武器。\n戴上之后，眼神就会变得神秘，我很喜欢！\n高深莫测……这就是大人气息，嗯嗯！\n\n而且而且，时尚黑猫眼墨镜是太阳的开关！\n戴上去之后，太阳的光就被关小了，\n摘果子的时候我也喜欢戴它！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%97%B6%E5%B0%9A%E9%BB%91%E7%8C%AB%E7%9C%BC%E5%A2%A8%E9%95%9C.png"
+        },
+        {
+          "name": "百果甜甜圈",
+          "detail": "百果甜甜圈不是有一百种水果，\n是同一种水果，放了一百个！\n特——别大！超——级好！嗯嗯。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%99%BE%E6%9E%9C%E7%94%9C%E7%94%9C%E5%9C%88.png"
+        },
+        {
+          "name": "果果乐实验箱",
+          "detail": "我喜欢果果乐实验箱。\n用实验箱做实验，师哥师姐们都这么做。\n站在前面就显得很专业嗯嗯。\n\n不过，就算是用实验箱，实验也总失败……\n失、失败也是大人经常要体会的事，\n失败了重新再来就行，嗯嗯。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%9E%9C%E6%9E%9C%E4%B9%90%E5%AE%9E%E9%AA%8C%E7%AE%B1.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "除草",
+        "喜爱": "牛油果、时尚黑猫眼墨镜、百果甜甜圈、果果乐实验箱",
+        "好感": "毛线、木制、绿色、水果、农牧装饰、含水果",
+        "反感": "杂草、学术用品"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "热贝尔",
+      "origin": "诺森",
+      "birthday": "2月9日",
+      "job": "宝石小匠",
+      "intro_title": "叛逆、自由、还有……炖肉！",
+      "intro_text": "蹲在屋顶，蹲在车顶，是谁喜欢从高处看着那些追捕自己的人？\n有着宝石般眼睛的热贝尔，讨厌任何规训。\n寻找矿石，踹飞禁令，是她最擅长的两件事。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/59491151c7c315732aadfbe0befb99dd994387d77a53313791fa5326651dcd44.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E7%83%AD%E8%B4%9D%E5%B0%94.png",
+      "likes": [
+        {
+          "name": "流金石",
+          "detail": "流金石很贵，\n但我不喜欢，\n谁规定贵的东西一定要被喜欢？\n\n不，我喜欢的不是流金石，\n是把这么贵重的东西送给我的……你，\n种星人。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%B5%81%E9%87%91%E7%9F%B3.png"
+        },
+        {
+          "name": "轰炸大菇肉",
+          "detail": "嗷呜——是轰炸大菇肉！\n好香，是肉的香味！\n\n闻起来是肉的，怎么就不算肉呢？\n尝尝，你多吃点，嗯！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E8%BD%B0%E7%82%B8%E5%A4%A7%E8%8F%87%E8%82%89.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "赌石",
+        "喜爱": "流金石、轰炸大菇肉",
+        "好感": "绿色、石制、青色、荤菜、冰箱",
+        "反感": "素菜、古典、塑料"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "绵朵莉",
+      "origin": "诺森",
+      "birthday": "7月5日",
+      "job": "玩偶设计师",
+      "intro_title": "把美好的回忆、咩成毛绒绒的玩偶",
+      "intro_text": "绵朵莉笑眯眯地，为手里的奶油蛋糕装饰上奶呼呼的帽子……\n\n仔细一看，原来这片小蛋糕，是人生中幸福的时刻，做成的治愈小玩偶。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5c30bcba40b788359a92b7a4846228b28eb28657538818362624e1375eab8d0b.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E7%BB%B5%E6%9C%B5%E8%8E%89.png",
+      "likes": [
+        {
+          "name": "杂草",
+          "detail": "散步的时候，\n就会闻到好新鲜的杂草气息，\n难道，有杂草感应到了我的喜爱？\n\n看起来简单的材料，\n其实是我喜欢的、\n手抓食，啊不……，是、手工、使用材料。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%9D%82%E8%8D%89.png"
+        },
+        {
+          "name": "眠月睡袍",
+          "detail": "你找到了我喜爱的眠月睡袍？\n其实，不单单是因为它看上去，\n毛绒绒、蓬~松松。\n\n而且穿上它，会让我感到放松、\n想……软咩咩地躺下来，\n惬意~咩哒！",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E7%9C%A0%E6%9C%88%E7%9D%A1%E8%A2%8D.png"
+        },
+        {
+          "name": "云朵小饼干",
+          "detail": "这个云朵小饼干，\n是我散步中看到的蓝天白云！\n边想着你，边散步。\n\n就会变得饿饿的！\n这时候，小饼干就成为了很完美的、\n能填饱蓬~松松肚子的食物。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E4%BA%91%E6%9C%B5%E5%B0%8F%E9%A5%BC%E5%B9%B2.png"
+        },
+        {
+          "name": "毛绒天空玩偶",
+          "detail": "家具里那个，毛绒天空玩偶，\n是云朵给我的灵感呐。\n有一次，我梦到我在云朵里打着盹儿……\n\n然后，有一个“大耳朵”，\n在云朵里忽闪忽闪……\n后来才发现，那是一个热气球！\n\n原来，我是在热气球节上睡着了！\n于是，我就把梦中的大耳朵，\n缝纫成了让我喜爱的大玩偶。\n\n我想，那可以用来想象……\n在天空中睡觉的感觉……\n那确实是，蓬~松松的，治愈呐。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E6%AF%9B%E7%BB%92%E5%A4%A9%E7%A9%BA%E7%8E%A9%E5%81%B6.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "换玩偶",
+        "喜爱": "杂草、眠月睡袍、云朵小饼干、毛绒天空玩偶",
+        "好感": "玩偶、蓝色、白色、鲜花、连衣裙、含番茄",
+        "反感": "金属、海岸生物、含海鲜"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "鹤玉",
+      "origin": "禾夏",
+      "birthday": "2月15日",
+      "job": "温泉馆老板",
+      "intro_title": "温泉加孜然，道法也自然。",
+      "intro_text": "随心养生便是温泉焚香，打坐冥想，早睡早起，多喝热水。\n\n道骨仙风便是大冷天也拿着羽扇，仪态很重要，心态更重要。\n\n情绪良好，长命百岁，毕竟“生死之前无大事”。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/4ee1b361b415ca1cb3c83917257642152b1eb2f86b04ac85fbec0a21601d7e39.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/neighbors/portraits/%E9%B9%A4%E7%8E%89.png",
+      "likes": [
+        {
+          "name": "鹤长生书法组",
+          "detail": "时时练习书法，时时自省吾身。\n若是没有了鹤长生书法组，\n我也不知如何……写长生。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E9%B9%A4%E9%95%BF%E7%94%9F%E4%B9%A6%E6%B3%95%E7%BB%84.png"
+        },
+        {
+          "name": "地三鲜",
+          "detail": "若是不知今日吃什么，\n简单——\n整一锅地三鲜满足所有营养。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E5%9C%B0%E4%B8%89%E9%B2%9C.png"
+        },
+        {
+          "name": "得闲茶炉",
+          "detail": "多喝热水，自然需要用得闲茶炉将水烧开，\n自然放凉至三十五度到四十度，\n这样最接近人体体温，喝着不刺激肠胃。",
+          "icon": "https://xinggu.i7f.cn/media/catalog-png/assets/items/%E5%BE%97%E9%97%B2%E8%8C%B6%E7%82%89.png"
+        }
+      ],
+      "giftGuide": {
+        "功能": "",
+        "喜爱": "鹤长生书法组、地三鲜、得闲茶炉",
+        "好感": "白色、黑色、甜点、浴缸、水景",
+        "反感": "含鱼、含海鲜"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "幻雪",
+      "origin": null,
+      "birthday": "9月9日",
+      "job": "研习神秘学",
+      "intro_title": null,
+      "intro_text": "没有人知道我是谁，从哪里来，于是她们照顾了我……给我起名，幻雪。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/5d1aa6982564c1cd54b4c1a07c5551c1db488010817df6b85410f95d749403d7.png",
+      "portrait": "",
+      "likes": [
+        {
+          "icon": "",
+          "name": "神秘现象",
+          "detail": ""
+        },
+        {
+          "icon": "",
+          "name": "紫水晶和蓝宝石",
+          "detail": ""
+        },
+        {
+          "icon": "",
+          "name": "星空",
+          "detail": ""
+        }
+      ],
+      "giftGuide": {
+        "功能": "",
+        "喜爱": "星野之境礼服裙、琉璃水果派、羽笔星空书、小雪棉花娃娃",
+        "好感": "蝴蝶、书架、书桌、连衣裙、紫色",
+        "反感": "赶海生物、菠萝"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    },
+    {
+      "name": "纳蕾娜",
+      "origin": null,
+      "birthday": "6月8日",
+      "job": "谱曲师",
+      "intro_title": null,
+      "intro_text": "啵！初次见面，要自我介绍。你好，我叫纳蕾娜。",
+      "avatar": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/90fc528b4fd2851ef01214af84f4b82c76e91ceb86195d9c991af32abc15830d.png",
+      "portrait": "https://xinggu.i7f.cn/media/catalog-png/xinggu/sha256/7e0f893364e20aa399c8d1b58590b70ad6eeab076aaba830ff2c200e7e78869b.png",
+      "likes": [
+        {
+          "icon": "",
+          "name": "大海",
+          "detail": ""
+        },
+        {
+          "icon": "",
+          "name": "音乐",
+          "detail": ""
+        },
+        {
+          "icon": "",
+          "name": "里拉琴",
+          "detail": ""
+        },
+        {
+          "icon": "",
+          "name": "风的声音",
+          "detail": ""
+        }
+      ],
+      "giftGuide": {
+        "功能": "唱歌",
+        "喜爱": "乐谣拾音演出服、星空街风铃、潮间曲乐谱架、潮汐优格",
+        "好感": "浴缸、蓝色、艺术、花洒、饮品",
+        "反感": "时钟、辣椒、含辣椒"
+      },
+      "provenance": {
+        "profile": "星谷助手",
+        "giftGuide": "飞书"
+      }
+    }
+  ]
+}
