@@ -9,7 +9,7 @@ from typing import Any, NamedTuple
 
 from astrbot.api import AstrBotConfig, logger
 from astrbot.api.event import AstrMessageEvent, MessageChain, filter
-from astrbot.api.message_components import At, Image, Plain
+from astrbot.api.message_components import At, Image, Plain, Reply
 from astrbot.api.provider import ProviderRequest
 from astrbot.api.star import Context, Star
 from astrbot.core.agent.tool import ToolSet
@@ -535,6 +535,96 @@ class PlanetStar(Star):
             return False
         return bool(await self.context.send_message(umo, MessageChain(chain_items)))
 
+    async def _send_image_and_capture_message_id(
+        self, event: AstrMessageEvent, img_comp: Image
+    ) -> tuple[bool, str | None]:
+        """Send an image message and capture OneBot v11 message_id when available."""
+        img_chain = MessageChain([img_comp])
+        bot = getattr(event, "bot", None)
+        parse_onebot_json = getattr(event, "_parse_onebot_json", None)
+        raw_group_id = (
+            str(event.get_group_id() or "").strip()
+            if callable(getattr(event, "get_group_id", None))
+            else ""
+        )
+        is_group = bool(raw_group_id)
+        target_id = (
+            raw_group_id
+            if is_group
+            else (
+                str(event.get_sender_id() or "").strip()
+                if callable(getattr(event, "get_sender_id", None))
+                else ""
+            )
+        )
+        send_group_msg = getattr(bot, "send_group_msg", None) if bot is not None else None
+        send_private_msg = getattr(bot, "send_private_msg", None) if bot is not None else None
+        has_onebot_send = callable(send_group_msg) if is_group else callable(send_private_msg)
+
+        if (
+            bot is not None
+            and has_onebot_send
+            and callable(parse_onebot_json)
+            and target_id
+            and target_id.isascii()
+            and target_id.isdigit()
+        ):
+            try:
+                segs = await parse_onebot_json(img_chain)
+                if not segs:
+                    logger.warning(
+                        "Planet OneBot image conversion produced empty segments, falling back to text."
+                    )
+                    return False, None
+                routing_params: dict[str, Any] = {}
+                raw_msg = getattr(getattr(event, "message_obj", None), "raw_message", None)
+                if isinstance(raw_msg, dict) and raw_msg.get("self_id"):
+                    routing_params["self_id"] = raw_msg["self_id"]
+                if is_group:
+                    resp = await send_group_msg(
+                        group_id=int(target_id),
+                        message=segs,
+                        **routing_params,
+                    )
+                else:
+                    resp = await send_private_msg(
+                        user_id=int(target_id),
+                        message=segs,
+                        **routing_params,
+                    )
+            except Exception as exc:
+                logger.warning(
+                    "Planet image send failed, falling back to text: %s",
+                    redact_secrets(str(exc)),
+                )
+                return False, None
+
+            msg_id: str | None = None
+            if isinstance(resp, dict) and resp.get("message_id") is not None:
+                candidate = str(resp["message_id"]).strip()
+                if candidate:
+                    msg_id = candidate
+
+            if isinstance(event, AstrMessageEvent):
+                try:
+                    await AstrMessageEvent.send(event, img_chain)
+                except Exception as exc:
+                    logger.debug(
+                        "Planet base AstrMessageEvent.send trace/metric hook failed: %s",
+                        redact_secrets(str(exc)),
+                    )
+            return True, msg_id
+
+        try:
+            await event.send(img_chain)
+            return True, None
+        except Exception as exc:
+            logger.warning(
+                "Planet image send failed, falling back to text: %s",
+                redact_secrets(str(exc)),
+            )
+            return False, None
+
     async def _deliver_message(self, event: AstrMessageEvent, msg: PluginMessage) -> None:
         umo = str(getattr(event, "unified_msg_origin", "") or "") or None
         if msg.template and self.plugin_config.render_enabled:
@@ -544,15 +634,33 @@ class PlanetStar(Star):
             rendered = await self.renderer.render_to_image(msg.template, msg.template_data, _call_html_render)
             if rendered:
                 img_comp = Image.fromURL(rendered) if _URL_RE.match(rendered) else Image.fromFileSystem(rendered)
-                rendered_chain: list[Any] = [img_comp]
                 caption = (msg.caption or "").strip()
-                if caption:
-                    rendered_chain.append(Plain(f"\n{caption}"))
-                try:
-                    await event.send(MessageChain(rendered_chain))
-                    return
-                except Exception as exc:
-                    logger.warning("Planet image send failed, falling back to text: %s", redact_secrets(str(exc)))
+                if not caption:
+                    try:
+                        await event.send(MessageChain([img_comp]))
+                        return
+                    except Exception as exc:
+                        logger.warning("Planet image send failed, falling back to text: %s", redact_secrets(str(exc)))
+                else:
+                    sent_ok, img_msg_id = await self._send_image_and_capture_message_id(event, img_comp)
+                    if sent_ok:
+                        if img_msg_id:
+                            try:
+                                await event.send(MessageChain([Reply(id=img_msg_id), Plain(caption)]))
+                                return
+                            except Exception as exc:
+                                logger.warning(
+                                    "Planet caption reply send failed, falling back to plain caption: %s",
+                                    redact_secrets(str(exc)),
+                                )
+                        try:
+                            await event.send(MessageChain([Plain(caption)]))
+                        except Exception as exc:
+                            logger.warning(
+                                "Planet plain caption send failed after image sent: %s",
+                                redact_secrets(str(exc)),
+                            )
+                        return
 
         chain: list[Any] = []
         for url in msg.image_urls:

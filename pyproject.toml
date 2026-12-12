@@ -1,6 +1,6 @@
 [project]
 name = "astrbot-plugin-planet"
-version = "0.1.0"
+version = "0.1.1"
 description = "Native AstrBot v4 plugin migrated from Petitopia/Planet-Plugin for Petit Planet (星布谷地)"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

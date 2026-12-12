@@ -11,6 +11,7 @@ from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from .. import __version__
 from ..config import PluginConfig
 from ..data.loader import PlanetDataLoader, encode_image_data_uri
 from ..storage import redact_secrets
@@ -59,7 +60,7 @@ class PlanetRenderer:
         *,
         templates_dir: Path | None = None,
         cache_dir: Path | None = None,
-        version: str = "0.1.0",
+        version: str = __version__,
         local_browser: LocalPlaywrightRenderer | None = None,
     ) -> None:
         self.config = config

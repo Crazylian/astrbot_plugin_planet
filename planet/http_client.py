@@ -11,10 +11,11 @@ from typing import Any
 
 import aiohttp
 
+from . import __version__
 from .storage import redact_secrets
 
 DEFAULT_USER_AGENT = (
-    "astrbot_plugin_planet/0.1.0 (AstrBot; migrated from Petitopia/Planet-Plugin)"
+    f"astrbot_plugin_planet/{__version__} (AstrBot; migrated from Petitopia/Planet-Plugin)"
 )
 
 
