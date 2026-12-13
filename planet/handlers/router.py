@@ -333,7 +333,7 @@ class PlanetRouter:
         if m:
             return self._handle_recipe((m.group(1) or "").strip())
 
-        m = re.fullmatch(r"(?:花卉|花)(?:\s+(.+))?", cmd)
+        m = re.fullmatch(r"(?:花卉|花|花朵杂交|花卉杂交)(?:\s+(.+))?", cmd)
         if m:
             return self._handle_flower_detail((m.group(1) or "").strip())
 
@@ -374,10 +374,10 @@ class PlanetRouter:
         if m:
             return await self._handle_veg_price((m.group(1) or "").strip())
 
-        if re.fullmatch(r"商店\s*发布(?:\s+.*)?", cmd):
+        if re.fullmatch(r"(?:商店|格连商店|格林商店)\s*发布(?:\s+.*)?", cmd):
             if not self.config.enable_account_binding:
                 return None
-            m = re.fullmatch(r"商店\s*发布\s+(.+)", cmd)
+            m = re.fullmatch(r"(?:商店|格连商店|格林商店)\s*发布\s+(.+)", cmd)
             if m:
                 bind, err = self._require_local_bind(ctx)
                 if err or bind is None:
@@ -388,11 +388,11 @@ class PlanetRouter:
                 )
                 return HandlerResult.plain(msg)
 
-        m = re.fullmatch(r"商店\s*详细(?:\s*(\d+))?", cmd)
+        m = re.fullmatch(r"(?:商店|格连商店|格林商店)\s*详细(?:\s*(\d+))?", cmd)
         if m:
             return await self._handle_shop(keyword="", page_no=int(m.group(1) or 1), dedup=False)
 
-        if re.fullmatch(r"商店\s*小栖地相关", cmd):
+        if re.fullmatch(r"(?:商店|格连商店|格林商店)\s*小栖地相关", cmd):
             try:
                 text = await self.community.get_shop_habitat_summary()
             except Exception as exc:
@@ -407,7 +407,7 @@ class PlanetRouter:
                 text = f"读取花卉种子失败：{redact_secrets(str(exc))}"
             return HandlerResult.plain(text)
 
-        m = re.fullmatch(r"商店(?:\s+(.+))?", cmd)
+        m = re.fullmatch(r"(?:商店|格连商店|格林商店)(?:\s+(.+))?", cmd)
         if m:
             arg = (m.group(1) or "").strip()
             pm = re.fullmatch(r"(\d+)(?:\s+(.+))?", arg)
@@ -1074,7 +1074,7 @@ class PlanetRouter:
         return (
             f"{total_part}用法：p花 <花卉名> 或 p花卉 <花卉名> 查看属性与杂交路线\n"
             f"示例：{example_text}\n"
-            "或发送「p花卉列表」查看全部花卉杂交全流程。"
+            "或发送「p花卉列表」查看全部花卉杂交全流程，「p花卉种子」查询特色花卉种子。"
         )
 
     def _handle_flower_detail(self, query: str) -> HandlerResult:

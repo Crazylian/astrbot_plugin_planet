@@ -1,7 +1,7 @@
 name: astrbot_plugin_planet
 display_name: 星布谷地助手 (Planet)
 desc: 《星布谷地》原生 AstrBot v4 插件：图鉴/菜谱/花卉杂交/友邻/星屿/开荒攻略、星光小站社区动态与定时提醒、米游社公开资讯、Holyfox 兑换码与 LLM 工具支持
-version: v0.1.1
+version: v0.1.2
 author: miyuu
 repo: https://github.com/boitar/astrbot_plugin_planet
 astrbot_version: ">=4.5.7"
