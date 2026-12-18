@@ -325,6 +325,8 @@ class CommandContext:
     original_message: str = ""
     consumed_wake_prefix: str = ""
     is_wake_stripped: bool = False
+    text_segments: list[str] = field(default_factory=list)
+    raw_text_segments: list[str] = field(default_factory=list)
 
 
 @dataclass

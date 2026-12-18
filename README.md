@@ -1,11 +1,11 @@
-# astrbot_plugin_planet
+# astrbot_plugin_planet (`v0.1.4`)
 
-> 🌱 《星布谷地》（Petit Planet）原生 **AstrBot v4** Python 插件  
+> 🌱 《星布谷地》（Petit Planet）原生 **AstrBot v4** Python 插件（当前版本：**`v0.1.4`**）
 > 基于 Yunzai-Bot 插件 [Petitopia/Planet-Plugin](https://github.com/Petitopia/Planet-Plugin) **`v0.1.0`（`main` 分支 [`fe052f9`](https://github.com/Petitopia/Planet-Plugin/commit/fe052f90b94b0e532090ce86f1c44f2e05f53ec3)，2026-12-11，GNU AGPL-3.0）** 完整重构迁移；菜谱全量数据与缩略图已同步上游 [`81609a3`](https://github.com/Petitopia/Planet-Plugin/commit/81609a300a4ab5a02274c84df692c6ce3d7c19b0)（2026-12-12，121 → 162 道菜谱及 161 张 `gameta-recipe` 中心缩略图）
 
 ## 相比上游的主要改动
 
-- **Python / AstrBot v4 原生重构与只读 LLM Tools**：基于 AstrBot v4 `Star` 插件体系原生重写，提供 `_conf_schema.json` 可视化配置，并注册 10 个只读公开查询 LLM Tools（支持自然语言调用且遵循作用域白名单隔离）。
+- **Python / AstrBot v4 原生重构与全功能只读 LLM Tools**：基于 AstrBot v4 `Star` 插件体系原生重写，提供 `_conf_schema.json` 可视化配置，并注册 13 个严格只读的公开查询 LLM Tools（全面覆盖全部公开查询能力，零写操作/零个人账号工具）。群聊默认仅在显式 `@bot` 或回复 bot 时才向模型暴露 `planet_*` 工具（`llm_tools_require_at_in_group`，默认开启，排除 `@all` 与 `@他人`；私聊不受此限制）；视觉类工具默认直接发送渲染卡片图（商店附带 QQ 引用回复可复制星空码）并向模型返回精简状态摘要防重复刷屏（`llm_tools_send_card`，默认开启；渲染关闭或发图失败时平滑退回纯文本），纯文本类工具继续由模型自然口语回复。
 - **默认安全门禁与凭据截断**：本地账号绑定及社区写入指令（`enable_account_binding`）、米游社个人账号指令（`enable_mys_account_commands`）与离线 Mock 兜底（`mock_enabled`）默认全部关闭；启用范围内优先拦截携带 Cookie 特征的误发消息，不写入本地绑定、不回显原文、不放行到模型。
 - **查询交互体验优化**：全量支持无参裸指令秒回用法示例；新增 `p花` / `p花朵杂交` / `p花卉杂交`、`p格连商店` / `p格林商店` 常用别名与 `p谷地工坊 [关键词]` 筛选；`p菜谱` 模糊查菜名、按食材反查及同名多菜谱候选卡片与纯文本结果均直接附带完整配方（含高品质食材标注），无需二次查询；`p商店`（含 `p格连商店` / `p格林商店`）发送商店看板截图后，自动以 QQ 引用回复该截图的方式单独发出纯文本星空码列表（方便直接复制；非 QQ 平台自动降级为紧随其后的独立纯文本消息，纯文本回退时不重复附加）。
 - **本地 Playwright 秒级渲染与缓存自动降级**：默认 `render_backend = "auto"`，常驻本地无头 Chromium 实现秒级渲染与 SHA-256 磁盘缓存，不可用或失败时自动无感降级到 AstrBot `html_render` 或结构化纯文本。
@@ -53,19 +53,30 @@
 
 > **安全边界提示**：AstrBot 宿主 `EventBus` 与事件 `TraceSpan` 在插件处理器执行之前即可能记录原始消息日志或追踪概要；因此即便已关闭账号功能，也不建议在群聊或聊天窗口中发送真实米游社 Cookie（如误发请尽快撤回并重置 Cookie）。
 
-## 内置 AstrBot LLM Tools（自然语言问答）
+## 内置 AstrBot LLM Tools（全功能自然语言问答）
 
-插件为已启用群注册了 10 个只读公开查询 LLM Tools（非白名单群拒绝调用）：
-- `planet_search_codex`（综合图鉴/物品/生物/家具/服饰/作物）
-- `planet_search_recipe`（菜谱详情、模糊检索与食材反查，多结果直接附带配方）
-- `planet_search_flower`（花卉与杂交培育路线）
-- `planet_search_neighbor`（友邻档案与赠礼攻略）
-- `planet_search_island`（星屿图鉴与特产反查）
-- `planet_query_guide`（7 天开荒攻略）
-- `planet_query_veg_price`（今日菜价与轮次倒计时）
-- `planet_query_shop`（格连商店在售汇总）
-- `planet_query_codes`（有效兑换码）
-- `planet_query_news`（米游社公开公告/热帖/攻略帖）
+插件保留全部 `p` 前缀指令零退化，同时为已启用范围注册了 13 个严格只读的公开查询 LLM Tools（**严禁暴露**任何账号绑定、Cookie、米游社个人签到/兑换、社区发布/提交/加入等写操作或隐私工具）：
+
+- **群聊自然语言触发门禁（`llm_tools_require_at_in_group: true`）**：默认在群聊中仅当消息**显式 `@bot`**（排除 `@all` 与只 `@他人`）或**回复 bot 自己的消息**时，才在 `on_llm_request` 阶段保留 `planet_*` 工具，普通群聊与主动回复会自动剥离全部 `planet_*` 工具以防误触发并节省工具 Schema Token；所有工具入口均做双重校验，非法直接调用返回空 `CallToolResult`。私聊开启 `allow_private` 时不受群聊 `@` 限制。
+- **视觉类直出卡片图 + 纯文本类口语回复（`llm_tools_send_card: true`）**：
+  - **视觉类工具**命中数据时直接复用路由渲染发送卡片图（`planet_query_shop` 发送格连商店看板截图后自动以 QQ 引用回复发出可复制星空码），发图成功后仅向模型返回精简状态摘要以防模型重复展开刷屏；当 `render_enabled=false`、`llm_tools_send_card=false` 或发图失败时平滑退回结构化纯文本。
+  - **纯文本类工具**（`planet_query_guide`、`planet_query_codes`、`planet_query_news`，以及小栖地/花卉种子/星屿特产/邀请码/问答与空参未命中提示）直接返回清晰纯文本，由模型自然口语回复。
+
+| 工具名称 | 模式 | 说明 |
+| --- | --- | --- |
+| `planet_search_codex` | 视觉卡片 | 综合检索物品/生物/家具/服饰/作物/花卉/菜谱图鉴详情卡 |
+| `planet_list_codex` | 视觉卡片 | 浏览海洋生物/海岸生物/陆地生物/花卉杂交全流程/友邻/菜谱/家具/服饰/星屿星海地图整表（支持翻页） |
+| `planet_search_recipe` | 视觉卡片 | 菜谱详情卡，或按菜名关键词/食材反查带完整配方的模糊候选卡 |
+| `planet_search_flower` | 视觉卡片 / 纯文本 | `mode=hybrid` 发送花卉属性与聚焦杂交流程图；`mode=seed` 返回特色花卉种子与星空码纯文本 |
+| `planet_search_neighbor` | 视觉卡片 | 友邻好感档案、能力、生日倒计时与送礼攻略卡片 |
+| `planet_search_island` | 视觉卡片 / 纯文本 | 单岛物种图鉴卡、三区星海总图，或按特产/材料反查所在星屿 |
+| `planet_query_veg_price` | 视觉卡片 | 今日菜价排行图与轮次倒计时（支持按农作物筛选与翻页） |
+| `planet_query_shop` | 视觉卡片 + QQ 引用星空码 / 纯文本 | 格连商店去重（`dedup`）/ 详细（`detail`）看板截图并附带可复制星空码（支持关键词筛选与翻页）；`mode=habitat` 返回小栖地商品汇总纯文本 |
+| `planet_query_trade` | 视觉卡片 | 星光小站寄售（`寄售`）与求购（`求购`）市场只读列表卡片（支持关键词与翻页） |
+| `planet_query_community` | 视觉卡片 / 纯文本 | 只读社区综合查询：联机组队（`team`）、巨物排行（`ranking`）、社区活动（`activity`）、谷地工坊（`workshop`）、邀请码互助（`invites`）、知识问答（`qa`） |
+| `planet_query_guide` | 纯文本口语回 | 公测前 7 天开荒攻略与避坑建议 |
+| `planet_query_codes` | 纯文本口语回 | 当前生效中的官方兑换码、奖励与有效期 |
+| `planet_query_news` | 纯文本口语回 | 米游社公开官方公告、社区热帖与精品攻略 |
 
 ## 多数据源架构（0–100 优先级调度）
 
@@ -101,6 +112,7 @@
 
 在 AstrBot WebUI -> 插件管理 -> `astrbot_plugin_planet` -> 配置中：
 - `enabled_groups`：默认为 `[]`（全群启用）；如需仅对指定群启用，可设置为 `["你的群号"]`（非白名单群将静默跳过且不推送提醒）。
+- `llm_tools_require_at_in_group`、`llm_tools_send_card`：默认均为 `true`（群聊仅 `@bot` 或回复 bot 时暴露自然语言工具；视觉类工具直接发送卡片图，商店附带 QQ 引用星空码）。
 - `enable_account_binding`、`enable_mys_account_commands`、`mock_enabled`：默认均为 `false`，按需调整。
 - 按需调整 `allow_private`、`render_enabled`、`render_backend`、`render_timeout_sec`、`render_cache_ttl_sec`、`reminder_enabled` 等选项并保存。
 

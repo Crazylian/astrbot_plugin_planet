@@ -9,6 +9,16 @@
     "type": "bool",
     "default": true
   },
+  "llm_tools_require_at_in_group": {
+    "description": "群聊自然语言调用 planet_* LLM 工具时，是否要求消息显式 @bot 或回复 bot（默认开启，排除 @all 与 @他人，私聊不受限制）",
+    "type": "bool",
+    "default": true
+  },
+  "llm_tools_send_card": {
+    "description": "自然语言调用视觉类 planet_* LLM 工具时，是否直接发送渲染卡片图（商店同时附带 QQ 引用星空码；发图成功后仅向模型返回精简状态摘要，渲染关闭或发图失败时平滑退回纯文本）",
+    "type": "bool",
+    "default": true
+  },
   "command_prefixes": {
     "description": "命令前缀列表（大小写不敏感，带严格单词边界防误触发）",
     "type": "list",

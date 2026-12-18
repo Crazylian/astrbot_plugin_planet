@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import random
 import re
+from collections import OrderedDict
+from collections.abc import Sequence
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
 
@@ -18,7 +20,13 @@ from ..models.types import (
     SourceResult,
     TradeItem,
 )
-from ..safety import is_official_planet_url, moderate_text, validate_share_code
+from ..safety import (
+    contains_sensitive_credential_in_views,
+    is_official_planet_url,
+    moderate_text,
+    validate_share_code,
+)
+from ..scope import parse_umo
 from ..sources.adapters.xbgd import BJ_TZ, compute_veg_countdown
 from ..sources.base import NewsQueryOptions
 from ..sources.manager import DataSourceManager
@@ -38,6 +46,42 @@ _STAR_CODE_RE = re.compile(r"^[A-Za-z0-9]{4,20}$")
 _SHARE_CODE_URL_RE = re.compile(r"(?:shareCode|m_code)=([A-Za-z0-9-]+)", re.I)
 _TEAM_TIME_RE = re.compile(r"(?:(\d{2,4})[/-])?(\d{1,2})[/-](\d{1,2})\s+(\d{1,2}):(\d{2})")
 _KV_PRICE_RE = re.compile(r"^(.+?)\s*[:：]\s*(-?\d+(?:\.\d+)?)\s*$")
+MAX_SNAPSHOT_SCOPES = 256
+
+
+def build_snapshot_scope_key(
+    *,
+    platform_id: str = "",
+    platform_name: str = "",
+    is_group: bool = False,
+    group_id: str = "",
+    user_id: str = "",
+    umo: str = "",
+    namespace: str = "",
+) -> str:
+    """Build a deterministic per-session snapshot isolation key (group-scoped or private-user-scoped)."""
+    pid = (platform_id or "").strip()
+    raw_umo = (umo or "").strip()
+    if not pid and raw_umo:
+        parsed = parse_umo(raw_umo)
+        if parsed is not None:
+            pid = parsed.platform_id
+    if not pid:
+        pid = (platform_name or "").strip() or "default"
+
+    gid = (group_id or "").strip()
+    uid = (user_id or "").strip()
+    if is_group and gid:
+        core = f"{pid}:group:{gid}"
+    elif not is_group and uid:
+        core = f"{pid}:private:{uid}"
+    elif raw_umo:
+        core = f"umo:{raw_umo}"
+    else:
+        core = "__default__"
+
+    ns = (namespace or "").strip()
+    return f"{ns}:{core}" if ns else core
 
 
 def extract_ticket_prices(ticket: dict[str, Any]) -> list[tuple[str, float]]:
@@ -154,6 +198,8 @@ class CommunityService:
         source_manager: DataSourceManager,
         site_api: SiteApiClient,
         catalog: CatalogService,
+        *,
+        max_snapshot_scopes: int = MAX_SNAPSHOT_SCOPES,
     ) -> None:
         self.config = config
         self.loader = loader
@@ -162,8 +208,37 @@ class CommunityService:
         self.site_api = site_api
         self.catalog = catalog
         self.cooldowns = CooldownTracker()
-        self._last_team_list: list[dict[str, Any]] = []
-        self._last_activities: list[dict[str, Any]] = []
+        self._max_snapshot_scopes = max(1, int(max_snapshot_scopes))
+        self._team_snapshots: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
+        self._activity_snapshots: OrderedDict[str, list[dict[str, Any]]] = OrderedDict()
+
+    @staticmethod
+    def _normalize_snapshot_scope(scope_key: str | None) -> str:
+        s = (scope_key or "").strip()
+        return s if s else "__default__"
+
+    def _set_snapshot(
+        self,
+        store: OrderedDict[str, list[dict[str, Any]]],
+        scope_key: str | None,
+        items: list[dict[str, Any]],
+    ) -> None:
+        key = self._normalize_snapshot_scope(scope_key)
+        store[key] = list(items)
+        store.move_to_end(key)
+        while len(store) > self._max_snapshot_scopes:
+            store.popitem(last=False)
+
+    def _get_snapshot(
+        self,
+        store: OrderedDict[str, list[dict[str, Any]]],
+        scope_key: str | None,
+    ) -> list[dict[str, Any]] | None:
+        key = self._normalize_snapshot_scope(scope_key)
+        snap = store.get(key)
+        if snap is not None:
+            store.move_to_end(key)
+        return snap
 
     # ---------- Veg Prices ----------
 
@@ -579,20 +654,33 @@ class CommunityService:
 
     # ---------- Team-up ----------
 
-    async def list_teams(self) -> list[dict[str, Any]]:
+    async def list_teams(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+    ) -> list[dict[str, Any]]:
         items = await self.site_api.get_team_posts()
-        self._last_team_list = items
+        if record_snapshot:
+            self._set_snapshot(self._team_snapshots, scope_key, items)
         return items
 
-    async def join_team(self, index_no: int, bind: BindAccount) -> str:
-        if not self._last_team_list:
-            try:
-                self._last_team_list = await self.site_api.get_team_posts()
-            except Exception:
-                pass
-        if index_no < 1 or index_no > len(self._last_team_list):
+    async def join_team(
+        self,
+        index_no: int,
+        bind: BindAccount,
+        *,
+        scope_key: str = "__default__",
+    ) -> str:
+        snap = self._get_snapshot(self._team_snapshots, scope_key)
+        if not snap:
+            return (
+                "当前会话暂无可用的组队编号快照（可能尚未查询或已过期），"
+                "请先重新发送「p组队」获取最新编号后再加入。"
+            )
+        if index_no < 1 or index_no > len(snap):
             return f"未找到编号 #{index_no}，请先发送「p组队」查看列表。"
-        post = self._last_team_list[index_no - 1]
+        post = snap[index_no - 1]
         try:
             await self.site_api.join_team(post["id"], bind)
             return f"已加入 #{index_no}「{post.get('title', '')}」。"
@@ -760,24 +848,43 @@ class CommunityService:
 
     # ---------- Activities & Workshop ----------
 
-    async def list_activities(self) -> list[dict[str, Any]]:
+    async def list_activities(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+    ) -> list[dict[str, Any]]:
         acts = [a for a in await self.site_api.get_activities() if not is_activity_ended(a)]
-        self._last_activities = acts
+        if record_snapshot:
+            self._set_snapshot(self._activity_snapshots, scope_key, acts)
         return acts
 
-    async def search_activities(self, query: str) -> list[dict[str, Any]]:
-        acts = await self.list_activities()
+    async def search_activities(
+        self,
+        query: str,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = False,
+    ) -> list[dict[str, Any]]:
+        acts = await self.list_activities(scope_key=scope_key, record_snapshot=record_snapshot)
         return fuzzy_filter(acts, query, lambda a: str(a.get("title") or ""), alias_map=self.loader.get_alias_map())
 
-    async def get_activity_by_no(self, no: int) -> dict[str, Any] | None:
-        if not self._last_activities:
+    async def get_activity_by_no(
+        self,
+        no: int,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+    ) -> dict[str, Any] | None:
+        snap = self._get_snapshot(self._activity_snapshots, scope_key)
+        if not snap:
             try:
-                await self.list_activities()
+                snap = await self.list_activities(scope_key=scope_key, record_snapshot=record_snapshot)
             except Exception:
                 return None
-        if no < 1 or no > len(self._last_activities):
+        if no < 1 or no > len(snap):
             return None
-        return self._last_activities[no - 1]
+        return snap[no - 1]
 
     async def list_planet_shares(self, keyword: str = "") -> list[dict[str, Any]]:
         items = await self.site_api.get_planet_shares()
@@ -797,10 +904,24 @@ class CommunityService:
 
     # ---------- AI QA ----------
 
-    async def ask_ai_qa(self, question: str) -> str:
+    @staticmethod
+    def qa_credential_block_message() -> str:
+        return (
+            "检测到问题中包含疑似 Cookie 或认证凭据，出于安全考虑已拦截且未发送至外部问答接口；"
+            "请勿在问答或群聊中提交个人 Cookie/令牌，如已误发请尽快撤回并重置。"
+        )
+
+    async def ask_ai_qa(
+        self,
+        question: str,
+        *,
+        extra_texts: Sequence[str] = (),
+    ) -> str:
         q = (question or "").strip()
         if not q:
             return "用法：p智能问答 <你的问题>"
+        if contains_sensitive_credential_in_views(q, *extra_texts):
+            return self.qa_credential_block_message()
         try:
             ans = await self.site_api.ai_qa(q)
             if ans and ans.strip():

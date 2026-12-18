@@ -12,6 +12,11 @@ from ..data.loader import PlanetDataLoader
 from ..help_registry import build_help_modules, find_help_module
 from ..models.types import BindAccount, CommandContext, HandlerResult, PluginMessage
 from ..prefix import strip_command_prefix, strip_leading_hash_prefixes
+from ..safety import (
+    build_credential_check_views,
+    contains_mys_cookie_signature,
+    contains_sensitive_credential_in_views,
+)
 from ..scope import (
     normalize_group_push_umo,
     validate_group_event_umo,
@@ -30,6 +35,7 @@ from ..services.community import (
     ACTIVITY_DISCLAIMER,
     PETITMAKER_URL,
     CommunityService,
+    build_snapshot_scope_key,
     format_bj_short,
     format_short_time,
 )
@@ -61,11 +67,6 @@ _MYS_CREDENTIAL_UPDATE_RE = re.compile(
     re.I,
 )
 
-_MYS_COOKIE_SIGNATURE_RE = re.compile(
-    r"(?i)(?:cookie_token(?:_v2)?|ltoken(?:_v2)?|stoken(?:_v2)?|"
-    r"account_id(?:_v2)?|account_mid(?:_v2)?|ltuid(?:_v2)?|ltmid(?:_v2)?|"
-    r"stuid|stmid|mi18nLang)\s*[=＝:]",
-)
 _MYS_CREDENTIAL_FIRST_TOKEN_RE = re.compile(r"^(?:ck|cookie)(?:$|[\s:：;；=＝])", re.I)
 
 
@@ -85,7 +86,7 @@ def _is_mys_credential_command(cmd: str) -> bool:
         return True
     if _MYS_CREDENTIAL_UPDATE_RE.fullmatch(cmd) is not None:
         return True
-    if cmd.startswith(("绑定", "更新")) and _MYS_COOKIE_SIGNATURE_RE.search(cmd):
+    if cmd.startswith(("绑定", "更新")) and contains_mys_cookie_signature(cmd):
         return True
     return False
 
@@ -94,7 +95,7 @@ def _looks_like_mys_credential_arg(text: str) -> bool:
     s = str(text or "").strip()
     if not s:
         return False
-    return bool(_MYS_COOKIE_SIGNATURE_RE.search(s) or _MYS_CREDENTIAL_FIRST_TOKEN_RE.match(s))
+    return bool(contains_mys_cookie_signature(s) or _MYS_CREDENTIAL_FIRST_TOKEN_RE.match(s))
 
 
 def _fmt_stat_count(n: int | None) -> str:
@@ -453,7 +454,11 @@ class PlanetRouter:
                 bind, err = self._require_local_bind(ctx, require_star_code=False)
                 if err or bind is None:
                     return err
-                msg = await self.community.join_team(int(m.group(1)), bind)
+                msg = await self.community.join_team(
+                    int(m.group(1)),
+                    bind,
+                    scope_key=self._snapshot_scope_key(ctx),
+                )
                 return HandlerResult.plain(msg)
 
             m = re.fullmatch(r"组队\s*发布\s+(\S+)\s+(\S+)\s+(\d+)\s+(.+)", cmd)
@@ -473,7 +478,10 @@ class PlanetRouter:
                 return HandlerResult.plain(msg)
 
         if re.fullmatch(r"组队", cmd):
-            return await self._handle_team_list()
+            return await self._handle_team_list(
+                scope_key=self._snapshot_scope_key(ctx),
+                record_snapshot=True,
+            )
 
         m = re.fullmatch(r"邀请码\s+(\S+)", cmd)
         if m:
@@ -523,26 +531,50 @@ class PlanetRouter:
 
         m = re.fullmatch(r"社区活动\s+(\d+)", cmd)
         if m:
-            return await self._handle_activity_detail(int(m.group(1)))
+            return await self._handle_activity_detail(
+                int(m.group(1)),
+                scope_key=self._snapshot_scope_key(ctx),
+            )
 
         m = re.fullmatch(r"社区活动\s+(.+)", cmd)
         if m:
-            return await self._handle_activity_search(m.group(1).strip())
+            return await self._handle_activity_search(
+                m.group(1).strip(),
+                scope_key=self._snapshot_scope_key(ctx),
+                record_snapshot=False,
+            )
 
         if re.fullmatch(r"社区活动", cmd):
-            return await self._handle_activity_list()
+            return await self._handle_activity_list(
+                scope_key=self._snapshot_scope_key(ctx),
+                record_snapshot=True,
+            )
 
         m = re.fullmatch(r"谷地工坊(?:\s+(.+))?", cmd)
         if m:
             return await self._handle_workshop((m.group(1) or "").strip())
 
-        m = re.fullmatch(r"智能问答(?:\s+(.+))?", cmd)
+        m = re.fullmatch(r"智能问答(?:\s+([\s\S]+))?", cmd)
         if m:
             question = (m.group(1) or "").strip()
             if not question:
                 return HandlerResult.plain(self._ai_qa_usage_hint())
-            text = await self.community.ask_ai_qa(question)
+            qa_views = build_credential_check_views(
+                question,
+                ctx.raw_message,
+                ctx.original_message,
+                segment_groups=(ctx.text_segments, ctx.raw_text_segments),
+            )
+            text = await self.community.ask_ai_qa(question, extra_texts=qa_views)
             return HandlerResult.plain(text)
+
+        if cmd.startswith("智能问答") and contains_sensitive_credential_in_views(
+            cmd,
+            ctx.raw_message,
+            ctx.original_message,
+            segment_groups=(ctx.text_segments, ctx.raw_text_segments),
+        ):
+            return HandlerResult.plain(self.community.qa_credential_block_message())
 
         # 5. Public Redeem Codes & Public Miyoushe BBS News (no Cookie required, always enabled)
         if re.fullmatch(r"(?:兑换码|code)", cmd, re.I):
@@ -597,6 +629,20 @@ class PlanetRouter:
         return None
 
     # ---------- Individual handlers ----------
+
+    @staticmethod
+    def _snapshot_scope_key(ctx: CommandContext | None, *, namespace: str = "cmd") -> str:
+        if ctx is None:
+            return "__default__"
+        return build_snapshot_scope_key(
+            platform_id=ctx.platform_id,
+            platform_name=ctx.platform_name,
+            is_group=ctx.is_group,
+            group_id=ctx.group_id,
+            user_id=ctx.user_id,
+            umo=ctx.umo,
+            namespace=namespace,
+        )
 
     def _resolve_push_umo(self, ctx: CommandContext) -> str:
         if ctx.push_umo:
@@ -968,9 +1014,8 @@ class PlanetRouter:
             else f"共 {len(rows)} 项"
         )
         foot = f"翻页：p{kind}列表 <页码>（第 {cur_page}/{total_pages} 页）" if total_pages > 1 else f"共 {len(rows)} 项"
-        preview = "、".join(r["name"] for r in sub[:40])
-        more = f" …等本页 {len(sub)} 项" if len(sub) > 40 else ""
-        fb = f"【{title}】{subtitle}\n{preview}{more}\n{foot}"
+        items_text = "、".join(r["name"] for r in sub)
+        fb = f"【{title}】{subtitle}\n{items_text}\n{foot}"
         return HandlerResult.render(
             "datalist.html",
             {
@@ -1416,7 +1461,12 @@ class PlanetRouter:
         image_mode = bool(pm)
         page_no = int(pm.group(1) or 1) if pm else 1
         kw = "" if image_mode else arg
+        return await self.build_veg_price_result(kw, image_mode=image_mode, page_no=page_no)
 
+    async def build_veg_price_result(
+        self, crop: str = "", *, image_mode: bool = False, page_no: int = 1
+    ) -> HandlerResult:
+        kw = (crop or "").strip()
         view = await self.community.get_veg_prices_view(kw)
         crops = view["crops"]
         presets = view["presets"]
@@ -1448,7 +1498,18 @@ class PlanetRouter:
             total_pages = max(1, math.ceil(len(rows) / page_size))
             cur = max(1, min(page_no, total_pages))
             sub = rows[(cur - 1) * page_size : cur * page_size]
-            fb = "\n".join([f"【{title}】{subtitle}", *(f"· {r['name']}（{r['meta']}）" for r in sub[:20])])
+            foot = (
+                f"第 {cur}/{total_pages} 页 · 发送 p菜价 图片 <页码> 翻页"
+                if not kw
+                else f"第 {cur}/{total_pages} 页 · 共 {len(rows)} 条菜价记录"
+            )
+            fb_lines = [
+                f"【{title}】{subtitle}",
+                *(f"· {r['name']}（{r['meta']}）" if r.get("meta") else f"· {r['name']}" for r in sub),
+            ]
+            if total_pages > 1:
+                fb_lines.append(foot)
+            fb = "\n".join(fb_lines)
             return HandlerResult.render(
                 "datalist.html",
                 {
@@ -1458,7 +1519,7 @@ class PlanetRouter:
                     "cols": 3,
                     "banner": {"kind": "brand"},
                     "groups": [{"items": sub}],
-                    "foot": f"第 {cur}/{total_pages} 页 · 发送 p菜价 图片 <页码> 翻页",
+                    "foot": foot,
                 },
                 fb,
             )
@@ -1549,15 +1610,17 @@ class PlanetRouter:
         subtitle = f"第 {cur}/{total_pages} 页 · 共 {len(rows)} 条" if total_pages > 1 else f"共 {len(rows)} 条"
         trade_lines = [
             f"· {r['name']}（{r['meta']}）" if r.get("meta") else f"· {r['name']}"
-            for r in sub[:25]
+            for r in sub
         ]
-        fb = "\n".join(
-            [
-                f"【{title}】{subtitle}",
-                "使用星空码访问星球即可",
-                *trade_lines,
-            ]
-        )
+        foot = f"翻页：p{kind} <页码>{f' {keyword}' if keyword else ''}"
+        fb_parts = [
+            f"【{title}】{subtitle}",
+            "使用星空码访问星球即可",
+            *trade_lines,
+        ]
+        if total_pages > 1:
+            fb_parts.append(f"{foot}（第 {cur}/{total_pages} 页）")
+        fb = "\n".join(fb_parts)
         return HandlerResult.render(
             "datalist.html",
             {
@@ -1567,14 +1630,23 @@ class PlanetRouter:
                 "cols": 3,
                 "banner": {"kind": "brand"},
                 "groups": [{"items": sub}],
-                "foot": f"翻页：p{kind} <页码>{f' {keyword}' if keyword else ''}",
+                "foot": foot,
             },
             fb,
         )
 
-    async def _handle_team_list(self) -> HandlerResult:
+    async def _handle_team_list(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+        from_llm: bool = False,
+    ) -> HandlerResult:
         try:
-            items = await self.community.list_teams()
+            items = await self.community.list_teams(
+                scope_key=scope_key,
+                record_snapshot=record_snapshot,
+            )
         except Exception as exc:
             return HandlerResult.plain(f"当前联机组队上游接口暂不可用：{redact_secrets(str(exc))}")
         if not items:
@@ -1606,8 +1678,12 @@ class PlanetRouter:
             )
         foot = "使用星空码访问星球即可"
         if self.config.enable_account_binding:
-            fb.append("发送「p组队 加入 <编号>」即可加入。")
-            foot = "p组队 加入 <编号> 加入"
+            if from_llm or not record_snapshot:
+                fb.append("如需加入队伍，请先发送「p组队」获取当前群的可操作编号。")
+                foot = "如需加入队伍，请先发送 p组队 获取当前群的可操作编号"
+            else:
+                fb.append("发送「p组队 加入 <编号>」即可加入。")
+                foot = "p组队 加入 <编号> 加入"
         return HandlerResult.render(
             "datalist.html",
             {
@@ -1676,9 +1752,18 @@ class PlanetRouter:
             fb,
         )
 
-    async def _handle_activity_list(self) -> HandlerResult:
+    async def _handle_activity_list(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+        from_llm: bool = False,
+    ) -> HandlerResult:
         try:
-            acts = await self.community.list_activities()
+            acts = await self.community.list_activities(
+                scope_key=scope_key,
+                record_snapshot=record_snapshot,
+            )
         except Exception as exc:
             return HandlerResult.plain(f"读取社区活动失败：{redact_secrets(str(exc))}")
         if not acts:
@@ -1694,11 +1779,21 @@ class PlanetRouter:
             }
             for idx, a in enumerate(acts, 1)
         ]
+        detail_prompt = (
+            "\n继续直接询问对应活动编号（如「查看活动 1 详情」）即可查看详情"
+            if from_llm
+            else "\n发送「p社区活动 <编号>」查看详情"
+        )
+        foot = (
+            "直接询问对应活动编号查看详情"
+            if from_llm
+            else "p社区活动 <编号> 查看详情"
+        )
         fb = "\n".join(
             [
                 "【社区活动】",
                 *(f"#{idx} {a.get('title', '')}｜{a.get('startTime', '')}~{a.get('endTime', '')}" for idx, a in enumerate(acts, 1)),
-                "\n发送「p社区活动 <编号>」查看详情",
+                detail_prompt,
                 ACTIVITY_DISCLAIMER,
             ]
         )
@@ -1712,14 +1807,24 @@ class PlanetRouter:
                 "cols": 3,
                 "groups": [{"items": rows}],
                 "warnText": ACTIVITY_DISCLAIMER,
-                "foot": "p社区活动 <编号> 查看详情",
+                "foot": foot,
             },
             fb,
         )
 
-    async def _handle_activity_search(self, query: str) -> HandlerResult:
+    async def _handle_activity_search(
+        self,
+        query: str,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = False,
+    ) -> HandlerResult:
         try:
-            hits = await self.community.search_activities(query)
+            hits = await self.community.search_activities(
+                query,
+                scope_key=scope_key,
+                record_snapshot=record_snapshot,
+            )
         except Exception as exc:
             return HandlerResult.plain(f"读取社区活动失败：{redact_secrets(str(exc))}")
         if not hits:
@@ -1745,9 +1850,24 @@ class PlanetRouter:
             fb,
         )
 
-    async def _handle_activity_detail(self, no: int) -> HandlerResult:
-        a = await self.community.get_activity_by_no(no)
+    async def _handle_activity_detail(
+        self,
+        no: int,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+        from_llm: bool = False,
+    ) -> HandlerResult:
+        a = await self.community.get_activity_by_no(
+            no,
+            scope_key=scope_key,
+            record_snapshot=record_snapshot,
+        )
         if not a:
+            if from_llm:
+                return HandlerResult.plain(
+                    f"未找到活动 #{no}，请先询问社区活动列表获取当前有效活动编号。"
+                )
             return HandlerResult.plain(f"未找到活动 #{no}，请先发送「p社区活动」查看列表。")
         text = "\n".join(
             [
@@ -1919,6 +2039,104 @@ class PlanetRouter:
             },
             fb,
         )
+
+    # ---------- Public read-only query builders (reused by LLM tools) ----------
+
+    def build_codex_detail_result(self, query: str, *, cmd_alias: str = "图鉴") -> HandlerResult:
+        return self._handle_codex_detail((query or "").strip(), cmd_alias=cmd_alias)
+
+    def build_codex_list_result(self, kind: str, page_no: int = 1) -> HandlerResult:
+        if kind == "星屿":
+            return self._handle_island_list()
+        return self._handle_codex_list(kind, page_no)
+
+    def build_recipe_result(self, query: str) -> HandlerResult:
+        return self._handle_recipe((query or "").strip())
+
+    def build_flower_detail_result(self, query: str) -> HandlerResult:
+        return self._handle_flower_detail((query or "").strip())
+
+    def build_neighbor_result(self, query: str) -> HandlerResult:
+        return self._handle_neighbor((query or "").strip())
+
+    def build_island_list_result(self) -> HandlerResult:
+        return self._handle_island_list()
+
+    def build_island_detail_result(self, query: str) -> HandlerResult:
+        return self._handle_island_detail((query or "").strip())
+
+    def build_island_specialty_result(self, query: str) -> HandlerResult:
+        return self._handle_island_specialty((query or "").strip())
+
+    async def build_shop_result(
+        self, *, keyword: str = "", page_no: int = 1, dedup: bool = True
+    ) -> HandlerResult:
+        return await self._handle_shop(keyword=(keyword or "").strip(), page_no=page_no, dedup=dedup)
+
+    async def build_trade_list_result(
+        self, kind: Literal["寄售", "求购"], *, keyword: str = "", page_no: int = 1
+    ) -> HandlerResult:
+        return await self._handle_trade_list(kind, keyword=(keyword or "").strip(), page_no=page_no)
+
+    async def build_team_list_result(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = False,
+        from_llm: bool = True,
+    ) -> HandlerResult:
+        return await self._handle_team_list(
+            scope_key=scope_key,
+            record_snapshot=record_snapshot,
+            from_llm=from_llm,
+        )
+
+    async def build_ranking_result(self, species: str | None = None) -> HandlerResult:
+        return await self._handle_ranking((species or "").strip() or None)
+
+    async def build_activity_list_result(
+        self,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+        from_llm: bool = True,
+    ) -> HandlerResult:
+        return await self._handle_activity_list(
+            scope_key=scope_key,
+            record_snapshot=record_snapshot,
+            from_llm=from_llm,
+        )
+
+    async def build_activity_search_result(
+        self,
+        query: str,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = False,
+    ) -> HandlerResult:
+        return await self._handle_activity_search(
+            (query or "").strip(),
+            scope_key=scope_key,
+            record_snapshot=record_snapshot,
+        )
+
+    async def build_activity_detail_result(
+        self,
+        no: int,
+        *,
+        scope_key: str = "__default__",
+        record_snapshot: bool = True,
+        from_llm: bool = True,
+    ) -> HandlerResult:
+        return await self._handle_activity_detail(
+            no,
+            scope_key=scope_key,
+            record_snapshot=record_snapshot,
+            from_llm=from_llm,
+        )
+
+    async def build_workshop_result(self, keyword: str = "") -> HandlerResult:
+        return await self._handle_workshop((keyword or "").strip())
 
     # ---------- Gated Miyoushe Personal Account Router ----------
 

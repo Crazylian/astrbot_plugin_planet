@@ -82,6 +82,8 @@ def _parse_render_backend(raw: Any, default: str = "auto") -> str:
 class PluginConfig:
     enabled_groups: list[str] = field(default_factory=list)
     allow_private: bool = True
+    llm_tools_require_at_in_group: bool = True
+    llm_tools_send_card: bool = True
     command_prefixes: list[str] = field(default_factory=lambda: list(DEFAULT_PREFIXES))
     query_others: bool = True
 
@@ -141,6 +143,8 @@ class PluginConfig:
         return cls(
             enabled_groups=_parse_str_list(cfg.get("enabled_groups"), ()),
             allow_private=_as_bool(cfg.get("allow_private"), True),
+            llm_tools_require_at_in_group=_as_bool(cfg.get("llm_tools_require_at_in_group"), True),
+            llm_tools_send_card=_as_bool(cfg.get("llm_tools_send_card"), True),
             command_prefixes=prefixes,
             query_others=_as_bool(cfg.get("query_others"), True),
             render_enabled=_as_bool(cfg.get("render_enabled"), True),

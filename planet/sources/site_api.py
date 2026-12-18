@@ -8,6 +8,7 @@ from urllib.parse import quote
 
 from ..http_client import AsyncHttpClient
 from ..models.types import BindAccount
+from ..safety import contains_sensitive_credential
 
 DEFAULT_XBGD_BASE = "https://xbgd.sanha2333.cn/api"
 
@@ -307,6 +308,8 @@ class SiteApiClient:
         }
 
     async def ai_qa(self, question: str) -> str:
+        if contains_sensitive_credential(question):
+            raise ValueError("Blocked sensitive credential from external QA request")
         data = await self._post("/ai-qa/chat", {"question": question, "message": question}, timeout_ms=60000)
         if isinstance(data, dict):
             return str(data.get("answer") or data.get("reply") or data.get("content") or data.get("text") or "")
