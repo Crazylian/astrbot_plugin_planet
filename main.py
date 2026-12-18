@@ -33,7 +33,12 @@ from .planet.scope import (
     parse_umo,
 )
 from .planet.services.account import AccountService
-from .planet.services.catalog import CatalogService, calc_birthday_countdown, grade_name
+from .planet.services.catalog import (
+    CatalogService,
+    calc_birthday_countdown,
+    format_recipe_ingredients,
+    grade_name,
+)
 from .planet.services.community import CommunityService, format_short_time
 from .planet.services.mys_account import MysAccountService
 from .planet.services.reminder import ReminderService
@@ -753,20 +758,25 @@ class PlanetStar(Star):
         res = self.catalog.find_recipe_or_by_ingredient(query)
         if res["mode"] == "detail" and res["recipe"]:
             r = res["recipe"]
-            ings = "、".join("/".join(i.get("names") or []) for i in (r.get("ingredients") or []))
+            ings = format_recipe_ingredients(r)
             buff = r.get("buff") or {}
-            buff_txt = f"{buff.get('name', '')}{buff.get('tier', '')}" if buff else "-"
+            buff_txt = f"{buff.get('name', '')}{buff.get('tier', '')}" if isinstance(buff, dict) and buff.get("name") else "-"
+            stamina_str = "-" if r.get("stamina") is None else str(r["stamina"])
             return (
-                f"【菜谱 · {r['name']}】分类：{r.get('category', '-')}｜厨具：{r.get('cooker', '-')}｜"
-                f"体力：{r.get('stamina', '-')}｜品质：{grade_name(r.get('quality'), 'SAB')}｜效果：{buff_txt}\n"
-                f"所需食材：{ings or '-'}\n介绍：{r.get('description') or '-'}"
+                f"【菜谱 · {r['name']}】分类：{r.get('category') or '-'}｜厨具：{r.get('cooker') or '-'}｜"
+                f"体力：{stamina_str}｜品质：{grade_name(r.get('quality'), 'SAB')}｜效果：{buff_txt}\n"
+                f"所需食材：{ings}\n介绍：{r.get('description') or '-'}"
             )
         matches = res["matches"]
         if not matches:
             return f"未找到与「{query}」匹配的菜谱或食材。"
         lines = [f"【含「{query}」的菜谱（共 {len(matches)} 道）】"]
         for r in matches[:15]:
-            lines.append(f"- {r['name']}（{r.get('category', '-')} / {r.get('cooker', '-')} / 体力{r.get('stamina', '-')}）")
+            stamina_str = "-" if r.get("stamina") is None else str(r["stamina"])
+            ing_str = format_recipe_ingredients(r)
+            lines.append(
+                f"- {r['name']}（{r.get('category') or '-'} / {r.get('cooker') or '-'} / 体力{stamina_str}）｜配方：{ing_str}"
+            )
         return "\n".join(lines)
 
     @filter.llm_tool(name="planet_search_flower")

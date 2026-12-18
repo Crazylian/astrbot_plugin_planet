@@ -22,6 +22,7 @@ from ..services.catalog import (
     WARN_BETA_TEXT,
     CatalogService,
     calc_birthday_countdown,
+    format_recipe_ingredients,
     grade_color,
     grade_name,
 )
@@ -870,15 +871,27 @@ class PlanetRouter:
                 {"label": "产地", "value": item.get("area") or "-"},
             ]
         elif kind == "recipe":
-            subtitle = f"{item.get('category', '')} · {item.get('cooker', '')}".strip(" ·")
+            subtitle = " · ".join(p for p in (item.get("category"), item.get("cooker")) if p)
+            stamina_val = "-" if item.get("stamina") is None else str(item["stamina"])
             rows = [
                 {"label": "分类", "value": item.get("category") or "-"},
                 {"label": "烹饪", "value": item.get("cooker") or "-"},
-                {"label": "体力", "value": str(item.get("stamina", "-"))},
+                {"label": "体力", "value": stamina_val},
+                {"label": "品质", "value": grade_name(item.get("quality"), "SAB"), "grade": item.get("quality") or ""},
             ]
+            if item.get("type") and item.get("type") != item.get("category"):
+                rows.append({"label": "类型", "value": str(item["type"])})
             buff = item.get("buff")
             if isinstance(buff, dict) and buff.get("name"):
                 rows.append({"label": "效果", "value": f"{buff.get('name')}{buff.get('tier', '')}"})
+            neighbor = item.get("neighbor")
+            neighbor_name = (
+                neighbor.get("name")
+                if isinstance(neighbor, dict)
+                else (str(neighbor).strip() if neighbor else "")
+            )
+            if neighbor_name:
+                rows.append({"label": "专属友邻", "value": str(neighbor_name)})
         elif kind == "crop":
             subtitle = f"{found.get('crop_kind', '')} · {item.get('variant', '')}".strip(" ·")
             rows = [
@@ -983,16 +996,27 @@ class PlanetRouter:
             )
         if res["mode"] == "detail" and res["recipe"]:
             r = res["recipe"]
+            stamina_val = "-" if r.get("stamina") is None else str(r["stamina"])
             rows = [
                 {"label": "分类", "value": r.get("category") or "-"},
                 {"label": "烹饪", "value": r.get("cooker") or "-"},
-                {"label": "体力", "value": str(r.get("stamina", "-"))},
+                {"label": "体力", "value": stamina_val},
                 {"label": "品质", "value": grade_name(r.get("quality"), "SAB"), "grade": r.get("quality") or ""},
             ]
+            if r.get("type") and r.get("type") != r.get("category"):
+                rows.append({"label": "类型", "value": str(r["type"])})
             if isinstance(r.get("buff"), dict) and r["buff"].get("name"):
                 rows.append({"label": "效果", "value": f"{r['buff']['name']}{r['buff'].get('tier', '')}"})
             if r.get("cuisine"):
                 rows.append({"label": "风味", "value": str(r["cuisine"])})
+            neighbor = r.get("neighbor")
+            neighbor_name = (
+                neighbor.get("name")
+                if isinstance(neighbor, dict)
+                else (str(neighbor).strip() if neighbor else "")
+            )
+            if neighbor_name:
+                rows.append({"label": "专属友邻", "value": str(neighbor_name)})
             ings = [
                 {
                     "name": "/".join(i.get("names") or []),
@@ -1010,13 +1034,13 @@ class PlanetRouter:
             if r.get("description"):
                 fb.extend(["", str(r["description"])])
             if ings:
-                fb.append("食材：" + "、".join(x["name"] for x in ings))
+                fb.append("食材：" + format_recipe_ingredients(r))
             return HandlerResult.render(
                 "detail.html",
                 {
                     "enTitle": "RECIPE",
                     "title": r["name"],
-                    "subtitle": f"{r.get('category', '')} · {r.get('cooker', '')}".strip(" ·"),
+                    "subtitle": " · ".join(p for p in (r.get("category"), r.get("cooker")) if p),
                     "sourceLabel": "本机菜谱图鉴",
                     "titleColor": grade_color(r.get("quality"), "SAB"),
                     "img_name": r["name"],
@@ -1031,19 +1055,33 @@ class PlanetRouter:
         matches = res["matches"]
         if not matches:
             return HandlerResult.plain(f"菜谱未找到「{query}」（按菜名或食材均无匹配）。")
+        displayed = matches[:60]
         rows = [
             {
                 "name": r["name"],
-                "meta": f"{r.get('category', '')} · 体力{r.get('stamina', '-')}",
+                "meta": " · ".join(
+                    p
+                    for p in (
+                        str(r.get("category") or "").strip(),
+                        str(r.get("cooker") or "").strip(),
+                        f"体力{'-' if r.get('stamina') is None else r['stamina']}",
+                    )
+                    if p
+                ),
+                "lines": [f"配方：{format_recipe_ingredients(r)}"],
                 "img_name": r["name"],
                 "color": grade_color(r.get("quality"), "SAB"),
             }
-            for r in matches[:60]
+            for r in displayed
         ]
+        cols = 2 if len(rows) <= 6 else 3
         fb = "\n".join(
             [
                 f"【含「{query}」的菜谱（共 {len(matches)} 道）】",
-                *(f"· {r['name']}（{r.get('category', '-')} · {r.get('cooker', '-')} · 体力{r.get('stamina', '-')}）" for r in matches[:25]),
+                *(
+                    f"· {r['name']}（{r.get('category') or '-'} · {r.get('cooker') or '-'} · 体力{'-' if r.get('stamina') is None else r['stamina']}）｜配方：{format_recipe_ingredients(r)}"
+                    for r in matches[:25]
+                ),
             ]
         )
         return HandlerResult.render(
@@ -1052,7 +1090,7 @@ class PlanetRouter:
                 "enTitle": "RECIPE SEARCH",
                 "title": f"含「{query}」的菜谱（含通用分类）",
                 "subtitle": f"共 {len(matches)} 道",
-                "cols": 4,
+                "cols": cols,
                 "banner": {"kind": "warn", "text": WARN_BETA_TEXT},
                 "groups": [{"items": rows}],
                 "foot": "发送 p菜谱 <菜名> 查看单道菜谱详情",

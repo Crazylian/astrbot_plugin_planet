@@ -47,16 +47,19 @@ _INGREDIENT_TAXONOMY_EDGES: dict[str, tuple[str, ...]] = {
     "白菜": ("蔬菜类", "绿色蔬菜"),
     "青菜": ("蔬菜类", "绿色蔬菜"),
     "生菜": ("蔬菜类", "绿色蔬菜"),
+    "黄瓜": ("蔬菜类", "绿色蔬菜"),
     "大蒜": ("蔬菜类",),
     "南瓜": ("蔬菜类", "黄色蔬菜"),
     "玉米": ("蔬菜类", "黄色蔬菜", "谷物类"),
     "土豆": ("蔬菜类", "黄色蔬菜"),
     "小麦": ("谷物类",),
     "水稻": ("谷物类",),
+    "稻米": ("谷物类",),
     "大米": ("谷物类",),
     "红色水果": ("水果类",),
     "黄色水果": ("水果类",),
     "绿色水果": ("水果类",),
+    "蓝色水果": ("水果类",),
     "苹果": ("水果类", "红色水果"),
     "草莓": ("水果类", "红色水果"),
     "火龙果": ("水果类", "红色水果"),
@@ -64,9 +67,13 @@ _INGREDIENT_TAXONOMY_EDGES: dict[str, tuple[str, ...]] = {
     "香蕉": ("水果类", "黄色水果"),
     "菠萝": ("水果类", "黄色水果"),
     "牛油果": ("水果类", "绿色水果"),
+    "甜瓜": ("水果类",),
+    "百香果": ("水果类",),
+    "仙人掌果": ("水果类",),
     "李子": ("水果类",),
-    "蓝莓": ("水果类",),
+    "蓝莓": ("水果类", "蓝色水果"),
     "淡水鱼": ("鱼类",),
+    "河鱼": ("鱼类", "淡水鱼"),
     "海鱼": ("鱼类",),
     "草鱼": ("鱼类", "淡水鱼"),
     "红鲑": ("鱼类", "淡水鱼"),
@@ -116,6 +123,44 @@ def grade_name(quality: Any, mode: str = "SABC") -> str:
     if s == "C":
         return "白色"
     return s or "-"
+
+
+_INGREDIENT_QUALITY_PREFIX: dict[str, str] = {
+    "S": "金",
+    "金色": "金",
+    "金": "金",
+    "A": "紫",
+    "紫色": "紫",
+    "紫": "紫",
+    "幻彩": "幻彩",
+}
+_INGREDIENT_NORMAL_QUALITIES: frozenset[str] = frozenset({"", "B", "C", "蓝色", "蓝", "白色", "白"})
+
+
+def format_recipe_ingredients(recipe: dict[str, Any], *, empty: str = "-") -> str:
+    """Format recipe ingredient slots into a compact formula string.
+
+    - Options within one slot are joined with `/` (e.g. `水果类/鲜花`).
+    - Distinct slots are joined with ` + ` (e.g. `草鱼 + 蔬菜类 + 鲜花`).
+    - Above-normal qualities (`S` 金 / `A` 紫) and non-empty `note` are annotated compactly;
+      normal `B` quality is omitted for readability.
+    """
+    parts: list[str] = []
+    for ing in recipe.get("ingredients") or []:
+        if not isinstance(ing, dict):
+            continue
+        names = [str(n).strip() for n in (ing.get("names") or []) if str(n).strip()]
+        slot = "/".join(names)
+        qual = str(ing.get("quality") or "").strip()
+        if qual and qual not in _INGREDIENT_NORMAL_QUALITIES:
+            q_label = _INGREDIENT_QUALITY_PREFIX.get(qual, qual)
+            slot = f"{q_label}·{slot}" if slot else q_label
+        note = str(ing.get("note") or "").strip()
+        if note:
+            slot = f"{slot}({note})" if slot else note
+        if slot:
+            parts.append(slot)
+    return " + ".join(parts) if parts else empty
 
 
 def calc_birthday_countdown(birthday: str, today: date | None = None) -> tuple[int | None, str]:
@@ -320,23 +365,24 @@ class CatalogService:
             return {"mode": "empty", "total": len(all_recipes), "recipe": None, "matches": []}
 
         canonical = self.resolve_alias(q)
-        # Exact recipe name match enters detail view directly (avoids "番茄" hitting "番茄龙虾汤" as detail).
-        by_name = next(
-            (
-                r
-                for r in all_recipes
-                if r.get("name") in (q, canonical)
-                or q in (r.get("aliases") or [])
-                or canonical in (r.get("aliases") or [])
-            ),
-            None,
-        )
-        if by_name:
-            return {"mode": "detail", "recipe": by_name, "matches": [by_name], "total": len(all_recipes)}
+        # Single exact recipe match enters detail view; duplicate-name exact matches enter search
+        # mode (exact matches first) so all same-name recipes and their formulas are shown together.
+        exact_hits = [
+            r
+            for r in all_recipes
+            if r.get("name") in (q, canonical)
+            or q in (r.get("aliases") or [])
+            or canonical in (r.get("aliases") or [])
+        ]
+        if len(exact_hits) == 1:
+            return {"mode": "detail", "recipe": exact_hits[0], "matches": exact_hits, "total": len(all_recipes)}
 
         scope = self.ingredient_scope(q)
-        hits: list[dict[str, Any]] = []
+        exact_ids = {id(r) for r in exact_hits}
+        extra_hits: list[dict[str, Any]] = []
         for r in all_recipes:
+            if id(r) in exact_ids:
+                continue
             ings = r.get("ingredients") or []
             matched_ing = any(
                 any(n in scope for n in (ing.get("names") or []))
@@ -344,8 +390,9 @@ class CatalogService:
                 if isinstance(ing, dict)
             )
             if matched_ing or q in str(r.get("name") or "") or canonical in str(r.get("name") or ""):
-                hits.append(r)
+                extra_hits.append(r)
 
+        hits = [*exact_hits, *extra_hits]
         if not hits:
             fuzzy_hits = fuzzy_filter(all_recipes, q, lambda r: str(r.get("name") or ""), alias_map=self._alias_map, limit=12)
             hits = fuzzy_hits
@@ -733,12 +780,13 @@ class CatalogService:
                     + ("\n杂交路线：\n" + "\n".join(recipes) if recipes else "")
                 )
             if kind == "recipe":
-                ings = "、".join("/".join(i.get("names") or []) for i in (item.get("ingredients") or []))
+                ings = format_recipe_ingredients(item)
                 buff = item.get("buff") or {}
-                buff_str = f"{buff.get('name', '')}{buff.get('tier', '')}" if buff else "-"
+                buff_str = f"{buff.get('name', '')}{buff.get('tier', '')}" if isinstance(buff, dict) and buff.get("name") else "-"
+                stamina_str = "-" if item.get("stamina") is None else str(item["stamina"])
                 return (
-                    f"【菜谱 · {item['name']}】分类：{item.get('category', '-')}｜厨具：{item.get('cooker', '-')}｜"
-                    f"体力：{item.get('stamina', '-')}｜效果：{buff_str}\n食材：{ings or '-'}"
+                    f"【菜谱 · {item['name']}】分类：{item.get('category') or '-'}｜厨具：{item.get('cooker') or '-'}｜"
+                    f"体力：{stamina_str}｜效果：{buff_str}\n食材：{ings}"
                 )
             if kind == "crop":
                 return f"【作物 · {item['name']}】所属作物：{found.get('crop_kind', '-')}｜品种：{item.get('variant', '-')}｜品质：{grade_name(item.get('quality'))}"
