@@ -85,13 +85,16 @@ class SiteApiClient:
 
     # ---------- Reads ----------
 
-    async def get_shop_items(self) -> list[dict[str, Any]]:
+    async def get_shop_items(self, search: str = "") -> list[dict[str, Any]]:
         items: list[dict[str, Any]] = []
         seen_cursors: set[str] = set()
         cursor = ""
-        for _ in range(30):
+        kw = (search or "").strip()
+        sq = f"&search={quote(kw, safe='')}" if kw else ""
+        max_pages = 200 if kw else 50
+        for _ in range(max_pages):
             cursor_qs = f"&cursor={quote(cursor, safe='')}" if cursor else ""
-            qs = f"/shop/shop/items?limit=100{cursor_qs}"
+            qs = f"/shop/shop/items?limit=100{sq}{cursor_qs}"
             data = await self._get(qs)
             page_items = data.get("items") or [] if isinstance(data, dict) else []
             items.extend(page_items)
@@ -133,9 +136,27 @@ class SiteApiClient:
     async def get_habitats(self) -> Any:
         return await self._get("/habitats")
 
-    async def get_consignment(self) -> list[dict[str, Any]]:
-        data = await self._get("/shop/consignment/items?limit=200")
-        rows = data.get("items") or [] if isinstance(data, dict) else []
+    async def _get_all_trade_items(self, path: str, search: str = "") -> list[Any]:
+        rows: list[Any] = []
+        seen_cursors: set[str] = set()
+        cursor = ""
+        kw = (search or "").strip()
+        sq = f"&search={quote(kw, safe='')}" if kw else ""
+        for _ in range(400):
+            cursor_qs = f"&cursor={quote(cursor, safe='')}" if cursor else ""
+            data = await self._get(f"{path}?limit=100{sq}{cursor_qs}")
+            page_rows = data.get("items") or [] if isinstance(data, dict) else []
+            rows.extend(page_rows)
+            next_cursor = str(data.get("nextCursor") or "") if isinstance(data, dict) else ""
+            has_more = bool(data.get("hasMore")) if isinstance(data, dict) else False
+            if not has_more or not next_cursor or next_cursor in seen_cursors:
+                break
+            cursor = next_cursor
+            seen_cursors.add(cursor)
+        return rows
+
+    async def get_consignment(self, search: str = "") -> list[dict[str, Any]]:
+        rows = await self._get_all_trade_items("/shop/consignment/items", search)
         return [
             {
                 "id": r.get("id"),
@@ -150,9 +171,8 @@ class SiteApiClient:
             if isinstance(r, dict)
         ]
 
-    async def get_wanted(self) -> list[dict[str, Any]]:
-        data = await self._get("/shop/wanted/items?limit=200")
-        rows = data.get("items") or [] if isinstance(data, dict) else []
+    async def get_wanted(self, search: str = "") -> list[dict[str, Any]]:
+        rows = await self._get_all_trade_items("/shop/wanted/items", search)
         return [
             {
                 "id": r.get("id"),

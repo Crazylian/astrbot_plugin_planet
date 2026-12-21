@@ -6,6 +6,7 @@ import asyncio
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
+from urllib.parse import quote
 
 from ...http_client import AsyncHttpClient
 from ...models.types import (
@@ -105,6 +106,50 @@ def _veg_round_from_dict(d: dict[str, Any]) -> VegPriceRound:
     )
 
 
+async def _fetch_paged_items(
+    http: AsyncHttpClient,
+    url: str,
+    *,
+    timeout_ms: int,
+    item_keys: tuple[str, ...] = ("items",),
+    search: str = "",
+    max_pages: int = 50,
+) -> tuple[list[dict[str, Any]], bool, str]:
+    """Fetch every cursor page of an xbgd list endpoint (limit=100 per page)."""
+    kw = (search or "").strip()
+    sq = f"&search={quote(kw, safe='')}" if kw else ""
+    rows: list[dict[str, Any]] = []
+    seen_cursors: set[str] = set()
+    cursor = ""
+    ok = True
+    error = ""
+    sep = "&" if "?" in url else "?"
+    for _ in range(max_pages):
+        cursor_qs = f"&cursor={quote(cursor, safe='')}" if cursor else ""
+        res = await http.fetch_json(f"{url}{sep}limit=100{sq}{cursor_qs}", timeout_ms=timeout_ms)
+        if not res.ok:
+            ok = False
+            error = res.error or "接口异常"
+            break
+        box = res.data.get("data") if isinstance(res.data, dict) else None
+        if not isinstance(box, dict):
+            box = res.data if isinstance(res.data, dict) else {}
+        page_rows: list[Any] = []
+        for key in item_keys:
+            maybe = box.get(key)
+            if isinstance(maybe, list) and maybe:
+                page_rows = maybe
+                break
+        rows.extend(r for r in page_rows if isinstance(r, dict))
+        next_cursor = str(box.get("nextCursor") or "")
+        has_more = bool(box.get("hasMore"))
+        if not has_more or not next_cursor or next_cursor in seen_cursors:
+            break
+        cursor = next_cursor
+        seen_cursors.add(cursor)
+    return rows, ok, error
+
+
 class XbgdAdapter(SourceAdapter):
     """Xingguang Station adapter with TTL cache and stale-cache fallback on outage."""
 
@@ -133,7 +178,9 @@ class XbgdAdapter(SourceAdapter):
             "X-Service-Token": ctx.config.token,
         }
 
-    async def get_veg_prices(self, ctx: SourceQueryContext) -> VegPriceRound | None:
+    async def get_veg_prices(
+        self, ctx: SourceQueryContext, search: str = ""
+    ) -> VegPriceRound | None:
         ttl = ctx.config.cache_ttl_sec
         if ttl > 0:
             fresh = self.store.read_cache(self.id, "vegPrices", max_age_sec=ttl)
@@ -142,24 +189,27 @@ class XbgdAdapter(SourceAdapter):
 
         base = self._base(ctx)
         timeout = ctx.config.timeout_ms
-        tickets_res, preset_res = await asyncio.gather(
-            self.http.fetch_json(f"{base}/tickets?type=vegetable_price&limit=50", timeout_ms=timeout),
+        tickets_result, preset_res = await asyncio.gather(
+            _fetch_paged_items(
+                self.http,
+                f"{base}/tickets?type=vegetable_price",
+                timeout_ms=timeout,
+                item_keys=("items", "tickets"),
+                search=search,
+                max_pages=30,
+            ),
             self.http.fetch_json(f"{base}/admin/vegetable-preset/public", timeout_ms=timeout),
         )
-        if not tickets_res.ok and not preset_res.ok:
+        tickets_rows, tickets_ok, tickets_err = tickets_result
+        if not tickets_ok and not preset_res.ok:
             stale = self.store.read_cache(self.id, "vegPrices", max_age_sec=0)
             if stale and isinstance(stale.data, dict):
                 return _veg_round_from_dict(stale.data)
-            raise RuntimeError(tickets_res.error or "星光小站菜价接口不可达")
+            raise RuntimeError(tickets_err or "星光小站菜价接口不可达")
 
-        data_box = tickets_res.data.get("data") if isinstance(tickets_res.data, dict) else {}
-        raw_items = (
-            data_box.get("items") or data_box.get("tickets") or []
-            if isinstance(data_box, dict)
-            else []
-        )
         preset_box = preset_res.data.get("data") if isinstance(preset_res.data, dict) else []
         presets = [str(x) for x in preset_box] if isinstance(preset_box, list) else []
+        raw_items = tickets_rows if tickets_ok else []
 
         if not raw_items:
             stale = self.store.read_cache(self.id, "vegPrices", max_age_sec=0)
@@ -318,7 +368,10 @@ class XbgdAdapter(SourceAdapter):
         return TeamPost(**{**post.__dict__, "id": created_id, "source": "星光小站"})
 
     async def get_trades(
-        self, trade_type: Literal["consignment", "wanted", "all"], ctx: SourceQueryContext
+        self,
+        trade_type: Literal["consignment", "wanted", "all"],
+        ctx: SourceQueryContext,
+        search: str = "",
     ) -> list[TradeItem] | None:
         base = self._base(ctx)
         timeout = ctx.config.timeout_ms
@@ -329,19 +382,28 @@ class XbgdAdapter(SourceAdapter):
             endpoints.append(("wanted", f"{base}/shop/wanted/items"))
 
         results = await asyncio.gather(
-            *(self.http.fetch_json(url, timeout_ms=timeout) for _, url in endpoints)
+            *(
+                _fetch_paged_items(
+                    self.http,
+                    url,
+                    timeout_ms=timeout,
+                    search=search,
+                    max_pages=400,
+                )
+                for _, url in endpoints
+            )
         )
-        if all(not r.ok for r in results):
+        if results and all(not ok for _, ok, _ in results):
             stale = self.store.read_cache(self.id, f"trade_{trade_type}", max_age_sec=0)
             if stale and isinstance(stale.data, list):
                 return [TradeItem(**x) for x in stale.data if isinstance(x, dict)]
-            raise RuntimeError(results[0].error or "星光小站寄售/求购接口异常")
+            first_error = next((err for _, _, err in results if err), "")
+            raise RuntimeError(first_error or "星光小站寄售/求购接口异常")
 
         items: list[TradeItem] = []
-        for (kind, _), res in zip(endpoints, results, strict=False):
-            if not res.ok or not isinstance(res.data, dict):
+        for (kind, _), (rows, ok, _) in zip(endpoints, results, strict=False):
+            if not ok:
                 continue
-            rows = (res.data.get("data") or {}).get("items") or []
             for r in rows:
                 if not isinstance(r, dict):
                     continue
@@ -367,14 +429,23 @@ class XbgdAdapter(SourceAdapter):
         self.store.write_cache(self.id, f"trade_{trade_type}", [i.__dict__ for i in items])
         return items
 
-    async def get_shop_reports(self, ctx: SourceQueryContext) -> list[ShopReport] | None:
-        res = await self.http.fetch_json(f"{self._base(ctx)}/shop/shop/items", timeout_ms=ctx.config.timeout_ms)
-        if not res.ok:
+    async def get_shop_reports(
+        self, ctx: SourceQueryContext, search: str = ""
+    ) -> list[ShopReport] | None:
+        base = self._base(ctx)
+        timeout = ctx.config.timeout_ms
+        rows, ok, error = await _fetch_paged_items(
+            self.http,
+            f"{base}/shop/shop/items",
+            timeout_ms=timeout,
+            search=search,
+            max_pages=200 if (search or "").strip() else 50,
+        )
+        if not ok:
             stale = self.store.read_cache(self.id, "shop", max_age_sec=0)
             if stale and isinstance(stale.data, list):
                 return [ShopReport(**x) for x in stale.data if isinstance(x, dict)]
-            raise RuntimeError(res.error or "星光小站商店接口异常")
-        rows = (res.data.get("data") or {}).get("items") or [] if isinstance(res.data, dict) else []
+            raise RuntimeError(error or "星光小站商店接口异常")
         if not rows:
             return None
         mapped = [
