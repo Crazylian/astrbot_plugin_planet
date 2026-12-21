@@ -2,14 +2,35 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any
 
-from ..models.types import BindAccount, MysBindData
+from ..models.types import BindAccount, MysBindData, utc_now_iso
 from ..storage import JsonStore
 
 BIND_STORE_FILE = "bind.json"
 MYS_CREDENTIAL_FILE = "mys_credentials.json"
+
+
+def _account_from_raw(raw: dict[str, Any]) -> BindAccount:
+    """Read a stored binding without aliasing an empty game name to nickname."""
+    return BindAccount(
+        game_name=str(raw.get("gameName") or raw.get("game_name") or "").strip(),
+        uid=str(raw.get("uid") or "").strip(),
+        star_code=str(raw.get("starCode") or raw.get("star_code") or "").strip().upper(),
+        nickname=str(raw.get("nickname") or ""),
+        region=str(raw.get("region") or ""),
+        region_name=str(raw.get("regionName") or raw.get("region_name") or ""),
+        level=int(raw.get("level") or 0),
+        bound_at=str(raw.get("boundAt") or raw.get("bound_at") or utc_now_iso()),
+        updated_at=str(raw.get("updatedAt") or raw.get("updated_at") or utc_now_iso()),
+    )
+
+
+def _account_label(game_name: str, uid: str) -> str:
+    name = str(game_name or "").strip()
+    return f"{name} · UID {uid}" if name else f"UID {uid}"
 
 
 class AccountService:
@@ -39,7 +60,7 @@ class AccountService:
                 "active": key,
                 "bindings": {
                     key: {
-                        "gameName": entry.get("gameName") or entry.get("nickname") or "",
+                        "gameName": entry.get("gameName") or "",
                         "uid": uid,
                         "starCode": star_code.upper(),
                         "nickname": entry.get("nickname") or "",
@@ -72,7 +93,7 @@ class AccountService:
         raw = bindings.get(active_uid)
         if not isinstance(raw, dict):
             return None
-        return BindAccount.from_dict(raw)
+        return _account_from_raw(raw)
 
     def list_bindings(self, user_id: str) -> tuple[str, list[BindAccount]]:
         entry = self.get_entry(user_id)
@@ -81,7 +102,7 @@ class AccountService:
         active_uid = str(entry.get("active") or "")
         bindings = entry.get("bindings") or {}
         accounts = [
-            BindAccount.from_dict(v)
+            _account_from_raw(v)
             for v in bindings.values()
             if isinstance(v, dict)
         ]
@@ -108,12 +129,17 @@ class AccountService:
         bindings = entry.setdefault("bindings", {})
         prev = bindings.get(uid_str)
         existed = isinstance(prev, dict)
+        prev_game_name = (
+            str(prev.get("gameName") or prev.get("game_name") or "").strip()
+            if existed
+            else ""
+        )
         now = datetime.now(timezone.utc).isoformat()
         account = BindAccount(
-            game_name=str(game_name).strip(),
+            game_name=str(game_name or "").strip() or prev_game_name,
             uid=uid_str,
             star_code=str(star_code or (prev.get("starCode") if existed else "")).strip().upper(),
-            nickname=nickname or (str(prev.get("nickname") or "") if existed else ""),
+            nickname=str(nickname or "").strip() or (str(prev.get("nickname") or "") if existed else ""),
             region=region or (str(prev.get("region") or "") if existed else ""),
             region_name=region_name or (str(prev.get("regionName") or "") if existed else ""),
             level=level if level else (int(prev.get("level") or 0) if existed else 0),
@@ -127,6 +153,15 @@ class AccountService:
         self._save_bind_raw(data)
         return account, len(bindings), existed
 
+    @staticmethod
+    def with_publish_identity(account: BindAccount, *, current_name: str = "") -> BindAccount:
+        """Resolve publisher name: gameName -> saved nickname -> current card/QQ nick -> UID."""
+        saved_nickname = str(account.nickname or "").strip()
+        current = str(current_name or "").strip()
+        nickname = saved_nickname or current
+        game_name = str(account.game_name or "").strip() or nickname or f"UID {account.uid}"
+        return replace(account, game_name=game_name, nickname=nickname)
+
     def switch_active(self, user_id: str, uid: str) -> tuple[bool, str, BindAccount | None]:
         key = str(user_id)
         uid_str = str(uid).strip()
@@ -135,13 +170,13 @@ class AccountService:
         bindings = (entry or {}).get("bindings") or {}
         if uid_str not in bindings:
             if not bindings:
-                return False, "你还没有绑定任何账号，请先发送：p绑定 <游戏名> <UID> <星空码>", None
+                return False, "你还没有绑定任何账号，请先发送：p绑定 [游戏名] <UID> <星空码>", None
             return False, f"你未绑定 UID {uid_str}。已绑定：{'、'.join(bindings.keys())}", None
         entry["active"] = uid_str
         data[key] = entry
         self._save_bind_raw(data)
-        acc = BindAccount.from_dict(bindings[uid_str])
-        return True, f"已切换到「{acc.game_name}」(UID {acc.uid})，星空码 {acc.star_code or '未填'}。", acc
+        acc = _account_from_raw(bindings[uid_str])
+        return True, f"已切换到「{_account_label(acc.game_name, acc.uid)}」，星空码 {acc.star_code or '未填'}。", acc
 
     def unbind(self, user_id: str, uid: str | None = None) -> tuple[bool, str]:
         key = str(user_id)
@@ -153,7 +188,7 @@ class AccountService:
         target = str(uid).strip() if uid else str(entry.get("active") or "")
         if target not in bindings:
             return False, f"未找到 UID {target} 的绑定，已绑定：{'、'.join(bindings.keys())}"
-        removed = BindAccount.from_dict(bindings.pop(target))
+        removed = _account_from_raw(bindings.pop(target))
         remain = list(bindings.keys())
         if remain:
             if entry.get("active") == target:
@@ -163,7 +198,7 @@ class AccountService:
             data.pop(key, None)
         self._save_bind_raw(data)
         tail = f"当前账号：{remain[0]}" if remain else "已无绑定账号。"
-        return True, f"已解绑「{removed.game_name}」(UID {target})。{tail}"
+        return True, f"已解绑「{_account_label(removed.game_name, removed.uid)}」。{tail}"
 
     # ---------- Secure Miyoushe cookie storage (isolated 0600 file) ----------
 

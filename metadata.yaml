@@ -1,7 +1,11 @@
 name: astrbot_plugin_planet
 display_name: 星布谷地助手 (Planet)
-desc: 《星布谷地》原生 AstrBot v4 插件：图鉴/菜谱/花卉杂交/友邻/星屿/开荒攻略、星光小站社区动态与定时提醒、米游社公开资讯、Holyfox 兑换码与 LLM 工具支持
+# 来源：基于上游原项目 Petitopia/Planet-Plugin（https://github.com/Petitopia/Planet-Plugin ，GNU AGPL-3.0）
+# 与 AstrBot 移植基础 boitar/astrbot_plugin_planet（https://github.com/boitar/astrbot_plugin_planet ，v0.1.4）修改；
+# 遵循 GNU AGPL-3.0，版权归原作者/原权利人所有，详见 README.md 与 resources/ATTRIBUTION.md。
+desc: 《星布谷地》原生 AstrBot v4 插件（基于 Petitopia/Planet-Plugin 与 boitar/astrbot_plugin_planet 移植修改，AGPL-3.0）：图鉴/菜谱/花卉杂交/友邻/星屿/开荒攻略、星光小站社区动态与定时提醒、米游社公开资讯、Holyfox 兑换码与 LLM 工具支持
 version: v0.1.4
-author: miyuu
-repo: https://github.com/boitar/astrbot_plugin_planet
+author: miyuu / boitar / Petitopia
+repo: https://github.com/Crazylian/astrbot_plugin_planet
+license: AGPL-3.0
 astrbot_version: ">=4.5.7"
