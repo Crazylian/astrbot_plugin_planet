@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import random
 import re
@@ -390,12 +391,19 @@ class CommunityService:
     async def get_shop_groups(
         self, *, keyword: str = "", dedup: bool = True
     ) -> tuple[list[dict[str, Any]], str]:
-        items = await self.site_api.get_shop_items()
         kw = (keyword or "").strip()
-        if kw:
+        items = await self.site_api.get_shop_items(search=kw)
+        if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            items = hits or fuzzy_filter(items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map())
+            if hits:
+                items = hits
+            else:
+                filtered = fuzzy_filter(
+                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+                )
+                if filtered:
+                    items = filtered
         if not items:
             return [], (f"格连商店暂无「{kw}」相关商品。" if kw else "格连商店暂无已发布商品。")
 
@@ -548,13 +556,26 @@ class CommunityService:
         self, kind: Literal["寄售", "求购"], *, keyword: str = ""
     ) -> tuple[list[dict[str, Any]], str]:
         trade_type: Literal["consignment", "wanted"] = "consignment" if kind == "寄售" else "wanted"
+        kw = (keyword or "").strip()
         items: list[dict[str, Any]] = []
         site_failed = False
         try:
-            items = await (self.site_api.get_consignment() if kind == "寄售" else self.site_api.get_wanted())
+            items = await (
+                self.site_api.get_consignment(search=kw)
+                if kind == "寄售"
+                else self.site_api.get_wanted(search=kw)
+            )
         except Exception:
             site_failed = True
-            res = await self.source_manager.query_first("trade", lambda a, ctx: a.get_trades(trade_type, ctx))
+            async def _load_trades(adapter: Any, ctx: Any) -> Any:
+                try:
+                    if "search" in inspect.signature(adapter.get_trades).parameters:
+                        return await adapter.get_trades(trade_type, ctx, search=kw)
+                except (TypeError, ValueError):
+                    pass
+                return await adapter.get_trades(trade_type, ctx)
+
+            res = await self.source_manager.query_first("trade", _load_trades)
             if res.ok and res.data:
                 items = [
                     {
@@ -566,11 +587,19 @@ class CommunityService:
                     }
                     for x in res.data
                 ]
-        kw = (keyword or "").strip()
         if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            items = hits or fuzzy_filter(items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map())
+            if hits:
+                items = hits
+            else:
+                filtered = fuzzy_filter(
+                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+                )
+                if filtered:
+                    items = filtered
+                elif site_failed:
+                    items = []
         if not items:
             if site_failed:
                 return [], f"当前{kind}上游接口暂不可用，请稍后再试。"
