@@ -116,13 +116,13 @@ def build_help_modules(
                 items=[
                     HelpItem(
                         title="绑定游戏信息",
-                        desc="绑定游戏名 + UID + 星空码；同一 QQ 可绑定多个本地账号",
-                        commands=["绑定 <游戏名> <UID> <星空码>"],
+                        desc="绑定 UID + 星空码，游戏名选填；同一 QQ 可绑定多个本地账号",
+                        commands=["绑定 [游戏名] <UID> <星空码>"],
                     ),
                     HelpItem(
                         title="更新游戏信息",
-                        desc="更新指定 UID 的游戏名与星空码",
-                        commands=["更新 <游戏名> <UID> <星空码>"],
+                        desc="更新指定 UID 的星空码；省略游戏名时保留原名",
+                        commands=["更新 [游戏名] <UID> <星空码>"],
                     ),
                     HelpItem(
                         title="切换当前账号",

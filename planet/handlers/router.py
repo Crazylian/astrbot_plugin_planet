@@ -68,6 +68,12 @@ _MYS_CREDENTIAL_UPDATE_RE = re.compile(
 )
 
 _MYS_CREDENTIAL_FIRST_TOKEN_RE = re.compile(r"^(?:ck|cookie)(?:$|[\s:：;；=＝])", re.I)
+_ACCOUNT_ARGS_PATTERN = r"\s+(?:(\S.*?)\s+)?(\d{6,12})\s+([A-Za-z0-9]{4,16})"
+
+
+def _account_label(account: BindAccount) -> str:
+    game_name = (account.game_name or "").strip()
+    return f"{game_name} · UID {account.uid}" if game_name else f"UID {account.uid}"
 
 
 def _extract_mys_bind_payload(cmd: str) -> str | None:
@@ -174,13 +180,13 @@ class PlanetRouter:
         acc = self.accounts.get_active(ctx.user_id)
         if not acc or not acc.uid or (require_star_code and not acc.star_code):
             msg = (
-                "发布/提交类功能需先绑定账号（游戏名 + UID + 星空码），请发送：\n"
-                "p绑定 <游戏名> <UID> <星空码>\n例：p绑定 云果 100000001 XBGD1234"
+                "发布/提交类功能需先绑定账号（UID + 星空码），请发送：\n"
+                "p绑定 [游戏名] <UID> <星空码>\n例：p绑定 100000001 XBGD1234"
                 if require_star_code
-                else "加入组队需先绑定星布谷地 UID，请发送：p绑定 <游戏名> <UID> <星空码>"
+                else "加入组队需先绑定星布谷地 UID，请发送：p绑定 [游戏名] <UID> <星空码>（例：p绑定 100000001 XBGD1234）"
             )
             return None, HandlerResult.plain(msg)
-        return acc, None
+        return self.accounts.with_publish_identity(acc, current_name=ctx.user_name), None
 
     def _resolve_target_user(self, ctx: CommandContext) -> tuple[bool, str, bool, str]:
         at_other = next((uid for uid in ctx.at_user_ids if uid and uid != ctx.user_id), "")
@@ -301,13 +307,17 @@ class PlanetRouter:
 
         # 2. Local Account Binding (strictly gated by config.enable_account_binding)
         if self.config.enable_account_binding:
-            m = re.fullmatch(r"绑定\s+(.+?)\s+(\d{6,12})\s+([A-Za-z0-9]{4,16})", cmd)
+            m = re.fullmatch(rf"绑定{_ACCOUNT_ARGS_PATTERN}", cmd)
             if m:
-                return self._handle_bind(ctx, m.group(1).strip(), m.group(2), m.group(3), is_update=False)
+                return self._handle_bind(
+                    ctx, (m.group(1) or "").strip(), m.group(2), m.group(3), is_update=False
+                )
 
-            m = re.fullmatch(r"更新\s+(.+?)\s+(\d{6,12})\s+([A-Za-z0-9]{4,16})", cmd)
+            m = re.fullmatch(rf"更新{_ACCOUNT_ARGS_PATTERN}", cmd)
             if m:
-                return self._handle_bind(ctx, m.group(1).strip(), m.group(2), m.group(3), is_update=True)
+                return self._handle_bind(
+                    ctx, (m.group(1) or "").strip(), m.group(2), m.group(3), is_update=True
+                )
 
             m = re.fullmatch(r"切换\s+(\d{6,12})", cmd)
             if m:
@@ -487,7 +497,12 @@ class PlanetRouter:
         if m:
             if not self.config.enable_account_binding:
                 return None
-            bind = self.accounts.get_active(ctx.user_id)
+            active = self.accounts.get_active(ctx.user_id)
+            bind = (
+                self.accounts.with_publish_identity(active, current_name=ctx.user_name)
+                if active
+                else None
+            )
             msg = await self.community.share_invite(
                 m.group(1), bind=bind, user_id=ctx.user_id, group_id=ctx.group_id
             )
@@ -740,10 +755,11 @@ class PlanetRouter:
             nickname=ctx.user_name,
         )
         action_label = "更新" if (is_update and existed) else "绑定"
+        display_name = acc.game_name or "未填写"
         fallback = "\n".join(
             [
                 f"【{action_label}成功】",
-                f"游戏名：{acc.game_name}",
+                f"游戏名：{display_name}",
                 f"UID：{acc.uid}",
                 f"星空码：{acc.star_code}",
                 f"当前账号：{acc.uid}（共 {total} 个绑定）",
@@ -754,7 +770,7 @@ class PlanetRouter:
             {
                 "enTitle": "PLANET ACCOUNT",
                 "title": f"账号{action_label}成功",
-                "subtitle": f"{acc.game_name} · UID {acc.uid}",
+                "subtitle": _account_label(acc),
                 "sourceLabel": "本地数据存储",
                 "sections": [
                     {
@@ -762,7 +778,7 @@ class PlanetRouter:
                         "badge": "已绑定",
                         "badgeType": "mint",
                         "rows": [
-                            {"label": "游戏名", "value": acc.game_name},
+                            {"label": "游戏名", "value": display_name},
                             {"label": "游戏 UID", "value": acc.uid},
                             {"label": "星空码", "value": acc.star_code},
                             {"label": "当前账号", "value": f"{acc.uid}（共 {total} 个）"},
@@ -783,24 +799,24 @@ class PlanetRouter:
             return HandlerResult.plain(
                 f"对方（{target_qq}）尚未绑定星布谷地账号。"
                 if is_other
-                else "你尚未在 Planet 本地绑定账号。发送「p绑定 <游戏名> <UID> <星空码>」即可绑定。"
+                else "你尚未在 Planet 本地绑定账号。发送「p绑定 [游戏名] <UID> <星空码>」即可绑定。"
             )
         active = next((a for a in accounts if a.uid == active_uid), accounts[0])
         rows = [
             {
-                "label": f"{'★ ' if a.uid == active_uid else ''}{a.game_name}",
-                "value": f"UID {a.uid} · 星空码 {a.star_code or '未填'}",
+                "label": f"{'★ ' if a.uid == active_uid else ''}{_account_label(a)}",
+                "value": f"星空码 {a.star_code or '未填'}",
             }
             for a in accounts
         ]
         hint = "可用 p切换 <UID> 切换本地当前账号。" if len(accounts) > 1 and not is_other else ""
         fallback_lines = [
             f"【{'他人' if is_other else '我的'}绑定信息】",
-            f"当前账号：{active.game_name} ({active.uid})",
+            f"当前账号：{_account_label(active)}",
             f"星空码：{active.star_code or '未绑定'}",
             f"共 {len(accounts)} 个绑定：",
             *(
-                f"  {'★' if a.uid == active_uid else '·'} {a.game_name} / {a.uid} / {a.star_code or '-'}"
+                f"  {'★' if a.uid == active_uid else '·'} {_account_label(a)} / {a.star_code or '-'}"
                 for a in accounts
             ),
         ]
@@ -811,7 +827,7 @@ class PlanetRouter:
             {
                 "enTitle": "PROFILE",
                 "title": "星友账号信息" if is_other else "我的账号信息",
-                "subtitle": f"{active.game_name} · UID {active.uid}",
+                "subtitle": _account_label(active),
                 "sourceLabel": "本地数据存储",
                 "sections": [{"title": f"已绑定账号（{len(accounts)}）", "badge": "★ 当前", "badgeType": "mint", "rows": rows}],
                 "notice": hint or None,
