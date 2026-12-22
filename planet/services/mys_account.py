@@ -53,9 +53,12 @@ class ResolvedHygContext:
 def classify_redeem_error(err: Exception) -> tuple[str, str, str]:
     """Return (kind, label, detail) for cdkey exchange errors."""
     code = err.code if isinstance(err, MysError) else None
-    raw_msg = redact_secrets(
-        str(err.result.get("message") if isinstance(err, MysError) else str(err))
-    ).strip()
+    if isinstance(err, MysError):
+        raw_result = err.result if isinstance(err.result, dict) else {}
+        raw_message = raw_result.get("message")
+        raw_msg = redact_secrets(str(raw_message or "")).strip()
+    else:
+        raw_msg = redact_secrets(str(err or "")).strip()
 
     if code in (-2017, -2018):
         return "already", "已使用", raw_msg or "兑换码已被使用或已兑换过同类型礼包"

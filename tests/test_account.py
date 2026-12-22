@@ -124,6 +124,35 @@ def test_empty_game_name_label_and_publish_identity_priority(store: JsonStore) -
     assert "没有绑定任何账号" in message
 
 
+def test_bind_account_from_dict_never_aliases_empty_game_name_to_nickname() -> None:
+    empty = BindAccount.from_dict(
+        {
+            "gameName": "",
+            "uid": " 1000001 ",
+            "nickname": "旧群名片",
+            "starCode": "ab12cd34",
+            "level": "3",
+        }
+    )
+    assert empty.game_name == ""
+    assert empty.nickname == "旧群名片"
+    assert empty.uid == "1000001"
+    assert empty.star_code == "AB12CD34"
+    assert empty.level == 3
+
+    snake = BindAccount.from_dict({"game_name": " 云果 ", "uid": "1000002"})
+    assert snake.game_name == "云果"
+    assert snake.uid == "1000002"
+
+    nickname_only = BindAccount.from_dict({"nickname": "只有昵称", "uid": "1000003"})
+    assert nickname_only.game_name == ""
+    assert nickname_only.nickname == "只有昵称"
+
+    roundtrip_raw = BindAccount(game_name="", uid="1000004", star_code="AB12", nickname="n").to_dict()
+    assert roundtrip_raw["gameName"] == ""
+    assert BindAccount.from_dict(roundtrip_raw).game_name == ""
+
+
 def test_legacy_bind_json_migration_does_not_alias_empty_game_name_to_nickname(store: JsonStore) -> None:
     store.write_json(
         "bind.json",
@@ -166,9 +195,9 @@ def test_legacy_bind_json_migration_does_not_alias_empty_game_name_to_nickname(s
     assert svc.get_active("111111").game_name == ""
 
     star_only = svc._load_bind_raw()["222222"]
-    assert star_only["active"] == "star_star9999"
-    assert star_only["bindings"]["star_star9999"]["uid"] == ""
-    assert star_only["bindings"]["star_star9999"]["starCode"] == "STAR9999"
+    assert star_only["active"] == "star_STAR9999"
+    assert star_only["bindings"]["star_STAR9999"]["uid"] == ""
+    assert star_only["bindings"]["star_STAR9999"]["starCode"] == "STAR9999"
     assert svc.get_active("222222").uid == ""
 
     # Saving a migrated user writes the normalized schema.

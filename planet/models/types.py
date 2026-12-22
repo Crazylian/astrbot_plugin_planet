@@ -97,7 +97,7 @@ class BindAccount:
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> BindAccount:
         return cls(
-            game_name=str(raw.get("gameName") or raw.get("game_name") or raw.get("nickname") or ""),
+            game_name=str(raw.get("gameName") or raw.get("game_name") or "").strip(),
             uid=str(raw.get("uid") or "").strip(),
             star_code=str(raw.get("starCode") or raw.get("star_code") or "").strip().upper(),
             nickname=str(raw.get("nickname") or ""),

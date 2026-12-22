@@ -8,6 +8,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from typing import Any
+from urllib.parse import parse_qsl, urlsplit
 
 import pytest
 
@@ -164,6 +165,7 @@ def test_build_request_urls_headers_and_bodies() -> None:
     assert auth_req is not None
     assert auth_req.method == "POST"
     assert auth_req.url == "https://api-takumi.mihoyo.com/binding/api/genAuthKey"
+    assert auth_req.headers["Host"] == "api-takumi.mihoyo.com"
     assert auth_req.headers["DS"]
     assert json.loads(auth_req.body or "{}") == {
         "auth_appid": "webview_gacha",
@@ -1280,6 +1282,31 @@ def test_redeem_error_classification_and_account_redeem_flows(store: JsonStore) 
         assert "❌ EXPIRE01" in batch["text"]
         assert "跳过非本服兑换码：OS1" in batch["text"]
         assert api.exchange_calls == ["XBGD1204", "EXPIRE01"]
+        td = batch["template_data"]
+        assert td["enTitle"] == "BATCH REDEEM"
+        assert td["title"] == "星布谷地 · 一键兑换结果"
+        assert td["sourceLabel"] == "米游社 apicdkey"
+        assert td["subtitle"] == (
+            "云果 · UID 100193020 (国服) · 成功 1/3 · 已使用 1 · 失败 1 · 跳过非本服 1"
+        )
+        assert td["notice"] == ""
+        assert [section["title"] for section in td["sections"]] == ["兑换明细", "已跳过（非当前区服）"]
+        detail_section, skipped_section = td["sections"]
+        assert detail_section["badge"] == "成功 1 个"
+        assert detail_section["badgeType"] == "mint"
+        assert [row["label"] for row in detail_section["rows"]] == [
+            "⏭️ USED01",
+            "✅ XBGD1204",
+            "❌ EXPIRE01",
+        ]
+        assert [row["value"] for row in detail_section["rows"]] == [
+            "已兑换(缓存)（碎钱*50）· 此前已兑换，已自动跳过",
+            "兑换成功（奇物海哨*10）· 兑换成功",
+            "已过期（树胶*5）· 兑换码已过期",
+        ]
+        assert skipped_section["badge"] == "1 个"
+        assert skipped_section["badgeType"] == "blue"
+        assert skipped_section["rows"] == [{"label": "OS1", "value": "国际服 · 未知奖励"}]
 
         # Second run skips cached used codes (including XBGD1204 from earlier success).
         api.exchange_calls.clear()
@@ -1287,6 +1314,17 @@ def test_redeem_error_classification_and_account_redeem_flows(store: JsonStore) 
         assert batch2["ok"] is True
         assert api.exchange_calls == ["EXPIRE01"]
         assert "成功 0 · 已使用 2 · 失败 1 · 跳过非本服 1" in batch2["text"]
+        td2 = batch2["template_data"]
+        assert td2["subtitle"] == (
+            "云果 · UID 100193020 (国服) · 成功 0/3 · 已使用 2 · 失败 1 · 跳过非本服 1"
+        )
+        assert td2["sections"][0]["badge"] == "无新增兑换"
+        assert td2["sections"][0]["badgeType"] == "gold"
+        assert [row["label"] for row in td2["sections"][0]["rows"]] == [
+            "⏭️ XBGD1204",
+            "⏭️ USED01",
+            "❌ EXPIRE01",
+        ]
 
         # Single-code "already used" errors also update the used-code cache.
         api.exchange_outcomes["ALREADY01"] = MysError(-2017, "1", {"message": "兑换码已被使用"})
@@ -1322,6 +1360,18 @@ def test_redeem_error_classification_and_account_redeem_flows(store: JsonStore) 
         assert auth_batch["auth_aborted"] is True
         assert "登录失效" in auth_batch["text"]
         assert auth_api.exchange_calls == ["XBGD1204", "AUTHFAIL"]
+        auth_td = auth_batch["template_data"]
+        assert auth_td["notice"] == "提示：检测到 Cookie 失效，已提前中止剩余兑换。"
+        assert auth_td["subtitle"] == (
+            "云果 · UID 100193020 (国服) · 成功 1/2 · 已使用 0 · 失败 1"
+        )
+        assert len(auth_td["sections"]) == 1
+        assert auth_td["sections"][0]["title"] == "兑换明细"
+        assert auth_td["sections"][0]["badge"] == "成功 1 个"
+        assert [row["label"] for row in auth_td["sections"][0]["rows"]] == [
+            "✅ XBGD1204",
+            "❌ AUTHFAIL",
+        ]
 
         # No active codes / no compatible codes produce explicit friendly errors.
         empty_codes = SimpleNamespace(
@@ -1337,6 +1387,7 @@ def test_redeem_error_classification_and_account_redeem_flows(store: JsonStore) 
         )
         no_codes = await empty_svc.redeem_all_codes("100006")
         assert no_codes["ok"] is False and "暂无生效中的官方兑换码" in no_codes["text"]
+        assert "template_data" not in no_codes
 
         mismatched = await svc.redeem_single_code("100009", "XBGD1204")
         assert "未检测到米游社 Cookie" in mismatched
@@ -1381,7 +1432,30 @@ class FakeMysRouterService:
 
     async def redeem_all_codes(self, user_id: str) -> dict[str, Any]:
         self._record("redeem_all_codes", user_id)
-        return {"ok": True, "text": "一键兑换文本"}
+        return {
+            "ok": True,
+            "text": "一键兑换文本",
+            "template_data": {
+                "enTitle": "BATCH REDEEM",
+                "title": "星布谷地 · 一键兑换结果",
+                "subtitle": "云果 · UID 100193020 (国服) · 成功 1/1 · 已使用 0 · 失败 0",
+                "sourceLabel": "米游社 apicdkey",
+                "sections": [
+                    {
+                        "title": "兑换明细",
+                        "badge": "成功 1 个",
+                        "badgeType": "mint",
+                        "rows": [
+                            {
+                                "label": "✅ XBGD1204",
+                                "value": "兑换成功（奇物海哨*10）· 兑换成功",
+                            }
+                        ],
+                    }
+                ],
+                "notice": "",
+            },
+        }
 
     async def redeem_single_code(self, user_id: str, cdkey: str) -> str:
         self._record("redeem_single_code", user_id, cdkey)
@@ -1480,7 +1554,12 @@ def test_enabled_mys_commands_dispatch_to_service_and_render(
     assert fake_mys.calls[-1][1] == ("100001", "XBGD1204")
 
     all_codes = route("p一键兑换")
-    assert all_codes is not None and all_codes.messages[0].text == "一键兑换文本"
+    assert all_codes is not None
+    all_codes_message = all_codes.messages[0]
+    assert all_codes_message.template == "card.html"
+    assert all_codes_message.text == "一键兑换文本"
+    assert all_codes_message.template_data["title"] == "星布谷地 · 一键兑换结果"
+    assert all_codes_message.template_data["sections"][0]["rows"][0]["label"] == "✅ XBGD1204"
     assert fake_mys.calls[-1][0] == "redeem_all_codes"
 
     unbind = route("p解绑ck")
@@ -1495,20 +1574,54 @@ def test_enabled_mys_commands_dispatch_to_service_and_render(
     assert "米游社查询" in help_result.messages[0].text
 
 
-@pytest.mark.xfail(
-    reason="classify_redeem_error converts missing message to literal 'None' before default fallback",
-    strict=False,
-)
+def test_one_click_redeem_plain_fallback_and_disabled_gate(
+    config: PluginConfig, make_config: Any, loader: Any, store: JsonStore
+) -> None:
+    # Disabled by default: the command is ignored and never reaches the MYS service.
+    disabled_mys = FakeMysRouterService()
+    default_router = PlanetRouter(config, loader, AccountService(store), None, None, disabled_mys, None)  # type: ignore[arg-type]
+    default_ctx = make_ctx(raw_message="p一键兑换", original_message="p一键兑换")
+    assert asyncio.run(default_router.route(default_ctx)) is None
+    assert disabled_mys.calls == []
+
+    enabled = make_config(enable_mys_account_commands=True)
+    fake_mys = FakeMysRouterService()
+    router = PlanetRouter(enabled, loader, AccountService(store), None, None, fake_mys, None)  # type: ignore[arg-type]
+
+    def route(text: str) -> Any:
+        return asyncio.run(router.route(make_ctx(raw_message=text, original_message=text)))
+
+    async def plain_ok(user_id: str) -> dict[str, Any]:
+        fake_mys._record("redeem_all_codes", user_id)
+        return {"ok": True, "text": "无卡片纯文本结果"}
+
+    fake_mys.redeem_all_codes = plain_ok  # type: ignore[method-assign]
+    plain = route("p一键兑换")
+    assert plain is not None
+    assert plain.messages[0].template is None
+    assert plain.messages[0].text == "无卡片纯文本结果"
+
+    async def failed_result(user_id: str) -> dict[str, Any]:
+        fake_mys._record("redeem_all_codes", user_id)
+        return {
+            "ok": False,
+            "text": "当前暂无生效中的官方兑换码。",
+            "template_data": {"title": "不应渲染的卡片"},
+        }
+
+    fake_mys.redeem_all_codes = failed_result  # type: ignore[method-assign]
+    failed = route("p一键兑换")
+    assert failed is not None
+    assert failed.messages[0].template is None
+    assert failed.messages[0].text == "当前暂无生效中的官方兑换码。"
+
+
 def test_classify_redeem_error_uses_friendly_default_when_message_is_missing() -> None:
     assert classify_redeem_error(MysError(-2018, "1", {}))[2] == "兑换码已被使用或已兑换过同类型礼包"
     assert classify_redeem_error(MysError(-2001, "1", {}))[2] == "兑换码已过期"
     assert classify_redeem_error(MysError(9, "1", {}))[2] == "未知错误"
 
 
-@pytest.mark.xfail(
-    reason="build_request hygAuthKey takes the ds_salt=='web' branch and omits the Host header",
-    strict=False,
-)
 def test_hyg_auth_key_request_includes_host_header() -> None:
     api = MysHygApi("1000001", "ltuid_v2=123456", device="test-device-uuid")
     req = api.build_request("hygAuthKey")
@@ -1516,10 +1629,6 @@ def test_hyg_auth_key_request_includes_host_header() -> None:
     assert req.headers["Host"] == "api-takumi.mihoyo.com"
 
 
-@pytest.mark.xfail(
-    reason="HygMiyousheClient passes data['query'] over endpoint specs that already carry the same keys",
-    strict=False,
-)
 def test_hyg_miyoushe_forum_query_overrides_do_not_duplicate_params() -> None:
     seen: list[str] = []
 
@@ -1532,5 +1641,62 @@ def test_hyg_miyoushe_forum_query_overrides_do_not_duplicate_params() -> None:
     client = HygMiyousheClient(forum_id=950, fetcher=fetcher)
     asyncio.run(client.fetch_news(5, NewsQueryOptions(kind="hot")))
     assert seen
-    assert seen[0].count("forum_id=") == 1
-    assert "forum_id=950" in seen[0]
+    parsed = parse_qsl(urlsplit(seen[0]).query, keep_blank_values=True)
+    keys = [key for key, _ in parsed]
+    assert len(keys) == len(set(keys))
+    values = dict(parsed)
+    assert values["forum_id"] == "950"
+    assert values["gids"] == "10"
+    assert values["is_hot"] == "true"
+    assert values["is_good"] == "false"
+    assert values["page_size"] == "5"
+    assert values["sort_type"] == "1"
+
+
+def test_hyg_miyoushe_home_and_forum_urls_have_unique_merged_query_keys() -> None:
+    seen: list[str] = []
+
+    async def fetcher(
+        url: str, method: str, headers: dict[str, str], body: str | None, timeout: int
+    ) -> dict[str, Any]:
+        seen.append(url)
+        if "apihub/api/home/new" in url:
+            return {"retcode": 0, "message": "OK", "data": {"official": {"data": []}}}
+        return {"retcode": 0, "message": "OK", "data": {"list": []}}
+
+    client = HygMiyousheClient(fetcher=fetcher)
+    asyncio.run(client.fetch_news(5))
+    assert len(seen) == 3
+    for url in seen:
+        parsed = parse_qsl(urlsplit(url).query, keep_blank_values=True)
+        keys = [key for key, _ in parsed]
+        assert len(keys) == len(set(keys)), f"duplicate query keys in {url}"
+
+    home = next(url for url in seen if "apihub/api/home/new" in url)
+    assert dict(parse_qsl(urlsplit(home).query, keep_blank_values=True)) == {
+        "gids": "10",
+        "parts": "1,3,4",
+        "device": "OnePlus IN2025",
+        "cpu": "placeholder",
+        "version": "3",
+    }
+    official = next(
+        url for url in seen if "getForumPostList" in url and "forum_id=950" not in url
+    )
+    assert dict(parse_qsl(urlsplit(official).query, keep_blank_values=True)) == {
+        "forum_id": "949",
+        "gids": "10",
+        "is_good": "false",
+        "is_hot": "false",
+        "page_size": "5",
+        "sort_type": "1",
+    }
+    market = next(url for url in seen if "forum_id=950" in url)
+    assert dict(parse_qsl(urlsplit(market).query, keep_blank_values=True)) == {
+        "forum_id": "950",
+        "gids": "10",
+        "is_good": "false",
+        "is_hot": "true",
+        "page_size": "4",
+        "sort_type": "1",
+    }

@@ -261,14 +261,25 @@ def test_veg_reminder_sends_to_isolated_platform_group_pairs_and_dedups(store: J
     _enable_veg(reminder, "200", platform_id="aiocqhttp")
 
     community.tickets = [
+        {"cropName": "番茄", "price": 190, "starCode": "CCC33333"},
         {"cropName": "番茄", "price": 200, "starCode": "AAA11111"},
         {"cropName": "番茄", "price": 200, "starCode": "BBB22222"},
-        {"cropName": "小麦", "price": 190, "starCode": "CCC33333"},
-        {"cropName": "卷心菜", "price": 180, "starCode": "DDD44444"},
-        {"cropName": "茄子", "price": 170, "starCode": "EEE55555"},
-        {"cropName": "辣椒", "price": 160, "starCode": "FFF66666"},
-        {"cropName": "南瓜", "price": 150, "starCode": "GGG77777"},
-        {"cropName": "玉米", "price": 140, "starCode": "HHH88888"},
+        {"cropName": "番茄", "price": 195, "starCode": "BBB22222"},
+        {"cropName": "番茄", "price": 180, "starCode": "DDD44444"},
+        {"cropName": "番茄", "price": 170, "starCode": "EEE55555"},
+        {"cropName": "番茄", "price": 160, "starCode": "FFF66666"},
+        {"cropName": "番茄", "price": 150, "starCode": "GGG77777"},
+        {"cropName": "番茄", "price": 140, "starCode": "HHH88888"},
+        {"cropName": "番茄", "price": 130, "starCode": "III99999"},
+        {"cropName": "番茄", "price": 120, "starCode": "JJJ00000"},
+        {"cropName": "番茄", "price": 110, "starCode": "KKK11111"},
+        {"cropName": "番茄", "price": 105, "starCode": ""},
+        {"cropName": "小麦", "price": 100, "starCode": "WHEAT001"},
+        {"cropName": "卷心菜", "price": 90, "starCode": "CAB001"},
+        {"cropName": "茄子", "price": 80, "starCode": "EGG001"},
+        {"cropName": "辣椒", "price": 70, "starCode": "PEP001"},
+        {"cropName": "南瓜", "price": 60, "starCode": "PUM001"},
+        {"cropName": "玉米", "price": 50, "starCode": "CORN001"},
     ]
     now = _dt_bj(2026, 12, 4, 11, 0)
     sent = asyncio.run(reminder.check_veg_reminder(now=now))
@@ -280,8 +291,16 @@ def test_veg_reminder_sends_to_isolated_platform_group_pairs_and_dedups(store: J
     }
     first_text = sender.delivered[0][1]
     assert "【菜价即将刷新】" in first_text
-    assert "番茄 最高 200（星空码 AAA11111、BBB22222）" in first_text
-    assert "小麦 最高 190" in first_text
+    # Per crop: dedupe codes, sort by price descending, then take at most the top 10 codes.
+    expected_tomato = (
+        "番茄 最高 200（星空码 AAA11111、BBB22222、CCC33333、DDD44444、EEE55555、"
+        "FFF66666、GGG77777、HHH88888、III99999、JJJ00000）"
+    )
+    assert expected_tomato in first_text
+    assert "KKK11111" not in first_text
+    assert expected_tomato in sender.delivered[1][1]
+    assert expected_tomato in sender.delivered[2][1]
+    assert "小麦 最高 100（星空码 WHEAT001）" in first_text
     assert "玉米" not in first_text
     assert all(image_url is None for _, _, image_url in sender.delivered)
 

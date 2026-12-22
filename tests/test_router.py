@@ -1017,7 +1017,26 @@ def test_shop_grouped_detailed_habitat_and_publish(tmp_path: Path, loader: Plane
     bound.state["fail_shop_items"] = {"木桌"}
     batch = bound.route("p商店 发布 竹笋  木桌 树胶", user_id="100001")
     assert batch is not None
-    text = batch.messages[0].text
+    message = batch.messages[0]
+    assert message.template == "datalist.html"
+    payload = message.template_data
+    assert payload["enTitle"] == "GLENN SHOP · PUBLISH"
+    assert payload["title"] == "格连商店 · 发布结果（成功 2 件 / 失败 1 件）"
+    assert payload["subtitle"] == "共 3 项"
+    assert payload["cols"] == 4
+    assert payload["cmd"] == "商店"
+    assert payload["banner"] == {"kind": "brand"}
+    assert payload["groups"] == [
+        {
+            "items": [
+                {"name": "竹笋", "meta": "发布成功", "img_name": ""},
+                {"name": "木桌", "meta": "发布失败：商品审核失败", "img_name": ""},
+                {"name": "树胶", "meta": "发布成功", "img_name": "树胶"},
+            ]
+        }
+    ]
+    assert payload["foot"] == "使用星空码访问星球即可"
+    text = message.text
     assert "格连商店发布完成：成功 2 件，失败 1 件" in text
     assert "· 竹笋" in text and "· 树胶" in text
     assert "失败：\n· 木桌（商品审核失败）" in text
@@ -1029,8 +1048,69 @@ def test_shop_grouped_detailed_habitat_and_publish(tmp_path: Path, loader: Plane
         for body in bound.state["published_shop"]
     )
     cooled = bound.route("p商店 发布 树胶", user_id="100001")
-    assert cooled is not None and "操作过于频繁，请" in cooled.messages[0].text
+    assert cooled is not None
+    assert cooled.messages[0].template is None
+    assert "操作过于频繁，请" in cooled.messages[0].text
     assert len(bound.state["published_shop"]) == 3
+
+
+def test_shop_publish_card_pagination_disabled_and_service_fallback(
+    tmp_path: Path, loader: PlanetDataLoader
+) -> None:
+    binding_config = PluginConfig.from_mapping({"enable_account_binding": True})
+    bound = build_harness(tmp_path / "binding", loader, binding_config)
+    _bind_account(bound)
+
+    names = [f"未知物品{i}" for i in range(101)]
+    batch = bound.route("p商店 发布 " + " ".join(names), user_id="100001")
+    assert batch is not None
+    message = batch.messages[0]
+    assert message.template == "datalist.html"
+    payload = message.template_data
+    assert payload["title"] == "格连商店 · 发布结果（成功 101 件）"
+    assert payload["subtitle"] == "第 1/2 页 · 共 101 项"
+    assert payload["foot"] == "翻页指令：p商店 <页码>（第 1/2 页，共 101 项）"
+    assert len(payload["groups"][0]["items"]) == 100
+    assert payload["groups"][0]["items"][0] == {
+        "name": "未知物品0",
+        "meta": "发布成功",
+        "img_name": "",
+    }
+    assert len(bound.state["published_shop"]) == 101
+    assert "格连商店发布完成：成功 101 件" in message.text
+
+    # Cooldown blocks the next publish and falls back to plain text instead of a card.
+    blocked = bound.route("p商店 发布 树胶", user_id="100001")
+    assert blocked is not None
+    assert blocked.messages[0].template is None
+    assert "操作过于频繁，请" in blocked.messages[0].text
+
+    # A structured service failure (`ok=False` or empty rows) must degrade to plain text.
+    async def failing_publish(bind: Any, names: list[str], **kwargs: Any) -> dict[str, Any]:
+        return {
+            "ok": False,
+            "blocked": False,
+            "text": "格连商店发布服务暂不可用",
+            "rows": [],
+        }
+
+    fallback_bound = build_harness(tmp_path / "fallback", loader, binding_config)
+    _bind_account(fallback_bound)
+    fallback_bound.community.publish_shop_items = failing_publish  # type: ignore[method-assign]
+    fallback = fallback_bound.route("p商店 发布 竹笋", user_id="100001")
+    assert fallback is not None
+    assert fallback.messages[0].template is None
+    assert fallback.messages[0].text == "格连商店发布服务暂不可用"
+
+    # Empty rows also degrade to plain text even when ok=True.
+    async def empty_publish(bind: Any, names: list[str], **kwargs: Any) -> dict[str, Any]:
+        return {"ok": True, "blocked": False, "text": "没有可展示的发布结果", "rows": []}
+
+    fallback_bound.community.publish_shop_items = empty_publish  # type: ignore[method-assign]
+    empty = fallback_bound.route("p商店 发布 竹笋", user_id="100001")
+    assert empty is not None
+    assert empty.messages[0].template is None
+    assert empty.messages[0].text == "没有可展示的发布结果"
 
 
 def test_trade_lists_and_publish_with_cooldown(tmp_path: Path, loader: PlanetDataLoader) -> None:
@@ -2139,5 +2219,112 @@ def test_on_planet_message_command_delivery_and_scope(
         await star.on_planet_message(added)
         assert added.stopped is False
         assert added.sent == []
+
+    asyncio.run(scenario())
+
+
+def test_main_one_click_redeem_card_render_fallback_and_gating(
+    astrbot_env: AstrBotEnv, tmp_path: Path
+) -> None:
+    async def scenario() -> None:
+        Plain = astrbot_env.modules["astrbot.api.message_components"].Plain
+        Image = astrbot_env.modules["astrbot.api.message_components"].Image
+
+        class FakeMys:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            async def redeem_all_codes(self, user_id: str) -> dict[str, Any]:
+                self.calls.append(user_id)
+                return {
+                    "ok": True,
+                    "text": "【星布谷地 · 一键兑换结果】\n成功 1 · 已使用 0 · 失败 0",
+                    "template_data": {
+                        "enTitle": "BATCH REDEEM",
+                        "title": "星布谷地 · 一键兑换结果",
+                        "subtitle": "云果 · UID 100193020 (国服) · 成功 1/1 · 已使用 0 · 失败 0",
+                        "sourceLabel": "米游社 apicdkey",
+                        "sections": [
+                            {
+                                "title": "兑换明细",
+                                "badge": "成功 1 个",
+                                "badgeType": "mint",
+                                "rows": [
+                                    {"label": "✅ XBGD1204", "value": "兑换成功（奇物海哨*10）· 兑换成功"}
+                                ],
+                            }
+                        ],
+                        "notice": "",
+                    },
+                }
+
+        # Default gate: enable_mys_account_commands=False ignores 一键兑换 entirely.
+        disabled_star = astrbot_env.make_planet_star(tmp_path / "disabled", {})
+        disabled_mys = FakeMys()
+        disabled_star.router.mys_account = disabled_mys
+        disabled_event = astrbot_env.make_event("p一键兑换")
+        await disabled_star.on_planet_message(disabled_event)
+        assert disabled_event.stopped is False
+        assert disabled_event.sent == []
+        assert disabled_mys.calls == []
+
+        # Enabled + render disabled: card message falls back to its plain text.
+        fallback_star = astrbot_env.make_planet_star(
+            tmp_path / "fallback",
+            {"enable_mys_account_commands": True, "render_enabled": False},
+        )
+        fallback_mys = FakeMys()
+        fallback_star.router.mys_account = fallback_mys
+        fallback_event = astrbot_env.make_event("p一键兑换")
+        await fallback_star.on_planet_message(fallback_event)
+        assert fallback_event.stopped is True
+        assert fallback_event.sent_llm_flags == [True]
+        assert len(fallback_event.sent) == 1
+        fallback_chain = list(fallback_event.sent[0])
+        assert len(fallback_chain) == 1
+        assert isinstance(fallback_chain[0], Plain)
+        assert fallback_chain[0].text == (
+            "【星布谷地 · 一键兑换结果】\n成功 1 · 已使用 0 · 失败 0"
+        )
+        assert fallback_mys.calls == ["100001"]
+
+        # Enabled + renderer failure: still falls back to plain text.
+        failed_render_star = astrbot_env.make_planet_star(
+            tmp_path / "render_failed",
+            {"enable_mys_account_commands": True, "render_enabled": True, "render_backend": "astrbot"},
+        )
+        failed_render_star.router.mys_account = FakeMys()
+
+        async def fail_render(tmpl: str, data: dict[str, Any], html_render_fn: Any) -> None:
+            return None
+
+        failed_render_star.renderer.render_to_image = fail_render
+        failed_event = astrbot_env.make_event("p一键兑换")
+        await failed_render_star.on_planet_message(failed_event)
+        assert failed_event.stopped is True
+        assert len(failed_event.sent) == 1
+        assert isinstance(list(failed_event.sent[0])[0], Plain)
+        assert "一键兑换结果" in list(failed_event.sent[0])[0].text
+
+        # Enabled + successful render: sends the rendered card image.
+        card_star = astrbot_env.make_planet_star(
+            tmp_path / "card",
+            {"enable_mys_account_commands": True, "render_enabled": True, "render_backend": "astrbot"},
+        )
+        card_mys = FakeMys()
+        card_star.router.mys_account = card_mys
+
+        async def ok_render(tmpl: str, data: dict[str, Any], html_render_fn: Any) -> str:
+            return "https://img.test/redeem.jpg"
+
+        card_star.renderer.render_to_image = ok_render
+        card_event = astrbot_env.make_event("p一键兑换")
+        await card_star.on_planet_message(card_event)
+        assert card_event.stopped is True
+        assert len(card_event.sent) == 1
+        card_comp = list(card_event.sent[0])[0]
+        assert isinstance(card_comp, Image)
+        assert card_comp.url == "https://img.test/redeem.jpg"
+        assert card_mys.calls == ["100001"]
 
     asyncio.run(scenario())

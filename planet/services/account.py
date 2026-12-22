@@ -54,7 +54,7 @@ class AccountService:
             star_code = str(entry.get("starCode") or "").strip()
             if not uid and not star_code:
                 continue
-            key = uid or f"star_{star_code}"
+            key = uid or f"star_{star_code.upper()}"
             now = datetime.now(timezone.utc).isoformat()
             out[str(qq)] = {
                 "active": key,
