@@ -479,7 +479,7 @@ def test_xbgd_adapter_parses_veg_prices_with_auth_cache_and_stale_fallback(store
     assert result.countdown_text
     assert len(transport.calls) == 2
     assert all(req.timeout_ms == 5000 for req in transport.calls)
-    assert any("/tickets?type=vegetable_price&limit=50" in req.url for req in transport.calls)
+    assert any("/tickets?type=vegetable_price&limit=100" in req.url for req in transport.calls)
 
     # Fresh cache avoids network.
     state["fail"] = True
