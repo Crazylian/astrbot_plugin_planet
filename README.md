@@ -19,7 +19,7 @@
 
 | 分类 | 功能 | 示例指令 |
 | --- | --- | --- |
-| 基建 | 帮助总览 / 模块帮助 | `p帮助`、`p帮助 星谷图鉴`、`p help` |
+| 基建 | 帮助总览 / 模块帮助 / 功能菜单图 | `p帮助`、`p菜单`、`p帮助 星谷图鉴`、`p help` |
 | 账号（默认关闭） | 本地账号绑定 / 更新 / 切换 / 查询 / 解绑（需启用 `enable_account_binding`） | `p绑定 [游戏名] <UID> <星空码>`、`p绑定 100000001 XBGD1234`、`p更新 [游戏名] <UID> <星空码>`、`p切换 100000001`、`p我的`、`p解绑` |
 | 图鉴 | 物品 / 生物 / 家具 / 服饰 / 花卉 / 作物详情 | `p图鉴 草鱼`、`p物品 树胶`、`p生物 樱鳟`、`p服装 小雏菊` |
 | 图鉴 | 各类图鉴整表（含花卉杂交全流程图） | `p海洋生物列表`、`p海岸生物列表`、`p陆地生物列表`、`p家具列表`、`p服饰列表`、`p花卉列表`、`p友邻列表`、`p菜谱列表` |
@@ -151,8 +151,13 @@ ruff check .
 - **插件自更新指令未移植**：上游的 `p检查更新` 与不带参数的裸 `p更新` 在本插件中不存在；本插件的 `p更新 [游戏名] <UID> <星空码>` 仅用于更新本地账号绑定，需带参数触发。
 - **账号绑定与发布者名称**：已同步上游 2026-12-13 提交 `ffab715` / `bffd4d1` 的“游戏名可选”行为（`p绑定` / `p更新` 可省略游戏名，`p更新` 省略时保留原名，未填写时账号卡片显示 UID；社区发布者名称按本地游戏名 → 绑定时保存的昵称 → 当前群名片 → QQ 昵称 → UID 解析）。
 - **安全默认值与渲染增强**：`enable_account_binding`、`enable_mys_account_commands`、`mock_enabled` 默认关闭；提供本地 Playwright 加速渲染、多平台提醒隔离与只读 LLM Tools 等 AstrBot 适配增强，详细说明见上文。
+- **格连商店展示形式**：上游 12-12 起 `p商店` 默认输出按商品名聚合的分享图（shopshare）；本插件保留现有按星空码分组的看板图 + 可复制星空码列表（`p商店 详细` 查看未去重数据）。`p商店 发布` 返回商品结果图、`p一键兑换` 结果卡已对齐上游展示方案，`resources/data/gameta-items.json` 仅用于本机缩略图索引、不请求远程图片。
 
-## 鸣谢与许可证
+## 功能菜单图片
+
+发送 `p帮助`（或 `p菜单`）、`p帮助 <模块名>` 会生成功能菜单图片：顶部横幅与指令前缀标签、按模块分组的图标与项数、每项命令标签与说明、以及「需绑定 / 管理」徽章。图片优先使用本地 Playwright（可选安装 `playwright` + `playwright install chromium`）或 AstrBot 文转图；两者都不可用或失败时，帮助菜单会自动改用内置 Pillow 渲染器出图（无需浏览器、无需联网），只有 Pillow 也失败或关闭 `render_enabled` 时才回退纯文本并给出提示。菜单视觉层级参考了 [euiko/petitplanet-plugin](https://github.com/euiko/petitplanet-plugin)（Mulan PSL v2.0）的设计思路，代码与图片资源均为本仓库自行实现。
+
+## 开发与代码检查
 
 - 上游原项目：[Petitopia/Planet-Plugin](https://github.com/Petitopia/Planet-Plugin) `v0.1.0`（基础迁移自 `main @ fe052f9`，2026-12-11；菜谱全量数据与缩略图已同步至 `main @ 81609a3`，2026-12-12，121 → 162 道菜谱及 161 张 `gameta-recipe` 中心缩略图，GNU AGPL-3.0）
 - AstrBot 移植基础：[boitar/astrbot_plugin_planet](https://github.com/boitar/astrbot_plugin_planet) `v0.1.4`（本仓库在其基础上继续修改）
