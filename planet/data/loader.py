@@ -138,6 +138,47 @@ class PlanetDataLoader:
         p = self.img_dir / filename
         return p if p.exists() else None
 
+    def get_gameta_items(self) -> dict[str, str]:
+        """Load upstream `resources/data/gameta-items.json` (name -> gameta.gg item id)."""
+        data = self.load_static("gameta-items.json", {})
+        return data if isinstance(data, dict) else {}
+
+    def gameta_img(self, name: str) -> str | None:
+        """Map an item/recipe name to a local thumbnail name usable as `img_name`.
+
+        Mirrors upstream `gametaImg(name)` lookup in `gameta-items.json`; this plugin uses
+        bundled watermark-free thumbnails from `img-manifest.json` instead of fetching
+        remote gameta.gg URLs, so return a locally resolvable name or ``None``.
+        """
+        raw = str(name or "").strip()
+        if not raw:
+            return None
+        catalog = self.get_gameta_items()
+        if not catalog:
+            return None
+        alias_map = self.get_alias_map()
+        candidates: list[str] = []
+
+        def _add(value: str) -> None:
+            s = str(value or "").strip()
+            if s and s not in candidates:
+                candidates.append(s)
+
+        _add(raw)
+        _add(IMG_NAME_ALIAS.get(raw, ""))
+        canonical = alias_map.get(raw.lower(), "")
+        _add(canonical)
+        if canonical:
+            _add(IMG_NAME_ALIAS.get(canonical, ""))
+        for cand in candidates:
+            if cand in catalog and self.resolve_img_path(cand) is not None:
+                return cand
+        return None
+
+    def gameta_img_name(self, name: str) -> str | None:
+        """Alias of :meth:`gameta_img` returning a value suitable for `img_name`."""
+        return self.gameta_img(name)
+
     def resolve_img_path(self, name: str) -> Path | None:
         if not name:
             return None

@@ -6,9 +6,11 @@
 
 - **上游原项目**：[Petitopia/Planet-Plugin](https://github.com/Petitopia/Planet-Plugin) `v0.1.0`（Yunzai-Bot / TypeScript 插件，基础版本 `main` 分支 [`fe052f9`](https://github.com/Petitopia/Planet-Plugin/commit/fe052f90b94b0e532090ce86f1c44f2e05f53ec3)，2026-12-11，GNU AGPL-3.0）
 - **AstrBot 移植基础**：[boitar/astrbot_plugin_planet](https://github.com/boitar/astrbot_plugin_planet) `v0.1.4`（将上游重写为 AstrBot v4 原生 Python 插件，并同步上游菜谱数据与缩略图）
-- **本仓库修改**：[Crazylian/astrbot_plugin_planet](https://github.com/Crazylian/astrbot_plugin_planet)（在 `boitar/astrbot_plugin_planet` 基础上继续修改；账号“游戏名可选”与社区发布者昵称回退顺序已对齐上游 2026-12-13 提交 `ffab715` / `bffd4d1`，其他同步与修改以仓库提交记录为准）
+- **本仓库修改**：[Crazylian/astrbot_plugin_planet](https://github.com/Crazylian/astrbot_plugin_planet)（在 `boitar/astrbot_plugin_planet` 基础上继续修改；账号“游戏名可选”与社区发布者昵称回退顺序已对齐上游 2026-12-13 提交 `ffab715` / `bffd4d1`；`p商店 发布` 结果图与 `p一键兑换` 结果卡分别对齐上游 `src/apps/shop.ts` 的 `publish()` 与 `src/apps/code.ts` 的 `redeemAllCodes()` 展示方案，其他同步与修改以仓库提交记录为准）
 
 本目录下全部静态数据（`data/*.json`、`data-full/*.json`、`data/alias.yaml`、`data/device.yaml`）与无水印图片资源（`common/images/`、`img/`、`img-manifest.json`）均完整迁移自开源项目 **[Petitopia/Planet-Plugin](https://github.com/Petitopia/Planet-Plugin)** **`v0.1.0`（基础版本 `main` 分支 [`fe052f9`](https://github.com/Petitopia/Planet-Plugin/commit/fe052f90b94b0e532090ce86f1c44f2e05f53ec3)，2026-12-11，GNU AGPL-3.0 License）**；其中菜谱全量数据（`data-full/recipes.json`）、图片清单（`img-manifest.json`）与 161 张 `gameta-recipe` 中心缩略图（`img/gameta-recipe-*.webp`）已同步上游 **[`81609a3`](https://github.com/Petitopia/Planet-Plugin/commit/81609a300a4ab5a02274c84df692c6ce3d7c19b0)（2026-12-12，121 → 162 道菜谱及 161 张 `gameta-recipe` 中心缩略图）**。
+
+其中 `data/gameta-items.json`（物品/菜谱名 → gameta.gg 缩略图 ID 映射，共 1879 条）同步自上游 `dev` 分支 [`114bfa1`](https://github.com/Petitopia/Planet-Plugin/commit/114bfa14650432b3ab915cc8a6e1c0a022b55974) 的 `resources/data/gameta-items.json`。本插件仅用该映射的键名索引本机 `img-manifest.json` 缩略图，不直接请求 gameta.gg 远程图片。
 
 ## 社区公开数据与参考来源
 - [Petitopia/Planet-Plugin](https://github.com/Petitopia/Planet-Plugin) `v0.1.0`（基础迁移 `main @ fe052f9`，2026-12-11；菜谱与缩略图同步 `main @ 81609a3`，2026-12-12，原 Yunzai-Bot TypeScript 插件）
