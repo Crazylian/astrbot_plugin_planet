@@ -396,14 +396,9 @@ class CommunityService:
         if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            if hits:
-                items = hits
-            else:
-                filtered = fuzzy_filter(
-                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
-                )
-                if filtered:
-                    items = filtered
+            items = hits or fuzzy_filter(
+                items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+            )
         if not items:
             return [], (f"格连商店暂无「{kw}」相关商品。" if kw else "格连商店暂无已发布商品。")
 
@@ -635,16 +630,9 @@ class CommunityService:
         if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            if hits:
-                items = hits
-            else:
-                filtered = fuzzy_filter(
-                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
-                )
-                if filtered:
-                    items = filtered
-                elif site_failed:
-                    items = []
+            items = hits or fuzzy_filter(
+                items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+            )
         if not items:
             if site_failed:
                 return [], f"当前{kind}上游接口暂不可用，请稍后再试。"

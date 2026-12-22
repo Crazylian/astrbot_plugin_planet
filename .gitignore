@@ -4,12 +4,12 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-*/
 venv/
 .DS_Store
 *.egg-info/
 dist/
 build/
 /data/
-/tests/
 .coverage
 htmlcov/

@@ -160,3 +160,16 @@ ruff check .
 - 静态数据与无水印资源出处、版权与修改说明详见 [resources/ATTRIBUTION.md](./resources/ATTRIBUTION.md)
 - **许可证**：本项目代码按 [GNU AGPL-3.0 License](./LICENSE) 授权，版权归原作者/原权利人所有；可在 AGPL-3.0 条款下使用、修改与分发。
 - **游戏美术与第三方数据**：《星布谷地》游戏美术、官方图片、商标及第三方社区数据版权归原权利人/各数据源所有，本项目仅作玩家社群学习与交流引用，不以商业使用为目的；如权利人提出要求，将移除相关资源或内容。
+
+## 测试
+
+```bash
+# 安装运行依赖与测试依赖（pytest、ruff）
+pip install -r requirements-dev.txt
+
+# 运行离线测试（无需真实网络或 AstrBot 宿主）
+pytest -q
+
+# 代码风格检查
+ruff check planet tests
+```
