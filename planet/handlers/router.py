@@ -395,10 +395,41 @@ class PlanetRouter:
                 if err or bind is None:
                     return err
                 names = [n.strip() for n in m.group(1).split() if n.strip()]
-                msg = await self.community.publish_shop_items(
+                res = await self.community.publish_shop_items(
                     bind, names, user_id=ctx.user_id, group_id=ctx.group_id
                 )
-                return HandlerResult.plain(msg)
+                if res.get("blocked") or not res.get("ok") or not res.get("rows"):
+                    return HandlerResult.plain(str(res.get("text") or ""))
+                rows = list(res.get("rows") or [])
+                page_size = 100
+                total = len(rows)
+                total_pages = max(1, math.ceil(total / page_size))
+                sub = rows[:page_size]
+                title = str(res.get("title") or "格连商店 · 发布结果")
+                subtitle = (
+                    f"第 1/{total_pages} 页 · 共 {total} 项"
+                    if total_pages > 1
+                    else f"共 {total} 项"
+                )
+                foot = (
+                    f"翻页指令：p商店 <页码>（第 1/{total_pages} 页，共 {total} 项）"
+                    if total_pages > 1
+                    else "使用星空码访问星球即可"
+                )
+                return HandlerResult.render(
+                    "datalist.html",
+                    {
+                        "enTitle": "GLENN SHOP · PUBLISH",
+                        "title": title,
+                        "subtitle": subtitle,
+                        "cols": 4,
+                        "cmd": "商店",
+                        "banner": {"kind": "brand"},
+                        "groups": [{"items": sub}],
+                        "foot": foot,
+                    },
+                    str(res.get("text") or ""),
+                )
 
         m = re.fullmatch(r"(?:商店|格连商店|格林商店)\s*详细(?:\s*(\d+))?", cmd)
         if m:
@@ -2200,6 +2231,8 @@ class PlanetRouter:
 
         if re.fullmatch(r"(?:一键兑换(?:码)?|全部兑换|兑换全部|兑换码一键(?:使用|兑换)|一键使用兑换码)", cmd):
             res = await self.mys_account.redeem_all_codes(ctx.user_id)
+            if res.get("ok") and res.get("template_data"):
+                return HandlerResult.render("card.html", res["template_data"], res["text"])
             return HandlerResult.plain(res["text"])
 
         m = re.fullmatch(r"(?:兑换码使用|使用兑换码|兑换|cdk-u|cdk)(?:\s+(.+))?", cmd, re.I)

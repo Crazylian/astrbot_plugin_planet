@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import random
 import re
@@ -390,12 +391,19 @@ class CommunityService:
     async def get_shop_groups(
         self, *, keyword: str = "", dedup: bool = True
     ) -> tuple[list[dict[str, Any]], str]:
-        items = await self.site_api.get_shop_items()
         kw = (keyword or "").strip()
-        if kw:
+        items = await self.site_api.get_shop_items(search=kw)
+        if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            items = hits or fuzzy_filter(items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map())
+            if hits:
+                items = hits
+            else:
+                filtered = fuzzy_filter(
+                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+                )
+                if filtered:
+                    items = filtered
         if not items:
             return [], (f"格连商店暂无「{kw}」相关商品。" if kw else "格连商店暂无已发布商品。")
 
@@ -483,22 +491,36 @@ class CommunityService:
 
     async def publish_shop_items(
         self, bind: BindAccount, names: list[str], *, user_id: str, group_id: str = ""
-    ) -> str:
+    ) -> dict[str, Any]:
         ok_cd, wait = self.cooldowns.check("shop_publish", user_id, group_id, self.config.ugc_cooldown_seconds)
         if not ok_cd:
-            return f"操作过于频繁，请 {wait} 秒后再试。"
+            return {
+                "ok": False,
+                "blocked": True,
+                "text": f"操作过于频繁，请 {wait} 秒后再试。",
+                "title": "格连商店 · 发布结果（成功 0 件）",
+                "subtitle": "",
+                "rows": [],
+                "success_count": 0,
+                "fail_count": 0,
+            }
         ok_list: list[str] = []
         fail_list: list[str] = []
+        results: list[dict[str, Any]] = []
         for name in names:
             mod = moderate_text(name, risk_words=self.config.risk_words, whitelist_words=self.config.whitelist_words)
             if not mod.allowed:
+                results.append({"name": name, "ok": False, "reason": mod.reason})
                 fail_list.append(f"{name}（{mod.reason}）")
                 continue
             try:
                 await self.site_api.publish_shop(bind, name)
                 ok_list.append(name)
+                results.append({"name": name, "ok": True, "reason": ""})
             except Exception as exc:
-                fail_list.append(f"{name}（{redact_secrets(str(exc))}）")
+                reason = redact_secrets(str(exc))
+                results.append({"name": name, "ok": False, "reason": reason})
+                fail_list.append(f"{name}（{reason}）")
         if ok_list:
             self.cooldowns.touch("shop_publish", user_id, group_id)
             self.store.append_audit_log(
@@ -508,6 +530,26 @@ class CommunityService:
                 group_id=group_id,
                 detail=",".join(ok_list),
             )
+        rows: list[dict[str, str]] = []
+        for item in results:
+            name = item["name"]
+            img_name = self.loader.gameta_img(name)
+            if not img_name and self.loader.resolve_img_path(name) is not None:
+                img_name = name
+            rows.append(
+                {
+                    "name": name,
+                    "meta": "发布成功" if item["ok"] else f"发布失败：{item['reason']}",
+                    "img_name": img_name or "",
+                }
+            )
+        ok_count = len(ok_list)
+        fail_count = len(fail_list)
+        title = (
+            f"格连商店 · 发布结果（成功 {ok_count} 件"
+            f"{f' / 失败 {fail_count} 件' if fail_count else ''}）"
+        )
+        subtitle = f"成功 {ok_count} 件 · 失败 {fail_count} 件"
         lines = [
             "使用星空码访问星球即可",
             f"格连商店发布完成：成功 {len(ok_list)} 件{f'，失败 {len(fail_list)} 件' if fail_list else ''}",
@@ -518,7 +560,18 @@ class CommunityService:
             lines.extend(f"· {n}" for n in fail_list)
         lines.append(f"（发布身份：{bind.game_name or bind.nickname} ｜ 星空码：{bind.star_code}）")
         lines.append(TRADE_COMPLIANCE_TIP)
-        return "\n".join(lines)
+        return {
+            "ok": True,
+            "blocked": False,
+            "text": "\n".join(lines),
+            "title": title,
+            "subtitle": subtitle,
+            "rows": rows,
+            "success_count": ok_count,
+            "fail_count": fail_count,
+            "ok_items": ok_list,
+            "fail_items": fail_list,
+        }
 
     async def get_featured_flower_seeds(self, keyword: str = "") -> str:
         items = await self.site_api.get_featured_flowers()
@@ -548,13 +601,26 @@ class CommunityService:
         self, kind: Literal["寄售", "求购"], *, keyword: str = ""
     ) -> tuple[list[dict[str, Any]], str]:
         trade_type: Literal["consignment", "wanted"] = "consignment" if kind == "寄售" else "wanted"
+        kw = (keyword or "").strip()
         items: list[dict[str, Any]] = []
         site_failed = False
         try:
-            items = await (self.site_api.get_consignment() if kind == "寄售" else self.site_api.get_wanted())
+            items = await (
+                self.site_api.get_consignment(search=kw)
+                if kind == "寄售"
+                else self.site_api.get_wanted(search=kw)
+            )
         except Exception:
             site_failed = True
-            res = await self.source_manager.query_first("trade", lambda a, ctx: a.get_trades(trade_type, ctx))
+            async def _load_trades(adapter: Any, ctx: Any) -> Any:
+                try:
+                    if "search" in inspect.signature(adapter.get_trades).parameters:
+                        return await adapter.get_trades(trade_type, ctx, search=kw)
+                except (TypeError, ValueError):
+                    pass
+                return await adapter.get_trades(trade_type, ctx)
+
+            res = await self.source_manager.query_first("trade", _load_trades)
             if res.ok and res.data:
                 items = [
                     {
@@ -566,11 +632,19 @@ class CommunityService:
                     }
                     for x in res.data
                 ]
-        kw = (keyword or "").strip()
         if kw and items:
             canonical = self.catalog.resolve_alias(kw)
             hits = [i for i in items if kw in str(i.get("itemName") or "") or canonical in str(i.get("itemName") or "")]
-            items = hits or fuzzy_filter(items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map())
+            if hits:
+                items = hits
+            else:
+                filtered = fuzzy_filter(
+                    items, kw, lambda i: str(i.get("itemName") or ""), alias_map=self.loader.get_alias_map()
+                )
+                if filtered:
+                    items = filtered
+                elif site_failed:
+                    items = []
         if not items:
             if site_failed:
                 return [], f"当前{kind}上游接口暂不可用，请稍后再试。"

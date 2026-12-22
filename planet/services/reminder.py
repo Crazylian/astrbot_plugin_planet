@@ -790,7 +790,13 @@ class ReminderService:
             lines = []
             for c in crops:
                 mx = max(p for p, _ in by_crop[c])
-                codes = list(dict.fromkeys(code for p, code in by_crop[c] if p == mx and code))
+                codes: list[str] = []
+                for _, code in sorted(by_crop[c], key=lambda x: x[0], reverse=True):
+                    if not code or code in codes:
+                        continue
+                    codes.append(code)
+                    if len(codes) >= 10:
+                        break
                 suffix = f"（星空码 {'、'.join(codes)}）" if codes else ""
                 lines.append(f"{c} 最高 {int(mx) if mx.is_integer() else mx}{suffix}")
         else:
