@@ -491,22 +491,36 @@ class CommunityService:
 
     async def publish_shop_items(
         self, bind: BindAccount, names: list[str], *, user_id: str, group_id: str = ""
-    ) -> str:
+    ) -> dict[str, Any]:
         ok_cd, wait = self.cooldowns.check("shop_publish", user_id, group_id, self.config.ugc_cooldown_seconds)
         if not ok_cd:
-            return f"操作过于频繁，请 {wait} 秒后再试。"
+            return {
+                "ok": False,
+                "blocked": True,
+                "text": f"操作过于频繁，请 {wait} 秒后再试。",
+                "title": "格连商店 · 发布结果（成功 0 件）",
+                "subtitle": "",
+                "rows": [],
+                "success_count": 0,
+                "fail_count": 0,
+            }
         ok_list: list[str] = []
         fail_list: list[str] = []
+        results: list[dict[str, Any]] = []
         for name in names:
             mod = moderate_text(name, risk_words=self.config.risk_words, whitelist_words=self.config.whitelist_words)
             if not mod.allowed:
+                results.append({"name": name, "ok": False, "reason": mod.reason})
                 fail_list.append(f"{name}（{mod.reason}）")
                 continue
             try:
                 await self.site_api.publish_shop(bind, name)
                 ok_list.append(name)
+                results.append({"name": name, "ok": True, "reason": ""})
             except Exception as exc:
-                fail_list.append(f"{name}（{redact_secrets(str(exc))}）")
+                reason = redact_secrets(str(exc))
+                results.append({"name": name, "ok": False, "reason": reason})
+                fail_list.append(f"{name}（{reason}）")
         if ok_list:
             self.cooldowns.touch("shop_publish", user_id, group_id)
             self.store.append_audit_log(
@@ -516,6 +530,26 @@ class CommunityService:
                 group_id=group_id,
                 detail=",".join(ok_list),
             )
+        rows: list[dict[str, str]] = []
+        for item in results:
+            name = item["name"]
+            img_name = self.loader.gameta_img(name)
+            if not img_name and self.loader.resolve_img_path(name) is not None:
+                img_name = name
+            rows.append(
+                {
+                    "name": name,
+                    "meta": "发布成功" if item["ok"] else f"发布失败：{item['reason']}",
+                    "img_name": img_name or "",
+                }
+            )
+        ok_count = len(ok_list)
+        fail_count = len(fail_list)
+        title = (
+            f"格连商店 · 发布结果（成功 {ok_count} 件"
+            f"{f' / 失败 {fail_count} 件' if fail_count else ''}）"
+        )
+        subtitle = f"成功 {ok_count} 件 · 失败 {fail_count} 件"
         lines = [
             "使用星空码访问星球即可",
             f"格连商店发布完成：成功 {len(ok_list)} 件{f'，失败 {len(fail_list)} 件' if fail_list else ''}",
@@ -526,7 +560,18 @@ class CommunityService:
             lines.extend(f"· {n}" for n in fail_list)
         lines.append(f"（发布身份：{bind.game_name or bind.nickname} ｜ 星空码：{bind.star_code}）")
         lines.append(TRADE_COMPLIANCE_TIP)
-        return "\n".join(lines)
+        return {
+            "ok": True,
+            "blocked": False,
+            "text": "\n".join(lines),
+            "title": title,
+            "subtitle": subtitle,
+            "rows": rows,
+            "success_count": ok_count,
+            "fail_count": fail_count,
+            "ok_items": ok_list,
+            "fail_items": fail_list,
+        }
 
     async def get_featured_flower_seeds(self, keyword: str = "") -> str:
         items = await self.site_api.get_featured_flowers()
