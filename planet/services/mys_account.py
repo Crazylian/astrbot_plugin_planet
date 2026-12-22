@@ -690,7 +690,53 @@ class MysAccountService:
         ]
         if skipped:
             lines.append(f"跳过非本服兑换码：{'、'.join(s.code for s in skipped)}")
-        return {"ok": True, "text": "\n".join(lines), "auth_aborted": auth_aborted}
+        sections: list[dict[str, Any]] = [
+            {
+                "title": "兑换明细",
+                "badge": f"成功 {ok_cnt} 个" if ok_cnt > 0 else "无新增兑换",
+                "badgeType": "mint" if ok_cnt > 0 else "gold",
+                "rows": [
+                    {
+                        "label": f"{icons[r['status']]} {r['code']}",
+                        "value": f"{r['label']}（{r['reward']}）· {r['detail']}",
+                    }
+                    for r in results
+                ],
+            }
+        ]
+        if skipped:
+            sections.append(
+                {
+                    "title": "已跳过（非当前区服）",
+                    "badge": f"{len(skipped)} 个",
+                    "badgeType": "blue",
+                    "rows": [
+                        {
+                            "label": s.code,
+                            "value": f"{s.server or '其他区服'} · {s.reward}",
+                        }
+                        for s in skipped
+                    ],
+                }
+            )
+        subtitle = (
+            f"{ctx.game_name + ' · ' if ctx.game_name else ''}UID {ctx.uid} ({'国服' if is_cn else ctx.region}) · "
+            f"成功 {ok_cnt}/{len(results)} · 已使用 {already_cnt} · 失败 {fail_cnt}"
+            + (f" · 跳过非本服 {len(skipped)}" if skipped else "")
+        )
+        return {
+            "ok": True,
+            "text": "\n".join(lines),
+            "auth_aborted": auth_aborted,
+            "template_data": {
+                "enTitle": "BATCH REDEEM",
+                "title": "星布谷地 · 一键兑换结果",
+                "subtitle": subtitle,
+                "sourceLabel": "米游社 apicdkey",
+                "sections": sections,
+                "notice": "提示：检测到 Cookie 失效，已提前中止剩余兑换。" if auth_aborted else "",
+            },
+        }
 
     # ---------- @reserved placeholder service methods ----------
 
