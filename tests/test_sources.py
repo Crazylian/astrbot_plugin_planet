@@ -6,6 +6,7 @@ import asyncio
 import json
 from datetime import datetime
 from typing import Any
+from urllib.parse import parse_qsl, urlsplit
 
 import pytest
 
@@ -31,7 +32,7 @@ from planet.sources.adapters import (
     compute_veg_countdown,
     normalize_holyfox_codes,
 )
-from planet.sources.adapters.xbgd import BJ_TZ
+from planet.sources.adapters.xbgd import BJ_TZ, _fetch_paged_items
 from planet.sources.base import IMiyousheClient, NewsQueryOptions, SourceAdapter
 from planet.sources.manager import DataSourceManager
 from tests.support import fail_response, json_response, make_source_ctx
@@ -479,6 +480,8 @@ def test_xbgd_adapter_parses_veg_prices_with_auth_cache_and_stale_fallback(store
     assert result.countdown_text
     assert len(transport.calls) == 2
     assert all(req.timeout_ms == 5000 for req in transport.calls)
+    assert all(req.headers.get("Authorization") == "Bearer tok123" for req in transport.calls)
+    assert all(req.headers.get("X-Service-Token") == "tok123" for req in transport.calls)
     assert any("/tickets?type=vegetable_price&limit=100" in req.url for req in transport.calls)
 
     # Fresh cache avoids network.
@@ -627,13 +630,14 @@ def test_xbgd_adapter_parses_rankings_team_trades_shop_and_shares(store: Any, ma
             )
         return fail_response("unexpected url: " + url)
 
-    client, _ = make_http(responder)
+    client, transport = make_http(responder)
     adapter = XbgdAdapter(client, store)
     ctx = make_source_ctx(
         SourceConfig(
             id="xbgd",
             name="星光小站",
             base_url="https://xbgd.test/api",
+            token="svc-token",
             timeout_ms=3000,
             cache_ttl_sec=300,
             domains=["ranking", "team", "trade", "shop", "planetShare"],
@@ -705,6 +709,8 @@ def test_xbgd_adapter_parses_rankings_team_trades_shop_and_shares(store: Any, ma
     assert [t.id for t in (asyncio.run(adapter.get_trades("all", ctx)) or [])] == ["c1", "w1"]
     assert [r.id for r in (asyncio.run(adapter.get_shop_reports(ctx)) or [])] == ["s1"]
     assert [p["id"] for p in (asyncio.run(adapter.get_planet_shares(ctx)) or [])] == ["p1"]
+    assert all(req.headers.get("Authorization") == "Bearer svc-token" for req in transport.calls)
+    assert all(req.headers.get("X-Service-Token") == "svc-token" for req in transport.calls)
 
 
 def test_xbgd_create_team_post_requires_token_and_handles_errors(store: Any, make_http: Any) -> None:
@@ -953,3 +959,492 @@ def test_local_and_recipe_adapter_behaviour(loader: Any, store: Any) -> None:
     assert asyncio.run(bugu.get_recipes(ctx))
     buyan = BuyanAdapter(loader)
     assert asyncio.run(buyan.get_recipes(ctx))
+
+
+def _query(req: Any) -> dict[str, str]:
+    return dict(parse_qsl(urlsplit(req.url).query, keep_blank_values=True))
+
+
+def test_fetch_paged_items_cursor_search_headers_and_error_termination(make_http: Any) -> None:
+    calls: list[tuple[Any, dict[str, str]]] = []
+
+    def responder(req: Any) -> Any:
+        query = _query(req)
+        calls.append((req, query))
+        cursor = query.get("cursor", "")
+        if not cursor:
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"id": "1"}, "not-a-dict"],
+                        "hasMore": True,
+                        "nextCursor": "next+/=",
+                    },
+                }
+            )
+        if cursor == "next+/=":
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "tickets": [{"id": "2"}],
+                        "hasMore": True,
+                        "nextCursor": "same",
+                    },
+                }
+            )
+        if cursor == "same":
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"id": "3"}],
+                        "hasMore": True,
+                        # Repeated cursor must terminate pagination.
+                        "nextCursor": "same",
+                    },
+                }
+            )
+        raise AssertionError(f"unexpected cursor {cursor}")
+
+    client, _ = make_http(responder)
+    rows, ok, error = asyncio.run(
+        _fetch_paged_items(
+            client,
+            "https://xbgd.test/api/tickets?type=vegetable_price",
+            timeout_ms=4321,
+            item_keys=("items", "tickets"),
+            search="番茄 100%",
+            max_pages=10,
+            headers={"Authorization": "Bearer paged", "X-Service-Token": "paged"},
+        )
+    )
+    assert [row["id"] for row in rows] == ["1", "2", "3"]
+    assert ok is True and error == ""
+    assert len(calls) == 3
+    assert all(query["limit"] == "100" and query["search"] == "番茄 100%" for _, query in calls)
+    assert "search=%E7%95%AA%E8%8C%84%20100%25" in calls[0][0].url
+    assert "cursor" not in calls[0][1]
+    assert calls[0][1]["type"] == "vegetable_price"
+    assert calls[1][1]["cursor"] == "next+/="
+    assert "cursor=next%2B%2F%3D" in calls[1][0].url
+    assert calls[2][1]["cursor"] == "same"
+    assert all(req.timeout_ms == 4321 for req, _ in calls)
+    assert all(req.headers.get("Authorization") == "Bearer paged" for req, _ in calls)
+    assert all(req.headers.get("X-Service-Token") == "paged" for req, _ in calls)
+
+    fail_state = {"calls": 0}
+
+    def fail_responder(req: Any) -> Any:
+        fail_state["calls"] += 1
+        if fail_state["calls"] == 1:
+            return json_response(
+                {
+                    "success": True,
+                    "data": {"items": [{"id": "ok"}], "hasMore": True, "nextCursor": "c1"},
+                }
+            )
+        return fail_response("page 2 down")
+
+    fail_client, fail_transport = make_http(fail_responder)
+    rows, ok, error = asyncio.run(
+        _fetch_paged_items(fail_client, "https://xbgd.test/api/items", timeout_ms=1000, max_pages=5)
+    )
+    assert rows == [{"id": "ok"}]
+    assert ok is False and error == "page 2 down"
+    assert len(fail_transport.calls) == 2
+
+    loop_state = {"calls": 0}
+
+    def loop_responder(req: Any) -> Any:
+        loop_state["calls"] += 1
+        return json_response(
+            {
+                "success": True,
+                "data": {
+                    "items": [{"id": str(loop_state["calls"])}],
+                    "hasMore": True,
+                    "nextCursor": f"c{loop_state['calls']}",
+                },
+            }
+        )
+
+    loop_client, loop_transport = make_http(loop_responder)
+    rows, ok, error = asyncio.run(
+        _fetch_paged_items(loop_client, "https://xbgd.test/api/items", timeout_ms=1000, max_pages=2)
+    )
+    assert [row["id"] for row in rows] == ["1", "2"]
+    assert ok is True and error == ""
+    assert len(loop_transport.calls) == 2
+
+    # Empty nextCursor with hasMore=True terminates immediately.
+    empty_client, empty_transport = make_http(
+        lambda req: json_response(
+            {"success": True, "data": {"items": [{"id": "1"}], "hasMore": True, "nextCursor": ""}}
+        )
+    )
+    rows, ok, _ = asyncio.run(
+        _fetch_paged_items(empty_client, "https://xbgd.test/api/items", timeout_ms=1000)
+    )
+    assert [row["id"] for row in rows] == ["1"] and ok is True
+    assert len(empty_transport.calls) == 1
+
+    # Non-dict payload is treated as an empty page without crashing.
+    bad_client, bad_transport = make_http(
+        lambda req: json_response({"success": True, "data": "not-a-dict"})
+    )
+    rows, ok, error = asyncio.run(
+        _fetch_paged_items(bad_client, "https://xbgd.test/api/items", timeout_ms=1000)
+    )
+    assert rows == [] and ok is True and error == ""
+    assert len(bad_transport.calls) == 1
+
+
+def test_xbgd_paged_reads_forward_search_limit_headers_cache_and_stale(
+    store: Any, make_http: Any
+) -> None:
+    state = {"fail": False}
+    calls: list[tuple[Any, dict[str, str]]] = []
+
+    def responder(req: Any) -> Any:
+        query = _query(req)
+        calls.append((req, query))
+        if state["fail"]:
+            return fail_response("xbgd paged down")
+        path = urlsplit(req.url).path
+        cursor = query.get("cursor", "")
+        if path.endswith("/tickets"):
+            if not cursor:
+                return json_response(
+                    {
+                        "success": True,
+                        "data": {
+                            "tickets": [
+                                {
+                                    "crop_name": "番茄",
+                                    "price": 120,
+                                    "prev_price": 100,
+                                    "author_name": "云果",
+                                    "star_code": "ABCD1234",
+                                }
+                            ],
+                            "hasMore": True,
+                            "nextCursor": "next+/=",
+                        },
+                    }
+                )
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"crop_name": "卷心菜", "price": 90, "prev_price": 100}],
+                        "hasMore": False,
+                    },
+                }
+            )
+        if path.endswith("/admin/vegetable-preset/public"):
+            return json_response({"success": True, "data": ["番茄", "土豆"]})
+        if path.endswith("/shop/shop/items"):
+            if not cursor:
+                return json_response(
+                    {
+                        "success": True,
+                        "data": {
+                            "items": [
+                                {
+                                    "id": "s1",
+                                    "shop_type": "tv",
+                                    "items": ["月光桌"],
+                                    "note": "今日上新",
+                                    "author_name": "云果",
+                                    "created_at": "2026-12-04",
+                                }
+                            ],
+                            "hasMore": True,
+                            "nextCursor": "shop-c1",
+                        },
+                    }
+                )
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [
+                            {"id": "s2", "shop_type": "glenn", "item_name": "竹笋", "note": "第二页"}
+                        ],
+                        "hasMore": False,
+                    },
+                }
+            )
+        if path.endswith("/shop/consignment/items"):
+            if not cursor:
+                return json_response(
+                    {
+                        "success": True,
+                        "data": {
+                            "items": [
+                                {
+                                    "id": "c1",
+                                    "item_name": "竹笋",
+                                    "item_count": 2,
+                                    "price": 30,
+                                }
+                            ],
+                            "hasMore": True,
+                            "nextCursor": "trade-c1",
+                        },
+                    }
+                )
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"id": "c2", "item_name": "树胶", "item_count": 1}],
+                        "hasMore": False,
+                    },
+                }
+            )
+        if path.endswith("/shop/wanted/items"):
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [
+                            {"id": "w1", "item_name": "树胶", "item_count": 5, "price": "20"}
+                        ],
+                        "hasMore": False,
+                    },
+                }
+            )
+        return fail_response(f"unexpected url {req.url}")
+
+    client, transport = make_http(responder)
+    adapter = XbgdAdapter(client, store)
+    ctx = make_source_ctx(
+        SourceConfig(
+            id="xbgd",
+            name="星光小站",
+            base_url="https://xbgd.test/api",
+            token="svc-token",
+            timeout_ms=4200,
+            cache_ttl_sec=300,
+            domains=["vegPrices", "shop", "trade"],
+        )
+    )
+
+    veg = asyncio.run(adapter.get_veg_prices(ctx, search="番茄 100%"))
+    assert veg is not None
+    assert veg.presets == ["番茄", "土豆"]
+    assert [(item.crop, item.price, item.prev_price, item.trend) for item in veg.items] == [
+        ("番茄", 120.0, 100.0, "up"),
+        ("卷心菜", 90.0, 100.0, "down"),
+    ]
+    ticket_calls = [
+        (req, query)
+        for req, query in calls
+        if urlsplit(req.url).path.endswith("/tickets")
+    ]
+    assert len(ticket_calls) == 2
+    assert all(query["limit"] == "100" and query["search"] == "番茄 100%" for _, query in ticket_calls)
+    assert "cursor" not in ticket_calls[0][1]
+    assert ticket_calls[1][1]["cursor"] == "next+/="
+    assert "cursor=next%2B%2F%3D" in ticket_calls[1][0].url
+    preset_call = next(
+        req for req, _ in calls if urlsplit(req.url).path.endswith("/admin/vegetable-preset/public")
+    )
+    assert preset_call.headers.get("Authorization") == "Bearer svc-token"
+
+    # Fresh cache serves without any network request, even while upstream is down.
+    state["fail"] = True
+    calls_before = len(calls)
+    cached = asyncio.run(adapter.get_veg_prices(ctx))
+    assert cached is not None and len(cached.items) == 2
+    assert len(calls) == calls_before
+
+    # Expired cache falls back to stale cached data on outage.
+    _expire_cache(store, "xbgd", "vegPrices")
+    stale = asyncio.run(adapter.get_veg_prices(ctx))
+    assert stale is not None and stale.items[0].crop == "番茄"
+    assert len(calls) == calls_before + 2
+
+    # Shop reports use limit=100 cursor pagination + search + token headers.
+    state["fail"] = False
+    shop = asyncio.run(adapter.get_shop_reports(ctx, search="竹笋"))
+    assert shop is not None
+    assert [report.id for report in shop] == ["s1", "s2"]
+    assert shop[0].shop_type == "tv" and shop[0].items == ["月光桌"]
+    assert shop[1].shop_type == "glenn" and shop[1].items == ["竹笋"]
+    shop_calls = [
+        (req, query)
+        for req, query in calls
+        if urlsplit(req.url).path.endswith("/shop/shop/items")
+    ]
+    assert len(shop_calls) == 2
+    assert all(query["limit"] == "100" and query["search"] == "竹笋" for _, query in shop_calls)
+    assert "cursor" not in shop_calls[0][1]
+    assert shop_calls[1][1]["cursor"] == "shop-c1"
+
+    state["fail"] = True
+    calls_before = len(calls)
+    stale_shop = asyncio.run(adapter.get_shop_reports(ctx))
+    assert stale_shop is not None and [report.id for report in stale_shop] == ["s1", "s2"]
+    assert len(calls) == calls_before + 1
+
+    # Trade endpoints use limit=100 cursor pagination + search + token headers.
+    state["fail"] = False
+    trades = asyncio.run(adapter.get_trades("all", ctx, search="树胶"))
+    assert trades is not None
+    assert [(item.id, item.type, item.item_name, item.quantity) for item in trades] == [
+        ("c1", "consignment", "竹笋", 2),
+        ("c2", "consignment", "树胶", 1),
+        ("w1", "wanted", "树胶", 5),
+    ]
+    trade_calls = [
+        (req, query)
+        for req, query in calls
+        if "/shop/consignment/items" in urlsplit(req.url).path
+        or "/shop/wanted/items" in urlsplit(req.url).path
+    ]
+    assert len(trade_calls) == 3
+    assert all(query["limit"] == "100" and query["search"] == "树胶" for _, query in trade_calls)
+    consignment_calls = [
+        (req, query)
+        for req, query in trade_calls
+        if "/shop/consignment/items" in urlsplit(req.url).path
+    ]
+    assert len(consignment_calls) == 2
+    assert consignment_calls[1][1]["cursor"] == "trade-c1"
+
+    # Stale cache fallback for trades when both endpoints fail.
+    state["fail"] = True
+    calls_before = len(calls)
+    stale_trades = asyncio.run(adapter.get_trades("all", ctx))
+    assert stale_trades is not None
+    assert [item.id for item in stale_trades] == ["c1", "c2", "w1"]
+    assert len(calls) == calls_before + 2
+    assert all(req.headers.get("Authorization") == "Bearer svc-token" for req, _ in calls)
+    assert all(req.headers.get("X-Service-Token") == "svc-token" for req, _ in calls)
+
+    # When no token is configured, read requests must not carry auth headers.
+    no_token_calls: list[Any] = []
+
+    def no_token_responder(req: Any) -> Any:
+        no_token_calls.append(req)
+        return json_response({"success": True, "data": {"items": [], "hasMore": False}})
+
+    no_token_http, _ = make_http(no_token_responder)
+    no_token_ctx = make_source_ctx(
+        SourceConfig(
+            id="xbgd",
+            name="星光小站",
+            base_url="https://xbgd.test/api",
+            token="",
+            timeout_ms=1000,
+            cache_ttl_sec=0,
+        )
+    )
+    no_token_adapter = XbgdAdapter(no_token_http, type(store)(store.base_dir / "notoken"))
+    assert asyncio.run(no_token_adapter.get_shop_reports(no_token_ctx)) is None
+    assert no_token_calls
+    assert "Authorization" not in no_token_calls[0].headers
+    assert "X-Service-Token" not in no_token_calls[0].headers
+    assert "limit=100" in no_token_calls[0].url
+    assert "search=" not in no_token_calls[0].url
+
+
+def test_xbgd_paged_partial_failures_preset_only_and_trade_stale(
+    store: Any, make_http: Any
+) -> None:
+    state = {
+        "fail_tickets": True,
+        "fail_preset": False,
+        "fail_consignment": False,
+        "fail_wanted": False,
+        "fail_shop": False,
+    }
+
+    def responder(req: Any) -> Any:
+        path = urlsplit(req.url).path
+        if path.endswith("/tickets"):
+            if state["fail_tickets"]:
+                return fail_response("tickets down")
+            return json_response({"success": True, "data": {"items": [], "hasMore": False}})
+        if path.endswith("/admin/vegetable-preset/public"):
+            if state["fail_preset"]:
+                return fail_response("preset down")
+            return json_response({"success": True, "data": ["番茄"]})
+        if path.endswith("/shop/consignment/items"):
+            if state["fail_consignment"]:
+                return fail_response("consignment down")
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"id": "c1", "item_name": "竹笋", "item_count": 1}],
+                        "hasMore": False,
+                    },
+                }
+            )
+        if path.endswith("/shop/wanted/items"):
+            if state["fail_wanted"]:
+                return fail_response("wanted down")
+            return json_response(
+                {
+                    "success": True,
+                    "data": {
+                        "items": [{"id": "w1", "item_name": "树胶", "item_count": 3}],
+                        "hasMore": False,
+                    },
+                }
+            )
+        if path.endswith("/shop/shop/items"):
+            if state["fail_shop"]:
+                return fail_response("shop down")
+            return json_response(
+                {"success": True, "data": {"items": [], "hasMore": False}}
+            )
+        return fail_response("unexpected url")
+
+    client, _ = make_http(responder)
+    adapter = XbgdAdapter(client, store)
+    ctx = make_source_ctx(
+        SourceConfig(
+            id="xbgd",
+            name="星光小站",
+            base_url="https://xbgd.test/api",
+            token="tok",
+            timeout_ms=1000,
+            cache_ttl_sec=300,
+        )
+    )
+
+    # Tickets fail but preset succeeds: no stale cache exists, so veg prices return None.
+    assert asyncio.run(adapter.get_veg_prices(ctx)) is None
+
+    # One trade endpoint failing still returns the successful endpoint's rows.
+    state["fail_wanted"] = True
+    partial = asyncio.run(adapter.get_trades("all", ctx))
+    assert partial is not None
+    assert [item.id for item in partial] == ["c1"]
+    assert partial[0].type == "consignment"
+
+    # Requesting only the failing endpoint raises when there is no stale cache.
+    with pytest.raises(RuntimeError, match="wanted down"):
+        asyncio.run(adapter.get_trades("wanted", ctx))
+
+    # Fresh cache from the partial success is used when both endpoints later fail.
+    state["fail_consignment"] = True
+    _expire_cache(store, "xbgd", "trade_all")
+    stale = asyncio.run(adapter.get_trades("all", ctx))
+    assert stale is not None and [item.id for item in stale] == ["c1"]
+
+    # Shop failure without cache raises; tickets + preset failing without cache raises from veg path.
+    state["fail_shop"] = True
+    with pytest.raises(RuntimeError, match="shop down"):
+        asyncio.run(adapter.get_shop_reports(ctx))
+    fresh_store = type(store)(store.base_dir / "fresh-fail")
+    fresh_adapter = XbgdAdapter(client, fresh_store)
+    state["fail_preset"] = True
+    with pytest.raises(RuntimeError, match="tickets down"):
+        asyncio.run(fresh_adapter.get_veg_prices(ctx))

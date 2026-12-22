@@ -114,6 +114,7 @@ async def _fetch_paged_items(
     item_keys: tuple[str, ...] = ("items",),
     search: str = "",
     max_pages: int = 50,
+    headers: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], bool, str]:
     """Fetch every cursor page of an xbgd list endpoint (limit=100 per page)."""
     kw = (search or "").strip()
@@ -126,7 +127,11 @@ async def _fetch_paged_items(
     sep = "&" if "?" in url else "?"
     for _ in range(max_pages):
         cursor_qs = f"&cursor={quote(cursor, safe='')}" if cursor else ""
-        res = await http.fetch_json(f"{url}{sep}limit=100{sq}{cursor_qs}", timeout_ms=timeout_ms)
+        res = await http.fetch_json(
+            f"{url}{sep}limit=100{sq}{cursor_qs}",
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
         if not res.ok:
             ok = False
             error = res.error or "接口异常"
@@ -197,8 +202,13 @@ class XbgdAdapter(SourceAdapter):
                 item_keys=("items", "tickets"),
                 search=search,
                 max_pages=30,
+                headers=self._headers(ctx),
             ),
-            self.http.fetch_json(f"{base}/admin/vegetable-preset/public", timeout_ms=timeout),
+            self.http.fetch_json(
+                f"{base}/admin/vegetable-preset/public",
+                headers=self._headers(ctx),
+                timeout_ms=timeout,
+            ),
         )
         tickets_rows, tickets_ok, tickets_err = tickets_result
         if not tickets_ok and not preset_res.ok:
@@ -260,6 +270,7 @@ class XbgdAdapter(SourceAdapter):
         if entries is None:
             res = await self.http.fetch_json(
                 f"{self._base(ctx)}/rankings/top",
+                headers=self._headers(ctx),
                 timeout_ms=ctx.config.timeout_ms,
             )
             if not res.ok:
@@ -310,7 +321,11 @@ class XbgdAdapter(SourceAdapter):
         return [e for e in entries if q in e.species.lower()]
 
     async def get_team_posts(self, ctx: SourceQueryContext) -> list[TeamPost] | None:
-        res = await self.http.fetch_json(f"{self._base(ctx)}/team-up", timeout_ms=ctx.config.timeout_ms)
+        res = await self.http.fetch_json(
+            f"{self._base(ctx)}/team-up",
+            headers=self._headers(ctx),
+            timeout_ms=ctx.config.timeout_ms,
+        )
         if not res.ok:
             stale = self.store.read_cache(self.id, "team", max_age_sec=0)
             if stale and isinstance(stale.data, list):
@@ -389,6 +404,7 @@ class XbgdAdapter(SourceAdapter):
                     timeout_ms=timeout,
                     search=search,
                     max_pages=400,
+                    headers=self._headers(ctx),
                 )
                 for _, url in endpoints
             )
@@ -440,6 +456,7 @@ class XbgdAdapter(SourceAdapter):
             timeout_ms=timeout,
             search=search,
             max_pages=200 if (search or "").strip() else 50,
+            headers=self._headers(ctx),
         )
         if not ok:
             stale = self.store.read_cache(self.id, "shop", max_age_sec=0)
@@ -467,7 +484,11 @@ class XbgdAdapter(SourceAdapter):
         return mapped
 
     async def get_planet_shares(self, ctx: SourceQueryContext) -> list[dict[str, Any]] | None:
-        res = await self.http.fetch_json(f"{self._base(ctx)}/planet-share", timeout_ms=ctx.config.timeout_ms)
+        res = await self.http.fetch_json(
+            f"{self._base(ctx)}/planet-share",
+            headers=self._headers(ctx),
+            timeout_ms=ctx.config.timeout_ms,
+        )
         if not res.ok:
             stale = self.store.read_cache(self.id, "planetShare", max_age_sec=0)
             if stale and isinstance(stale.data, list):

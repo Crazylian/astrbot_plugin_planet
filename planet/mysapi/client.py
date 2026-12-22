@@ -178,32 +178,31 @@ class MysHygApi:
             return None
 
         url = target.url
-        query = target.query or ""
-        if query:
-            url += f"&{query}" if "?" in url else f"?{query}"
-
-        extra_query = ""
+        base_parts = [part for part in (target.query or "").split("&") if part]
+        extra_parts: list[str] = []
         raw_extra = req_data.get("query")
         if raw_extra:
             if isinstance(raw_extra, dict):
-                qparts: list[str] = []
                 for k, v in raw_extra.items():
                     if v is None:
-                        qparts.append(str(k))
+                        extra_parts.append(str(k))
                     elif isinstance(v, bool):
-                        qparts.append(f"{k}={'true' if v else 'false'}")
+                        extra_parts.append(f"{k}={'true' if v else 'false'}")
                     elif isinstance(v, (list, tuple)):
                         for item in v:
-                            qparts.append(f"{k}[]={item}")
+                            extra_parts.append(f"{k}[]={item}")
                     else:
-                        qparts.append(f"{k}={v}")
-                extra_query = "&".join(qparts)
+                        extra_parts.append(f"{k}={v}")
             else:
-                extra_query = str(raw_extra)
-            if extra_query:
-                url += f"&{extra_query}" if "?" in url else f"?{extra_query}"
+                extra_parts.extend(part for part in str(raw_extra).split("&") if part)
+        # Merge overrides by key so callers can override endpoint defaults without duplicate query keys.
+        extra_keys = {part.split("=", 1)[0] for part in extra_parts}
+        merged_parts = [part for part in base_parts if part.split("=", 1)[0] not in extra_keys]
+        merged_parts.extend(extra_parts)
+        ds_query = "&".join(merged_parts)
+        if ds_query:
+            url += f"&{ds_query}" if "?" in url else f"?{ds_query}"
 
-        ds_query = "&".join(p for p in (query, extra_query) if p)
         body_obj = dict(target.body) if target.body is not None else None
         body_str = json.dumps(body_obj, ensure_ascii=False, separators=(",", ":")) if body_obj is not None else ""
 
@@ -227,11 +226,11 @@ class MysHygApi:
         headers["x-rpc-device_model"] = model_name
         headers["x-rpc-csm_source"] = "myself"
 
-        if target.ds_salt == "web":
-            headers["DS"] = self.get_ds2()
-        elif endpoint_type == "hygAuthKey":
+        if endpoint_type == "hygAuthKey":
             headers["DS"] = self.get_ds2()
             headers["Host"] = "api-takumi.mihoyo.com"
+        elif target.ds_salt == "web":
+            headers["DS"] = self.get_ds2()
         elif not target.ds_salt:
             headers["DS"] = self.get_ds(ds_query, body_str)
 
