@@ -50,6 +50,17 @@ def _resolve_viewport_width(data: dict[str, Any]) -> int:
     return max(320, min(4096, width)) if width > 0 else 820
 
 
+def _is_help_render(template_name: str, data: dict[str, Any]) -> bool:
+    if str(template_name) == "help.html":
+        return True
+    if not isinstance(data, dict):
+        return False
+    return bool(
+        data.get("help_menu") is True
+        or data.get("pillow_fallback") in ("help", "help_menu")
+    )
+
+
 class PlanetRenderer:
     """Renders Planet-Plugin Jinja2 HTML templates via local Playwright or AstrBot html_render with fallback."""
 
@@ -72,6 +83,8 @@ class PlanetRenderer:
             else (Path(tempfile.gettempdir()) / "astrbot_plugin_planet_render_cache")
         )
         self.local_browser = local_browser or LocalPlaywrightRenderer(cache_dir=self.cache_dir)
+        self._last_local_error: str | None = None
+        self._last_astrbot_error: str | None = None
         tdir = templates_dir or (Path(__file__).resolve().parent / "templates")
         self.env = Environment(
             loader=FileSystemLoader(str(tdir)),
@@ -147,6 +160,20 @@ class PlanetRenderer:
             max_px=96,
             max_bytes=24000,
         )
+        hero_uri: str | None = None
+        hero_name = data.get("hero_img_name")
+        if (
+            isinstance(hero_name, str)
+            and hero_name.strip()
+            and not _is_data_image_uri(data.get("hero_img"))
+        ):
+            hero_uri = self._inline_image_with_budget(
+                self.loader.common_img_path(hero_name.strip()),
+                budget,
+                remaining_count=remaining_count,
+                max_px=1400,
+                max_bytes=200_000,
+            )
 
         def _walk(obj: Any, *, is_top_sys: bool = False) -> Any:
             if isinstance(obj, str):
@@ -183,6 +210,8 @@ class PlanetRenderer:
             return obj
 
         hydrated = _walk(data)
+        if hero_uri and not hydrated.get("hero_img"):
+            hydrated["hero_img"] = hero_uri
         hydrated.setdefault("sys", {})
         hydrated["sys"].update(
             {
@@ -208,6 +237,7 @@ class PlanetRenderer:
         viewport_width: int,
         timeout_sec: float,
     ) -> str | None:
+        self._last_local_error = None
         try:
             return await asyncio.wait_for(
                 self.local_browser.render_html(
@@ -219,9 +249,14 @@ class PlanetRenderer:
                 ),
                 timeout=timeout_sec + 1.0,
             )
-        except PlaywrightUnavailableError:
+        except PlaywrightUnavailableError as exc:
+            detail = redact_secrets(str(exc)).strip() or "playwright or chromium unavailable"
+            self._last_local_error = f"local Playwright unavailable ({detail})"
             return None
         except (asyncio.TimeoutError, TimeoutError):
+            self._last_local_error = (
+                f"local Playwright render timed out after {timeout_sec:.1f}s"
+            )
             logger.warning(
                 "Planet local Playwright render timed out after %.1fs for %s",
                 timeout_sec,
@@ -229,10 +264,12 @@ class PlanetRenderer:
             )
             return None
         except Exception as exc:
+            detail = redact_secrets(str(exc))
+            self._last_local_error = f"local Playwright render failed: {detail}"
             logger.warning(
                 "Planet local Playwright render failed for %s: %s",
                 template_name,
-                redact_secrets(str(exc)),
+                detail,
             )
             return None
 
@@ -244,7 +281,9 @@ class PlanetRenderer:
         *,
         timeout_sec: float,
     ) -> str | None:
+        self._last_astrbot_error = None
         if html_render_fn is None:
+            self._last_astrbot_error = "AstrBot html_render unavailable (no render function provided)"
             return None
         options = {
             "full_page": True,
@@ -255,18 +294,85 @@ class PlanetRenderer:
             result = await asyncio.wait_for(html_render_fn(html, {}, options), timeout=timeout_sec)
             if result and isinstance(result, str) and result.strip():
                 return result.strip()
+            self._last_astrbot_error = "AstrBot html_render returned an empty result"
             return None
         except (asyncio.TimeoutError, TimeoutError):
+            self._last_astrbot_error = (
+                f"AstrBot html_render timed out after {timeout_sec:.1f}s"
+            )
             logger.warning(
-                "Planet AstrBot html_render timed out after %.1fs for %s, falling back to plain text",
+                "Planet AstrBot html_render timed out after %.1fs for %s",
                 timeout_sec,
                 template_name,
             )
             return None
         except Exception as exc:
+            detail = redact_secrets(str(exc))
+            self._last_astrbot_error = f"AstrBot html_render failed: {detail}"
             logger.warning(
-                "Planet HTML render failed for %s, falling back to plain text: %s",
+                "Planet AstrBot html_render failed for %s: %s",
                 template_name,
+                detail,
+            )
+            return None
+
+    async def _render_help_via_pillow(
+        self,
+        data: dict[str, Any],
+        *,
+        timeout_sec: float,
+    ) -> str | None:
+        try:
+            from .help_image import render_help_image
+        except Exception as exc:
+            logger.warning(
+                "Planet Pillow help menu renderer unavailable: %s",
+                redact_secrets(str(exc)),
+            )
+            return None
+        try:
+            hydrated = await asyncio.to_thread(self.hydrate_images, data)
+        except Exception:
+            hydrated = dict(data)
+        payload = dict(hydrated)
+        sys_data = payload.get("sys")
+        sys_dict = dict(sys_data) if isinstance(sys_data, dict) else {}
+        sys_dict.setdefault("disclaimer", DISCLAIMER_TEXT)
+        sys_dict["version"] = sys_dict.get("version") or self.version
+        payload["sys"] = sys_dict
+        payload.setdefault("version", self.version)
+
+        assets = payload.get("assets") if isinstance(payload.get("assets"), dict) else {}
+        assets = dict(assets)
+        hero_name = data.get("hero_img_name")
+        hero_path = None
+        if isinstance(hero_name, str) and hero_name.strip():
+            hero_path = self.loader.common_img_path(hero_name.strip())
+        if hero_path is None:
+            hero_path = self.loader.common_img_path("bg.jpg")
+        if hero_path is not None:
+            assets.setdefault("background", str(hero_path))
+        logo_path = self.loader.logo_path()
+        if logo_path is not None:
+            assets.setdefault("logo", str(logo_path))
+        starlight_logo = self.loader.starlight_logo_path()
+        if starlight_logo is not None:
+            assets.setdefault("starlight_logo", str(starlight_logo))
+        payload["assets"] = assets
+        try:
+            return await asyncio.wait_for(
+                asyncio.to_thread(render_help_image, payload, self.cache_dir),
+                timeout=max(1.0, timeout_sec),
+            )
+        except (asyncio.TimeoutError, TimeoutError):
+            logger.warning(
+                "Planet Pillow help menu render timed out after %.1fs",
+                timeout_sec,
+            )
+            return None
+        except Exception as exc:
+            logger.warning(
+                "Planet Pillow help menu render failed: %s",
                 redact_secrets(str(exc)),
             )
             return None
@@ -281,42 +387,78 @@ class PlanetRenderer:
         if not self.config.render_enabled:
             return None
 
+        self._last_local_error = None
+        self._last_astrbot_error = None
+        is_help = _is_help_render(template_name, data)
         backend = self.config.render_backend
-        if backend == "astrbot" and html_render_fn is None:
-            return None
-
-        try:
-            html = await asyncio.to_thread(self.render_html, template_name, data)
-        except Exception as exc:
-            logger.warning(
-                "Planet HTML template build failed for %s, falling back to plain text: %s",
-                template_name,
-                redact_secrets(str(exc)),
-            )
-            return None
-
         timeout_sec = float(self.config.render_timeout_sec)
-        viewport_width = _resolve_viewport_width(data)
+        reasons: list[str] = []
+        html: str | None = None
 
-        if backend in ("auto", "local_playwright"):
-            local_path = await self._render_via_local_playwright(
-                template_name,
-                html,
-                viewport_width=viewport_width,
-                timeout_sec=timeout_sec,
-            )
-            if local_path:
-                return local_path
-            if backend == "local_playwright":
+        if backend == "astrbot" and html_render_fn is None:
+            if not is_help:
                 return None
+            reasons.append("AstrBot html_render unavailable (no render function provided)")
+        else:
+            try:
+                html = await asyncio.to_thread(self.render_html, template_name, data)
+            except Exception as exc:
+                detail = redact_secrets(str(exc))
+                logger.warning(
+                    "Planet HTML template build failed for %s: %s",
+                    template_name,
+                    detail,
+                )
+                if not is_help:
+                    return None
+                reasons.append(f"HTML template build failed: {detail}")
 
-        if backend in ("auto", "astrbot"):
-            return await self._render_via_astrbot(
-                template_name,
-                html,
-                html_render_fn,
-                timeout_sec=timeout_sec,
+        if html is not None:
+            viewport_width = _resolve_viewport_width(data)
+            if backend in ("auto", "local_playwright"):
+                local_path = await self._render_via_local_playwright(
+                    template_name,
+                    html,
+                    viewport_width=viewport_width,
+                    timeout_sec=timeout_sec,
+                )
+                if local_path:
+                    return local_path
+                reasons.append(
+                    self._last_local_error or "local Playwright unavailable or failed"
+                )
+                if backend == "local_playwright" and not is_help:
+                    return None
+
+            if backend in ("auto", "astrbot"):
+                remote_path = await self._render_via_astrbot(
+                    template_name,
+                    html,
+                    html_render_fn,
+                    timeout_sec=timeout_sec,
+                )
+                if remote_path:
+                    return remote_path
+                reasons.append(
+                    self._last_astrbot_error or "AstrBot html_render unavailable or failed"
+                )
+
+        if not is_help:
+            return None
+
+        pillow_path = await self._render_help_via_pillow(data, timeout_sec=timeout_sec)
+        if pillow_path:
+            logger.warning(
+                "Planet help.html rendered with Pillow fallback (%s); image saved to %s",
+                "; ".join(reasons) if reasons else "HTML renderers skipped",
+                pillow_path,
             )
+            return pillow_path
+        reasons.append("Pillow help menu render failed")
+        logger.warning(
+            "Planet help.html image rendering failed, falling back to plain text (%s)",
+            "; ".join(reasons),
+        )
         return None
 
     async def close(self) -> None:

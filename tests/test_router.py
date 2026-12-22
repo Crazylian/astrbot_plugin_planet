@@ -567,9 +567,13 @@ def test_help_default_modules_and_focus(tmp_path: Path, loader: PlanetDataLoader
     assert message.template == "help.html"
     payload = message.template_data
     assert payload["enTitle"] == "PLANET HELPER"
-    assert payload["title"] == "星布谷地指令帮助"
-    assert "p / pp / planet / #星布谷地 / #星布 / #杏鲍菇" in payload["subtitle"]
+    assert payload["title"] == "星布谷地 · 功能菜单"
+    assert payload["prefix_list"] == ["p", "pp", "planet", "#星布谷地", "#星布", "#杏鲍菇"]
+    assert "4 个模块 · 20 项功能" in payload["subtitle"]
     assert "v0.1.4" in payload["subtitle"]
+    assert payload["hero_img_name"] == "bg.jpg"
+    assert payload["is_single_module"] is False
+    assert payload["left_modules"] and payload["right_modules"]
     assert [module["id"] for module in payload["helpData"]] == ["codex", "trade", "community", "reminder"]
     titles = [module["title"] for module in payload["helpData"]]
     assert {"星谷图鉴", "星谷交易", "星谷社区", "全局提醒"} == set(titles)
@@ -580,11 +584,20 @@ def test_help_default_modules_and_focus(tmp_path: Path, loader: PlanetDataLoader
     assert "▸ 🔔 全局提醒" in message.text
     assert "注：非官方玩家自制插件，仅供学习使用" in message.text
     assert "p绑定" not in message.text
+    assert "图片渲染不可用，已回退文字" in message.text
+
+    alias = harness.route("p菜单")
+    assert alias is not None and alias.messages[0].template == "help.html"
+    assert alias.messages[0].template_data["title"] == "星布谷地 · 功能菜单"
+    alias_focus = harness.route("p菜单 图鉴")
+    assert alias_focus is not None
+    assert alias_focus.messages[0].template_data["title"] == "星谷图鉴 · 模块帮助"
 
     focus = harness.route("p帮助 图鉴")
     assert focus is not None and focus.messages[0].template == "help.html"
     focused_payload = focus.messages[0].template_data
     assert focused_payload["title"] == "星谷图鉴 · 模块帮助"
+    assert focused_payload["is_single_module"] is True
     assert [module["id"] for module in focused_payload["helpData"]] == ["codex"]
     assert "p图鉴 <名称>" in focus.messages[0].text
     assert "p菜谱 <菜名>" in focus.messages[0].text
@@ -598,6 +611,45 @@ def test_help_default_modules_and_focus(tmp_path: Path, loader: PlanetDataLoader
     assert missing is not None and missing.messages[0].template is None
     assert "未找到模块「不存在的模块」" in missing.messages[0].text
     assert "星谷图鉴、星谷交易、星谷社区、全局提醒" in missing.messages[0].text
+
+
+def test_help_pillow_fallback_when_html_renderers_fail(tmp_path: Path, loader: PlanetDataLoader) -> None:
+    from PIL import Image
+
+    harness = build_harness(tmp_path, loader)
+    result = harness.route("p帮助")
+    assert result is not None
+    data = result.messages[0].template_data
+    cache_dir = tmp_path / "help-cache"
+
+    async def scenario() -> None:
+        async def failing_render(tmpl: str, body: dict[str, Any], options: dict[str, Any] | None) -> str:
+            raise RuntimeError("t2i unavailable")
+
+        for backend in ("local_playwright", "auto", "astrbot"):
+            renderer = PlanetRenderer(
+                _renderer_config(render_backend=backend),
+                loader,
+                cache_dir=cache_dir,
+                local_browser=_BrokenLocalBrowser(),
+            )
+            path = await renderer.render_to_image("help.html", data, failing_render)
+            assert path, backend
+            with Image.open(path) as image:
+                assert image.format == "PNG"
+                assert image.width >= 900
+                assert image.height >= 600
+            assert await renderer.render_to_image("help.html", data, failing_render) == path
+
+        disabled = PlanetRenderer(
+            _renderer_config(render_backend="local_playwright", render_enabled=False),
+            loader,
+            cache_dir=cache_dir,
+            local_browser=_BrokenLocalBrowser(),
+        )
+        assert await disabled.render_to_image("help.html", data, failing_render) is None
+
+    asyncio.run(scenario())
 
 
 @pytest.mark.parametrize(

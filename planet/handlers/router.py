@@ -301,7 +301,7 @@ class PlanetRouter:
             return None
 
         # 1. Help
-        m = re.fullmatch(r"(?:帮助|help)(?:\s+(.+))?", cmd, re.I)
+        m = re.fullmatch(r"(?:帮助|help|菜单)(?:\s+(.+))?", cmd, re.I)
         if m:
             return self._handle_help(ctx, (m.group(1) or "").strip())
 
@@ -713,6 +713,7 @@ class PlanetRouter:
             include_admin=ctx.is_admin,
         )
         focus_title = "星布谷地指令帮助"
+        menu_title = "星布谷地 · 功能菜单"
         if module_query:
             target = find_help_module(
                 module_query,
@@ -725,6 +726,7 @@ class PlanetRouter:
                 return HandlerResult.plain(f"未找到模块「{module_query}」。可用模块：{names}")
             modules = [target]
             focus_title = f"{target.title} · 模块帮助"
+            menu_title = focus_title
 
         prefix_str = " / ".join(self.config.command_prefixes)
         lines = [
@@ -757,15 +759,58 @@ class PlanetRouter:
             }
             for m in modules
         ]
+        left_modules: list[dict[str, Any]] = []
+        right_modules: list[dict[str, Any]] = []
+        if len(tmpl_modules) > 1:
+            weights = [
+                48
+                + sum(
+                    62
+                    + min(3, max(1, len(it["desc"]) // 26)) * 15
+                    + min(3, len(it["commands"])) * 9
+                    for it in mod["items"]
+                )
+                for mod in tmpl_modules
+            ]
+            best_split = 1
+            best_score: tuple[int, int] | None = None
+            for split_at in range(1, len(tmpl_modules)):
+                left_weight = sum(weights[:split_at]) + 16 * (split_at - 1)
+                right_weight = sum(weights[split_at:]) + 16 * (
+                    len(tmpl_modules) - split_at - 1
+                )
+                score = (max(left_weight, right_weight), abs(left_weight - right_weight))
+                if best_score is None or score < best_score:
+                    best_score = score
+                    best_split = split_at
+            left_modules = tmpl_modules[:best_split]
+            right_modules = tmpl_modules[best_split:]
+
+        total_items = sum(len(m["items"]) for m in tmpl_modules)
+        fallback_text = "\n".join(lines)
+        if self.config.render_enabled:
+            fallback_text += (
+                "\n（图片渲染不可用，已回退文字；可安装 Playwright 或检查 AstrBot 文转图配置）"
+            )
         return HandlerResult.render(
             "help.html",
             {
                 "enTitle": "PLANET HELPER",
-                "title": focus_title,
-                "subtitle": f"前缀：{prefix_str} ｜ 发送 p帮助 <模块名> 查看分组 ｜ v{__version__}",
+                "title": menu_title,
+                "subtitle": (
+                    f"{len(tmpl_modules)} 个模块 · {total_items} 项功能 ｜ "
+                    f"v{__version__} ｜ 发送 p帮助 <模块名> 查看分组"
+                ),
                 "helpData": tmpl_modules,
+                "left_modules": left_modules,
+                "right_modules": right_modules,
+                "prefix_list": list(self.config.command_prefixes),
+                "version": __version__,
+                "hero_img_name": "bg.jpg",
+                "is_single_module": len(tmpl_modules) == 1,
+                "page_width": 1000,
             },
-            "\n".join(lines),
+            fallback_text,
         )
 
     def _handle_bind(
